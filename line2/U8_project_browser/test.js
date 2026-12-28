@@ -172,6 +172,8 @@ function test_bin_and_search() {
   assert(p.c.visible().length === 1 && p.c.visible()[0].id === "3", "Hindi search");
   p.c.set({ items: [{ id: "1", name: "Alpha" }], search: "zzz" });
   assert(p.c.visible().length === 0, "no hits");
+  p.c.set({ items: [{ id: "1", name: "Alpha", codec: "prores", label: "blue", type: "video" }], search: "prores" });
+  assert(p.c.visible().length === 1, "search matches codec");
   p.c.destroy();
 }
 

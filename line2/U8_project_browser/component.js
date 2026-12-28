@@ -169,7 +169,10 @@
       if (state.filters.type && it.type !== state.filters.type) continue;
       if (state.filters.label && it.label !== state.filters.label) continue;
       if (state.filters.missing && !it.missing) continue;
-      if (q && it.name.toLowerCase().indexOf(q) < 0) continue;
+      if (q) {
+        var hay = (it.name + " " + it.codec + " " + it.label + " " + it.type).toLowerCase();
+        if (hay.indexOf(q) < 0) continue;
+      }
       list.push(it);
     }
     var col = state.sort.column;
