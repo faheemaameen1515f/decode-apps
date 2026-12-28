@@ -1,0 +1,8 @@
+*.dll
+*.so
+*.dylib
+*.o
+__pycache__/
+*.pyc
+pixels_asan.*
+*_asan.*
