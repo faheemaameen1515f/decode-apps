@@ -645,6 +645,24 @@
     return { x: nearest(x), y: nearest(y) };
   };
 
+  Overlay.prototype._hitPen = function (sx, sy, v) {
+    var mi, pi, mask, p, s;
+    for (mi = 0; mi < v.masks.length; mi++) {
+      mask = v.masks[mi];
+      if (mask.type !== "pen") continue;
+      for (pi = 0; pi < mask.points.length; pi++) {
+        p = mask.points[pi];
+        s = this.toScreen(p.inX, p.inY, v);
+        if (Math.abs(s.x - sx) <= 7 && Math.abs(s.y - sy) <= 7) return { kind: "penHandle", mask: mi, point: pi, which: "in" };
+        s = this.toScreen(p.outX, p.outY, v);
+        if (Math.abs(s.x - sx) <= 7 && Math.abs(s.y - sy) <= 7) return { kind: "penHandle", mask: mi, point: pi, which: "out" };
+        s = this.toScreen(p.x, p.y, v);
+        if (Math.abs(s.x - sx) <= 7 && Math.abs(s.y - sy) <= 7) return { kind: "penPoint", mask: mi, point: pi };
+      }
+    }
+    return null;
+  };
+
   Overlay.prototype._hitHandle = function (sx, sy, v) {
     var cs = this._corners(v);
     var i;
@@ -680,6 +698,12 @@
     var v = this.view();
     var comp = this.toComp(loc.x, loc.y, v);
     if (v.tool === "pen") {
+      var hitPen = this._hitPen(loc.x, loc.y, v);
+      if (hitPen) {
+        this.preview = clone(this.state);
+        this.drag = { before: clone(this.state), start: loc, startComp: comp, moved: false, handle: hitPen };
+        return;
+      }
       this.command("addPenPoint", { x: comp.x, y: comp.y });
       return;
     }
@@ -777,6 +801,21 @@
       });
     } else if (h.kind === "trim") {
       v.trim.cut = clamp(comp.x, 0, 1);
+    } else if (h.kind === "penPoint" || h.kind === "penHandle") {
+      var pm = v.masks[h.mask];
+      var pp = pm && pm.points[h.point];
+      if (pp) {
+        if (h.kind === "penPoint") {
+          var ddx = comp.x - pp.x, ddy = comp.y - pp.y;
+          pp.x = comp.x; pp.y = comp.y;
+          pp.inX += ddx; pp.inY += ddy;
+          pp.outX += ddx; pp.outY += ddy;
+        } else if (h.which === "in") {
+          pp.inX = comp.x; pp.inY = comp.y;
+        } else {
+          pp.outX = comp.x; pp.outY = comp.y;
+        }
+      }
     }
     this.preview = normalize(v);
     this.draw();

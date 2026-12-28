@@ -301,6 +301,22 @@ function test_crop_and_ruler_guide() {
   p.c.destroy();
 }
 
+function test_pen_handle_drag() {
+  var p = panel();
+  p.c.set({
+    tool: "pen",
+    masks: [{ type: "pen", points: [{ x: 0.3, y: 0.3, outX: 0.4, outY: 0.3 }, { x: 0.6, y: 0.5 }] }]
+  });
+  var ev;
+  p.c.on("change", function (e) { ev = e; });
+  var s = p.c.toScreen(0.4, 0.3);
+  p.c.canvas.dispatchEvent({ type: "pointerdown", target: p.c.canvas, clientX: s.x, clientY: s.y, bubbles: true });
+  windowObj.dispatch({ type: "pointermove", clientX: s.x + 20, clientY: s.y + 10 });
+  windowObj.dispatch({ type: "pointerup", clientX: s.x + 20, clientY: s.y + 10 });
+  assert(ev && ev.after.masks[0].points[0].outX !== 0.4, "pen handle drag moves out handle");
+  p.c.destroy();
+}
+
 function test_trim_pictures() {
   var p = panel();
   var pic = { width: 2, height: 2, data: [255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 255], bytes: true };
@@ -331,7 +347,7 @@ function test_measure() {
   test_empty_and_zoom, test_transform_clamp, test_crop_order, test_masks_and_pen,
   test_motion_guides_grid, test_shuttle, test_trim_and_show, test_map_roundtrip,
   test_escape_drag, test_keys_commands, test_destroy_copy, test_wrong_types,
-  test_bounds_and_mask_tool, test_crop_and_ruler_guide, test_trim_pictures, test_measure
+  test_bounds_and_mask_tool, test_crop_and_ruler_guide, test_pen_handle_drag, test_trim_pictures, test_measure
 ].forEach(function (fn) {
   try { fn(); }
   catch (err) { failed++; console.log("FAIL: " + fn.name + " threw " + err.stack); }
