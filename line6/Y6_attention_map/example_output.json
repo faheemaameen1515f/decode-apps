@@ -1,0 +1,58 @@
+{
+  "minutes": [
+    {
+      "i": 0,
+      "a": 0.0,
+      "b": 8.9,
+      "questions_open": 0,
+      "promises_open": 0,
+      "news": 1.0,
+      "repeat": 0.0,
+      "cuts": 0,
+      "picture_change": 0.0,
+      "loudness": 0.0,
+      "score": 0.75,
+      "why": "new words 100%"
+    }
+  ],
+  "questions": [
+    {
+      "text": "kyun dar lagta hai?",
+      "a": 1.0,
+      "b": 1.9,
+      "answered": true,
+      "overlap": 1.0,
+      "score": 0.84,
+      "why": "later speech shares 100% of the question words"
+    }
+  ],
+  "promises": [],
+  "stretches_without_news": [],
+  "repeated_ideas": [],
+  "chart": {
+    "t": [
+      0.0
+    ],
+    "news": [
+      1.0
+    ],
+    "repeat": [
+      0.0
+    ],
+    "questions_open": [
+      0
+    ],
+    "promises_open": [
+      0
+    ],
+    "loudness": [
+      0.0
+    ],
+    "picture_change": [
+      0.0
+    ],
+    "cuts": [
+      0
+    ]
+  }
+}

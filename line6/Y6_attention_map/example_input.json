@@ -1,0 +1,78 @@
+{
+  "words": [
+    {
+      "w": "kyun",
+      "a": 1.0,
+      "b": 1.2,
+      "line": 0,
+      "conf": 0.9
+    },
+    {
+      "w": "dar",
+      "a": 1.2,
+      "b": 1.4,
+      "line": 0,
+      "conf": 0.9
+    },
+    {
+      "w": "lagta",
+      "a": 1.4,
+      "b": 1.7,
+      "line": 0,
+      "conf": 0.9
+    },
+    {
+      "w": "hai",
+      "a": 1.7,
+      "b": 1.9,
+      "line": 0,
+      "conf": 0.9
+    },
+    {
+      "w": "dar",
+      "a": 8.0,
+      "b": 8.2,
+      "line": 1,
+      "conf": 0.9
+    },
+    {
+      "w": "tab",
+      "a": 8.2,
+      "b": 8.4,
+      "line": 1,
+      "conf": 0.9
+    },
+    {
+      "w": "lagta",
+      "a": 8.4,
+      "b": 8.7,
+      "line": 1,
+      "conf": 0.9
+    },
+    {
+      "w": "hai",
+      "a": 8.7,
+      "b": 8.9,
+      "line": 1,
+      "conf": 0.9
+    }
+  ],
+  "lines": [
+    {
+      "i": 0,
+      "text": "kyun dar lagta hai?",
+      "a": 1.0,
+      "b": 1.9,
+      "section": "hook"
+    },
+    {
+      "i": 1,
+      "text": "dar tab lagta hai",
+      "a": 8.0,
+      "b": 8.9,
+      "section": "body"
+    }
+  ],
+  "sr": 16000,
+  "cuts": []
+}
