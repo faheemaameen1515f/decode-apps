@@ -1,0 +1,25 @@
+{
+  "rows": [
+    {
+      "id": "fav",
+      "name": "Favourites",
+      "depth": 0
+    },
+    {
+      "id": "fx.gaussian",
+      "name": "Gaussian Blur",
+      "depth": 1
+    },
+    {
+      "id": "blur",
+      "name": "Blur & Sharpen",
+      "depth": 0
+    },
+    {
+      "id": "fx.gaussian",
+      "name": "Gaussian Blur",
+      "depth": 1
+    }
+  ],
+  "fuzzy": true
+}
