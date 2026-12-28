@@ -1,0 +1,32 @@
+{
+  "mode": "user",
+  "controls": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title",
+      "value": "Harbour"
+    },
+    {
+      "id": "size",
+      "type": "slider",
+      "label": "Size",
+      "min": 8,
+      "max": 200,
+      "value": 72
+    },
+    {
+      "id": "fill",
+      "type": "colour",
+      "label": "Fill",
+      "value": "#ffffff"
+    }
+  ],
+  "keys": {
+    "size": [
+      0
+    ]
+  },
+  "playhead": 24,
+  "selectedId": "size"
+}
