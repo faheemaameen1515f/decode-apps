@@ -955,33 +955,41 @@
     var self = this;
     this._paintTrack({ min: 0, max: 1, thumb: this.lookIntThumb, fill: this.lookIntFill, input: this.lookIntNum }, v.lookIntensity);
     this.lookIntFill.style.background = "var(--blue)";
-    this.lookGrid.innerHTML = "";
     this.lookEmpty.style.display = v.looks.length ? "none" : "block";
-    v.looks.forEach(function (look) {
-      var card = el("div", "dc-cp-look");
-      card.setAttribute("data-look", look.id);
-      card.setAttribute("aria-selected", v.lookId === look.id ? "true" : "false");
-      card.setAttribute("title", look.name);
-      if (look.thumb) {
-        var img = el("img");
-        img.setAttribute("alt", look.name);
-        img.src = look.thumb;
-        card.appendChild(img);
-      } else {
-        var cv = el("canvas");
-        cv._w = 80; cv._h = 52;
-        var ctx = sizeCanvas(cv, 80, 52);
-        if (ctx) {
-          var hash = 0, i;
-          for (i = 0; i < look.id.length; i++) hash = (hash * 33 + look.id.charCodeAt(i)) >>> 0;
-          ctx.fillStyle = "hsl(" + (hash % 360) + ",40%,35%)";
-          ctx.fillRect(0, 0, 80, 52);
+    var key = v.looks.map(function (look) { return look.id + "\t" + look.name + "\t" + look.thumb; }).join("\n");
+    if (this._lookKey !== key) {
+      this._lookKey = key;
+      this.lookGrid.innerHTML = "";
+      v.looks.forEach(function (look) {
+        var card = el("div", "dc-cp-look");
+        card.setAttribute("data-look", look.id);
+        card.setAttribute("title", look.name);
+        if (look.thumb) {
+          var img = el("img");
+          img.setAttribute("alt", look.name);
+          img.src = look.thumb;
+          card.appendChild(img);
+        } else {
+          var cv = el("canvas");
+          cv._w = 80; cv._h = 52;
+          var ctx = sizeCanvas(cv, 80, 52);
+          if (ctx) {
+            var hash = 0, i;
+            for (i = 0; i < look.id.length; i++) hash = (hash * 33 + look.id.charCodeAt(i)) >>> 0;
+            ctx.fillStyle = "hsl(" + (hash % 360) + ",40%,35%)";
+            ctx.fillRect(0, 0, 80, 52);
+          }
+          card.appendChild(cv);
         }
-        card.appendChild(cv);
-      }
-      card.appendChild(el("div", "dc-cp-look-name", { text: look.name }));
-      self.lookGrid.appendChild(card);
-    });
+        card.appendChild(el("div", "dc-cp-look-name", { text: look.name }));
+        self.lookGrid.appendChild(card);
+      });
+    }
+    var ci;
+    for (ci = 0; ci < this.lookGrid.children.length; ci++) {
+      var cardSel = this.lookGrid.children[ci];
+      cardSel.setAttribute("aria-selected", v.lookId === cardSel.getAttribute("data-look") ? "true" : "false");
+    }
   };
 
   ColorPanel.prototype._drawWipe = function (v) {
