@@ -1,0 +1,47 @@
+{
+  "section": "wheels",
+  "basic": {
+    "temperature": 12,
+    "tint": -4,
+    "exposure": 0.35,
+    "contrast": 8,
+    "highlights": -10,
+    "shadows": 14,
+    "whites": 4,
+    "blacks": -6,
+    "saturation": 108
+  },
+  "wheels": {
+    "shadows": { "x": -0.12, "y": 0.08, "luma": -0.05 },
+    "midtones": { "x": 0.04, "y": -0.02, "luma": 0.02 },
+    "highlights": { "x": 0.18, "y": 0.06, "luma": 0.04 }
+  },
+  "curves": {
+    "active": "rgb",
+    "rgb": [{ "x": 0, "y": 0 }, { "x": 0.25, "y": 0.22 }, { "x": 0.75, "y": 0.8 }, { "x": 1, "y": 1 }],
+    "r": [{ "x": 0, "y": 0 }, { "x": 1, "y": 1 }],
+    "g": [{ "x": 0, "y": 0 }, { "x": 1, "y": 1 }],
+    "b": [{ "x": 0, "y": 0 }, { "x": 1, "y": 1 }],
+    "hueHue": [{ "x": 0, "y": 0.5 }, { "x": 1, "y": 0.5 }],
+    "hueSat": [{ "x": 0, "y": 0.5 }, { "x": 1, "y": 0.5 }],
+    "hueLuma": [{ "x": 0, "y": 0.5 }, { "x": 1, "y": 0.5 }],
+    "lumaSat": [{ "x": 0, "y": 0.5 }, { "x": 1, "y": 0.5 }],
+    "satSat": [{ "x": 0, "y": 0.5 }, { "x": 1, "y": 0.5 }]
+  },
+  "hsl": {
+    "hue": { "lo": 0.02, "hi": 0.12, "loSoft": 0.0, "hiSoft": 0.16 },
+    "sat": { "lo": 0.15, "hi": 0.9, "loSoft": 0.08, "hiSoft": 0.96 },
+    "luma": { "lo": 0.1, "hi": 0.85, "loSoft": 0.04, "hiSoft": 0.92 },
+    "invert": false,
+    "showMask": false,
+    "correction": { "temperature": 6, "tint": 0, "exposure": 0.1, "saturation": 110 }
+  },
+  "wipe": { "enabled": true, "position": 0.42, "mode": "wipe" },
+  "looks": [
+    { "id": "daylight", "name": "Daylight", "thumb": "" },
+    { "id": "tungsten", "name": "Tungsten", "thumb": "" }
+  ],
+  "lookId": "daylight",
+  "lookIntensity": 0.8,
+  "sample": { "r": 0.72, "g": 0.41, "b": 0.28 }
+}
