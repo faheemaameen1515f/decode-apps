@@ -1,0 +1,25 @@
+.dc-ic {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 8px;
+  padding: 8px;
+  background: var(--panel);
+  color: var(--t2);
+  font: var(--fs) "Source Sans 3", "Segoe UI", sans-serif;
+}
+.dc-ic-cell {
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 6px 4px;
+  text-align: center;
+  color: var(--t2);
+}
+.dc-ic-cell:hover { background: var(--hover); color: var(--t1); }
+.dc-ic-name {
+  margin-top: 4px;
+  font-size: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

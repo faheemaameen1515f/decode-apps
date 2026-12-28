@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Own icons contact sheet</title>
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="component.css">
+  <style>
+    h2 { margin: 12px 8px 0; color: var(--t1); font-size: 13px; font-weight: 600; }
+    #speed { padding: 8px; color: var(--blue); }
+  </style>
+</head>
+<body>
+  <div id="speed">—</div>
+  <h2>100%</h2><div id="s100"></div>
+  <h2>125%</h2><div id="s125"></div>
+  <h2>150%</h2><div id="s150"></div>
+  <h2>200%</h2><div id="s200"></div>
+  <script src="icons.js"></script>
+  <script src="component.js"></script>
+  <script>
+    var t0 = performance.now();
+    DCUI.own_icons(document.getElementById("s100"), { scale: 1 });
+    DCUI.own_icons(document.getElementById("s125"), { scale: 1.25 });
+    DCUI.own_icons(document.getElementById("s150"), { scale: 1.5 });
+    DCUI.own_icons(document.getElementById("s200"), { scale: 2 });
+    var t1 = performance.now();
+    var n = Object.keys(DCUI.icons).length;
+    document.getElementById("speed").textContent = n + " icons, four sheets drawn in " + (t1 - t0).toFixed(2) + " ms";
+  </script>
+</body>
+</html>
