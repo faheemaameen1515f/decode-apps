@@ -18,7 +18,7 @@ c.destroy();
 
 - `kind`: `track` or `clip`
 - `time`: seconds, used when a keyframe is recorded
-- `tracks[]`: id, name, mute, solo, arm, faderDb, pan, automation, meter, sends, inserts
+- `tracks[]`: id, name, mute, solo, arm, faderDb, pan, automation, meter, sends, inserts, optional `wave[]` samples in -1..1
 - `master`: same without solo / arm
 - `selected`: strip ids
 - `meter`: `{l, r, peakL, peakR, clip}` levels in linear 0..1 (values up to 4 are kept). If peak is missing, peak = level. Clip is true if the flag is set or a level is >= 1.
@@ -43,9 +43,9 @@ Keys: `1` track mixer, `2` clip mixer, `M` mute, `S` solo, Up/Down fader, Left/R
 
 Machine: this Windows VM, Edge headless, not the i5-8250U. Demo has 8 tracks + master.
 
-120 full draws: min 0.40 ms, median 0.60 ms, max 4.40 ms. One `set` + draw: 1.00 ms.
+120 full draws: min 0.50 ms, median 0.60 ms, max 4.50 ms. One `set` + draw: 1.10 ms.
 
-`node test.js`: 69 checks, all passed. 32 tracks set+draw stayed under the test 250 ms guard on the stub DOM.
+`node test.js`: 72 checks, all passed. 32 tracks set+draw stayed under the test 250 ms guard on the stub DOM.
 `node hostile.js`: 100 hostile inputs, 0 failed.
 
 ## WHAT DOES NOT WORK
@@ -55,6 +55,6 @@ Machine: this Windows VM, Edge headless, not the i5-8250U. Demo has 8 tracks + m
 - When any track is soloed, other tracks dim. Their mute flags stay as the program set them. The panel does not mix audio.
 - Meter drawing uses the laid-out canvas box, measured once per draw, with 18×140 as the fallback when the box has no size. The meter fills the fader row height.
 - Meter bar colours are painted values, not CSS variables.
-- Clip mixer is the same strip UI with `kind: "clip"`. It does not show clip waveforms.
+- Clip mixer draws `wave[]` on each strip when the program supplies samples. With no samples it draws a flat line.
 - Tests use a stub DOM. They do not check meter pixels.
 - `-inf` is stored as -96, not IEEE -Infinity, so JSON stays finite.

@@ -100,7 +100,8 @@
       automation: mode,
       meter: cleanMeter(s.meter),
       sends: sends,
-      inserts: inserts
+      inserts: inserts,
+      wave: Array.isArray(s.wave) ? s.wave.slice(0, 256).map(function (n) { return clamp(num(n, 0), -1, 1); }) : []
     };
   }
 
@@ -382,6 +383,9 @@
     }
     var clip = el("div", "dc-mx-clip");
     clip.setAttribute("data-clip", strip.id);
+    var wave = el("canvas", "dc-mx-wave");
+    wave.setAttribute("data-wave", strip.id);
+    wave._w = 64; wave._h = 28;
     var row = el("div", "dc-mx-rowf");
     var meter = el("canvas", "dc-mx-meter");
     meter.setAttribute("data-meter", strip.id);
@@ -416,6 +420,7 @@
     box.appendChild(name);
     box.appendChild(ms);
     box.appendChild(clip);
+    box.appendChild(wave);
     box.appendChild(row);
     box.appendChild(db);
     box.appendChild(pan);
@@ -424,7 +429,7 @@
     box.appendChild(inserts);
     this.stripUi[strip.id] = {
       box: box, name: name, mute: mute, solo: solo, arm: arm, clip: clip,
-      meter: meter, fader: fader, cap: cap, db: db, pan: pan, pth: pth,
+      meter: meter, wave: wave, fader: fader, cap: cap, db: db, pan: pan, pth: pth,
       auto: auto, sends: sends, inserts: inserts
     };
     return box;
@@ -460,6 +465,7 @@
     if (ui.solo) ui.solo.setAttribute("aria-pressed", strip.solo ? "true" : "false");
     if (ui.arm) ui.arm.setAttribute("aria-pressed", strip.arm ? "true" : "false");
     ui.clip.className = "dc-mx-clip" + (strip.meter.clip ? " on" : "");
+    this._drawWave(ui.wave, strip.wave, v.kind === "clip");
     ui.cap.style.top = (dbToY(strip.faderDb) * 100) + "%";
     if (document.activeElement !== ui.db) ui.db.value = formatDb(strip.faderDb);
     ui.pth.style.left = ((strip.pan + 1) / 2 * 100) + "%";
@@ -481,6 +487,35 @@
       ui.inserts.appendChild(row);
     });
     this._drawMeter(ui.meter, strip.meter);
+  };
+
+  Mixer.prototype._drawWave = function (cv, wave, show) {
+    if (!cv) return;
+    cv.style.display = show ? "block" : "none";
+    if (!show) return;
+    var w = 64, h = 28, p = dpr();
+    var pw = Math.round(w * p), ph = Math.round(h * p);
+    if (cv.width !== pw) cv.width = pw;
+    if (cv.height !== ph) cv.height = ph;
+    var ctx = cv.getContext("2d");
+    if (!ctx) return;
+    if (ctx.setTransform) ctx.setTransform(p, 0, 0, p, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    if (!ctx.beginPath || !ctx.moveTo || !ctx.lineTo || !ctx.stroke) return;
+    ctx.strokeStyle = "#5fc2fe";
+    ctx.beginPath();
+    var i, x, y, n = wave && wave.length ? wave.length : 0;
+    if (!n) {
+      ctx.moveTo(0, h / 2);
+      ctx.lineTo(w, h / 2);
+    } else {
+      for (i = 0; i < n; i++) {
+        x = n === 1 ? 0 : i / (n - 1) * w;
+        y = h / 2 - wave[i] * (h / 2 - 1);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+    }
+    ctx.stroke();
   };
 
   Mixer.prototype._drawMeter = function (cv, meter) {

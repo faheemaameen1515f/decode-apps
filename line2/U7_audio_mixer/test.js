@@ -80,6 +80,7 @@ MiniNode.prototype.getBoundingClientRect = function () {
 MiniNode.prototype.getContext = function () {
   return {
     setTransform: function () {}, clearRect: function () {}, fillRect: function () {},
+    beginPath: function () {}, moveTo: function () {}, lineTo: function () {}, stroke: function () {},
     fillStyle: "", strokeStyle: ""
   };
 };
@@ -407,12 +408,24 @@ function test_meter_uses_box() {
   p.c.destroy();
 }
 
+function test_clip_wave() {
+  var p = panel(sample);
+  p.c.set({ kind: "clip", tracks: [{ id: "A1", name: "Dialogue", wave: [0, 0.5, -0.5, 0.2] }, sample.tracks[1]] });
+  assert(p.c.get().tracks[0].wave.length === 4, "clip wave kept");
+  var cv = findAttr(p.host, "data-wave", "A1");
+  assert(!!cv && cv.style.display === "block", "clip mixer shows the waveform");
+  p.c.command("setKind", { kind: "track" });
+  p.c.set({ kind: "track", tracks: p.c.get().tracks });
+  assert(findAttr(p.host, "data-wave", "A1").style.display === "none", "track mixer hides the waveform");
+  p.c.destroy();
+}
+
 [
   test_empty, test_nan_clamp, test_inf_fader, test_fader_scale, test_same_state,
   test_peak_from_state, test_automation_keyframe, test_sends_inserts,
   test_click_send_and_insert, test_send_drag, test_solo_does_not_mute_others, test_unicode_names, test_thirty_two_tracks,
   test_escape_and_drag, test_touch_drag_keyframe, test_commands_and_keys,
-  test_destroy_copy_kind, test_wrong_types, test_measure, test_meter_uses_box
+  test_destroy_copy_kind, test_wrong_types, test_measure, test_meter_uses_box, test_clip_wave
 ].forEach(function (fn) {
   try { fn(); }
   catch (err) { failed++; console.log("FAIL: " + fn.name + " threw " + err.stack); }
