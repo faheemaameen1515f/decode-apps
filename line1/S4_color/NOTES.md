@@ -51,12 +51,12 @@ Same VM (Xeon 8488C). 1920x1080:
 
 | call | 1 thread | 2 threads | 4 threads |
 | --- | ---: | ---: | ---: |
-| grade with 33-point LUT | 152.713 ms | 85.079 ms | 46.128 ms |
-| rgb_to_yuv NV12 | 18.391 ms | 12.609 ms | 4.963 ms |
+| grade with 33-point LUT | 158.504 ms | 82.888 ms | 43.809 ms |
+| rgb_to_yuv NV12 | 22.728 ms | 12.844 ms | 8.034 ms |
 
-cv2 RGB to I420 on uint8: 1.048 ms.
+cv2 RGB to I420 on uint8: 0.961 ms.
 
-numpy grade of 32x32 with the same LUT: 9.729 ms.
+numpy grade of 32x32 with the same LUT: 9.846 ms.
 
 ## WHAT DOES NOT WORK
 
@@ -68,3 +68,6 @@ numpy grade of 32x32 with the same LUT: 9.729 ms.
 - Curves clamp to 0..1, so a curve after a strong exposure clips highlights.
 - Odd YUV sizes are refused. RGB grade allows 1x1.
 - Grade does not clamp the result to 0..1. Later packs must handle values outside that range.
+- NaN and Inf in the picture, curves or LUT become 0. Grade parameters that are not finite are refused.
+- Sides larger than 16384 are refused.
+- `test_hostile.py` runs 100 hostile inputs. Each case returns a finite result or a clean error.

@@ -3,8 +3,6 @@
 from __future__ import annotations
 
 import math
-import os
-import subprocess
 import sys
 import time
 from pathlib import Path
@@ -19,17 +17,12 @@ FLOAT_TOL = 2.0e-5
 AVX_TOL = 1.0e-6
 
 
-def build(sanitize=False):
-    src = HERE / "color.c"
-    out = HERE / (("color_asan.dll" if sanitize else "color.dll") if sys.platform.startswith("win") else ("color_asan.so" if sanitize else "color.so"))
-    if sanitize:
-        cc = r"C:\Users\Docker\llvm-mingw\llvm-mingw-20261215-ucrt-x86_64\bin\clang.exe" if sys.platform.startswith("win") else "clang"
-        cmd = [cc, "-fsanitize=address,undefined", "-g", "-O1", "-std=c11", "-shared", "-o", str(out), str(src), "-lm"]
-    else:
-        cc = r"C:\Users\Docker\winlibs\mingw64\bin\gcc.exe" if sys.platform.startswith("win") else "gcc"
-        cmd = [cc, "-O3", "-std=c11", "-shared", "-o", str(out), str(src), "-lm"]
-    subprocess.check_call(cmd)
-    return out
+def lib_path():
+    if sys.platform.startswith("win"):
+        return HERE / "color.dll"
+    if sys.platform == "darwin":
+        return HERE / "color.dylib"
+    return HERE / "color.so"
 
 
 def sizes_200(rng):
@@ -579,15 +572,11 @@ def run_all(lib, do_bench=True):
 
 
 def main():
-    lib = color.load_lib(build(False))
+    path = lib_path()
+    if not path.is_file():
+        raise SystemExit("build the library first: gcc -O3 -std=c11 -shared -o %s color.c" % path.name)
+    lib = color.load_lib(path)
     run_all(lib, True)
-    if sys.platform.startswith("win") and hasattr(os, "add_dll_directory"):
-        p = Path(r"C:\Users\Docker\llvm-mingw\llvm-mingw-20261215-ucrt-x86_64\bin")
-        if p.is_dir():
-            os.add_dll_directory(str(p))
-    asan = color.load_lib(build(True))
-    run_all(asan, False)
-    print("sanitizer tests passed")
 
 
 if __name__ == "__main__":

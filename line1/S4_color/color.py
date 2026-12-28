@@ -82,18 +82,40 @@ def _as_rgba(arr, name):
         raise ColorError("%s must have shape (h, w, 4)" % name)
     if arr.shape[0] < 1 or arr.shape[1] < 1:
         raise ColorError("%s height and width must be >= 1" % name)
+    if arr.shape[0] > 16384 or arr.shape[1] > 16384:
+        raise ColorError("%s is larger than 16384 on one side" % name)
     if arr.dtype != np.float32:
         raise ColorError("%s dtype must be float32" % name)
-    return np.ascontiguousarray(arr)
+    out = np.ascontiguousarray(arr)
+    if not np.isfinite(out).all():
+        out = np.array(out, copy=True, order="C")
+        out[~np.isfinite(out)] = 0.0
+    return out
 
 
 def _ptr(a, n, name):
     if a is None:
         return None
-    a = np.ascontiguousarray(a, dtype=np.float32)
+    try:
+        a = np.ascontiguousarray(a, dtype=np.float32)
+    except (TypeError, ValueError):
+        raise ColorError("%s must have %d floats" % (name, n))
     if a.size != n:
         raise ColorError("%s must have %d floats" % (name, n))
+    if not np.isfinite(a).all():
+        a = np.array(a, copy=True)
+        a[~np.isfinite(a)] = 0.0
     return a.ctypes.data_as(ctypes.c_void_p)
+
+
+def _f(kw, name, default):
+    try:
+        v = float(kw.get(name, default))
+    except (TypeError, ValueError, OverflowError):
+        raise ColorError("%s must be a finite number" % name)
+    if not np.isfinite(v):
+        raise ColorError("%s must be a finite number" % name)
+    return v
 
 
 def grade(src, threads=1, lib=None, **kw):
@@ -105,27 +127,33 @@ def grade(src, threads=1, lib=None, **kw):
     lut_n = 0
     lut_ptr = None
     if lut is not None:
-        lut = np.ascontiguousarray(lut, dtype=np.float32)
+        try:
+            lut = np.ascontiguousarray(lut, dtype=np.float32)
+        except (TypeError, ValueError):
+            raise ColorError("lut must have shape (n,n,n,3)")
         if lut.ndim != 4 or lut.shape[3] != 3 or lut.shape[0] != lut.shape[1] or lut.shape[1] != lut.shape[2]:
             raise ColorError("lut must have shape (n,n,n,3)")
         lut_n = int(lut.shape[0])
         if lut_n not in (17, 33, 65):
             raise ColorError("lut size must be 17, 33 or 65")
+        if not np.isfinite(lut).all():
+            lut = np.array(lut, copy=True)
+            lut[~np.isfinite(lut)] = 0.0
         lut_ptr = lut.ctypes.data_as(ctypes.c_void_p)
     lib = lib or load_lib()
     rc = lib.color_grade(
         src_c.ctypes.data_as(ctypes.c_void_p), w * 4,
         dst.ctypes.data_as(ctypes.c_void_p), w * 4, w, h, threads,
-        ctypes.c_float(kw.get("exposure", 0.0)),
-        ctypes.c_float(kw.get("wb_r", 1.0)),
-        ctypes.c_float(kw.get("wb_b", 1.0)),
-        ctypes.c_float(kw.get("contrast", 1.0)),
-        ctypes.c_float(kw.get("highlights", 0.0)),
-        ctypes.c_float(kw.get("shadows", 0.0)),
-        ctypes.c_float(kw.get("whites", 0.0)),
-        ctypes.c_float(kw.get("blacks", 0.0)),
-        ctypes.c_float(kw.get("saturation", 1.0)),
-        ctypes.c_float(kw.get("vibrance", 0.0)),
+        ctypes.c_float(_f(kw, "exposure", 0.0)),
+        ctypes.c_float(_f(kw, "wb_r", 1.0)),
+        ctypes.c_float(_f(kw, "wb_b", 1.0)),
+        ctypes.c_float(_f(kw, "contrast", 1.0)),
+        ctypes.c_float(_f(kw, "highlights", 0.0)),
+        ctypes.c_float(_f(kw, "shadows", 0.0)),
+        ctypes.c_float(_f(kw, "whites", 0.0)),
+        ctypes.c_float(_f(kw, "blacks", 0.0)),
+        ctypes.c_float(_f(kw, "saturation", 1.0)),
+        ctypes.c_float(_f(kw, "vibrance", 0.0)),
         _ptr(kw.get("curve_r"), 256, "curve_r"),
         _ptr(kw.get("curve_g"), 256, "curve_g"),
         _ptr(kw.get("curve_b"), 256, "curve_b"),
@@ -133,12 +161,12 @@ def grade(src, threads=1, lib=None, **kw):
         _ptr(kw.get("hue_hue"), 256, "hue_hue"),
         _ptr(kw.get("hue_sat"), 256, "hue_sat"),
         _ptr(kw.get("hue_lum"), 256, "hue_lum"),
-        ctypes.c_float(kw.get("lift_r", 0.0)), ctypes.c_float(kw.get("lift_g", 0.0)), ctypes.c_float(kw.get("lift_b", 0.0)),
-        ctypes.c_float(kw.get("gamma_r", 1.0)), ctypes.c_float(kw.get("gamma_g", 1.0)), ctypes.c_float(kw.get("gamma_b", 1.0)),
-        ctypes.c_float(kw.get("gain_r", 1.0)), ctypes.c_float(kw.get("gain_g", 1.0)), ctypes.c_float(kw.get("gain_b", 1.0)),
+        ctypes.c_float(_f(kw, "lift_r", 0.0)), ctypes.c_float(_f(kw, "lift_g", 0.0)), ctypes.c_float(_f(kw, "lift_b", 0.0)),
+        ctypes.c_float(_f(kw, "gamma_r", 1.0)), ctypes.c_float(_f(kw, "gamma_g", 1.0)), ctypes.c_float(_f(kw, "gamma_b", 1.0)),
+        ctypes.c_float(_f(kw, "gain_r", 1.0)), ctypes.c_float(_f(kw, "gain_g", 1.0)), ctypes.c_float(_f(kw, "gain_b", 1.0)),
         lut_ptr, lut_n,
-        ctypes.c_float(kw.get("vignette", 0.0)),
-        ctypes.c_float(kw.get("grain", 0.0)),
+        ctypes.c_float(_f(kw, "vignette", 0.0)),
+        ctypes.c_float(_f(kw, "grain", 0.0)),
         ctypes.c_uint32(int(kw.get("seed", 0)) & 0xFFFFFFFF),
     )
     if rc != 0:
@@ -179,10 +207,15 @@ def yuv_to_rgb(buf, w, h, fmt="nv12", matrix="bt709", yuv_range="limited", threa
     if not isinstance(buf, np.ndarray):
         raise ColorError("buf must be a numpy array")
     threads = _check_threads(threads)
-    w = int(w)
-    h = int(h)
+    try:
+        w = int(w)
+        h = int(h)
+    except (TypeError, ValueError, OverflowError):
+        raise ColorError("YUV width and height must be integers")
     if (w & 1) or (h & 1) or w < 2 or h < 2:
         raise ColorError("YUV needs even width and height of at least 2")
+    if w > 16384 or h > 16384:
+        raise ColorError("YUV size is larger than 16384 on one side")
     if fmt not in FMT or matrix not in MAT or yuv_range not in ("limited", "full"):
         raise ColorError("unknown YUV format, matrix or range")
     buf = np.ascontiguousarray(buf, dtype=np.uint8)
