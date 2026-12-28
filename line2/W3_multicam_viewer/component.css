@@ -44,6 +44,7 @@
 }
 .dc-mc-tile.preview { border-color: var(--render); }
 .dc-mc-tile.program { border-color: var(--bad); }
+.dc-mc-tile.both { border-color: var(--bad); box-shadow: inset 0 0 0 2px var(--render); }
 .dc-mc-tile img, .dc-mc-tile canvas {
   width: 100%;
   height: 100%;

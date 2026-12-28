@@ -82,6 +82,7 @@ function test_switch_and_record() {
   assert(ev.after.audio === 2, "audio follows");
   assert(ev.after.cuts.length === 1 && ev.after.cuts[0].time === 2.5, "cut recorded");
   p.c.set(ev.after);
+  assert(String(p.c._tiles[2].className).indexOf("both") >= 0, "preview and program on one tile show both frames");
   p.c.command("switchCamera", { camera: 8 });
   assert(p.c.get().program === 2, "out of range ignored");
   p.c.destroy();

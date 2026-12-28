@@ -248,7 +248,7 @@
       }
       v.cameras.forEach(function (cam, i) {
         var tile = self._tiles[i];
-        tile.className = "dc-mc-tile" + (i === v.program ? " program" : i === v.preview ? " preview" : "");
+        tile.className = "dc-mc-tile" + (i === v.program && i === v.preview ? " both" : i === v.program ? " program" : i === v.preview ? " preview" : "");
         var img = tile.children[0];
         if (cam.picture) {
           if (img.src !== cam.picture) img.src = cam.picture;

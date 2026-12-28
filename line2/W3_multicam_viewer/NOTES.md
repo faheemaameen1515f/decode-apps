@@ -35,16 +35,16 @@ Keys: 1-9 switch, R record, A follow audio, Space play, arrows change the select
 
 Machine: this Windows VM, Edge headless, not the i5-8250U.
 
-30 draws of a 6-camera grid: min 0.00 ms, median 0.00 ms, max 0.50 ms.
+30 draws of a 6-camera grid: min 0.00 ms, median 0.00 ms, max 0.10 ms.
 
-`node test.js`: 26 checks, all passed.
+`node test.js`: 27 checks, all passed.
 `node hostile.js`: 100 hostile inputs, 0 failed.
 
 ## WHAT DOES NOT WORK
 
 - Pictures are whatever URL the program gives. This pack does not decode video or keep cameras in sync.
 - Tiles are reused while the camera count stays the same. A new picture URL still replaces the image `src`.
-- Yellow and red are CSS borders. If preview equals program, the tile shows red only.
+- Yellow and red are CSS borders. If preview equals program, the tile shows a red border and a yellow inner frame.
 - Drag a cut row left or right to change its time. Escape cancels the drag. The list is not a full timeline.
 - Audio follow is a flag and an index. This pack plays no sound.
 - A switch while paused still changes program. A cut is recorded only when `playing` and `recording` are both true.
