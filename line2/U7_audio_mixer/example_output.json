@@ -1,0 +1,12 @@
+{
+  "type": "keyframe",
+  "args": {
+    "id": "A1",
+    "param": "faderDb",
+    "time": 12.5,
+    "value": -3,
+    "mode": "touch"
+  },
+  "before": { "id": "A1", "faderDb": -1.5 },
+  "after": { "id": "A1", "faderDb": -3 }
+}

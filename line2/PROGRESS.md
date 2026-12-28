@@ -1,5 +1,5 @@
 # Progress
 
-Finished packs: U6_color_panel
-Current pack: U7_audio_mixer
-Next pack: U8_project_browser
+Finished packs: U6_color_panel, U7_audio_mixer
+Current pack: U8_project_browser
+Next pack: U9_monitor_overlay

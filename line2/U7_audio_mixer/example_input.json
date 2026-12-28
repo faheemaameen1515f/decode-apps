@@ -1,0 +1,42 @@
+{
+  "kind": "track",
+  "time": 12.5,
+  "selected": ["A1"],
+  "tracks": [
+    {
+      "id": "A1",
+      "name": "Dialogue",
+      "mute": false,
+      "solo": false,
+      "arm": true,
+      "faderDb": -1.5,
+      "pan": 0,
+      "automation": "touch",
+      "meter": { "l": 0.42, "r": 0.39, "peakL": 0.61, "peakR": 0.55, "clip": false },
+      "sends": [{ "id": "S1", "name": "Reverb", "db": -12, "mute": false }],
+      "inserts": [{ "id": "I1", "name": "EQ", "bypass": false }]
+    },
+    {
+      "id": "A2",
+      "name": "Music",
+      "mute": false,
+      "solo": false,
+      "arm": false,
+      "faderDb": -8,
+      "pan": -0.1,
+      "automation": "read",
+      "meter": { "l": 0.22, "r": 0.25, "peakL": 0.3, "peakR": 0.31, "clip": false },
+      "sends": [{ "id": "S1", "name": "Reverb", "db": -18, "mute": false }],
+      "inserts": []
+    }
+  ],
+  "master": {
+    "id": "master",
+    "name": "Master",
+    "mute": false,
+    "faderDb": 0,
+    "pan": 0,
+    "automation": "read",
+    "meter": { "l": 0.5, "r": 0.48, "peakL": 0.7, "peakR": 0.66, "clip": false }
+  }
+}
