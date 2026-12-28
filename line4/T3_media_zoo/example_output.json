@@ -1,0 +1,15 @@
+{
+  "bytes": 5590,
+  "channels": 2,
+  "fps": "24",
+  "has_beep": true,
+  "height": 90,
+  "kind": "rate",
+  "name": "rate_24.mp4",
+  "readable_barcode": true,
+  "sample_rate": 48000,
+  "seconds": 1.0,
+  "width": 160,
+  "frame_0_barcode": 0,
+  "frame_5_barcode": 5
+}

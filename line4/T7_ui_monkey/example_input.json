@@ -1,0 +1,6 @@
+{
+  "seed": 3,
+  "steps": 40,
+  "forbidden": ["forbid", "Forbidden"],
+  "page": "demo.html"
+}

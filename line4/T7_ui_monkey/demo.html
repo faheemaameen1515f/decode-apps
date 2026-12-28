@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Monkey demo</title>
+  <style>
+    body { font-family: sans-serif; margin: 12px; }
+    .cut { width: 40px; height: 16px; overflow: hidden; white-space: nowrap; }
+    .overA { position: absolute; left: 20px; top: 420px; }
+    .overB { position: absolute; left: 28px; top: 424px; }
+    button, input { margin: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Demo page</h1>
+  <button id="ok">Works</button>
+  <button id="forbid" data-bug="forbid">Forbidden</button>
+  <a id="leave" href="https://example.com/">Leave</a>
+  <input id="field" value="">
+
+  <button id="b1" data-bug="throw1" data-throw="1">Throw 1</button>
+  <button id="b2" data-bug="throw2" data-throw="1">Throw 2</button>
+  <button id="b3" data-bug="throw3" data-throw="1">Throw 3</button>
+  <button id="b4" data-bug="noop1" data-noop="1">Noop 1</button>
+  <button id="b5" data-bug="noop2" data-noop="1">Noop 2</button>
+  <button id="b6" data-bug="noop3" data-noop="1">Noop 3</button>
+  <button id="b7" data-bug="blur1" data-blur="1">Blur 1</button>
+  <button id="b8" data-bug="blur2" data-blur="1">Blur 2</button>
+  <button id="b9" data-bug="slow1" data-slow="1">Slow 1</button>
+  <button id="b10" data-bug="slow2" data-slow="1">Slow 2</button>
+
+  <div id="c1" class="cut" data-bug="cut1">This text is cut off badly</div>
+  <div id="c2" class="cut" data-bug="cut2">Another cut off line here</div>
+  <div id="c3" class="cut" data-bug="cut3">Third cut off text block</div>
+  <div id="c4" class="cut" data-bug="cut4">Fourth cut off text block</div>
+
+  <div id="o1" class="overA" data-bug="over1">Overlap one A</div>
+  <div id="o2" class="overB" data-bug="over1">Overlap one B</div>
+  <div id="o3" class="overA" style="top:460px" data-bug="over2">Overlap two A</div>
+  <div id="o4" class="overB" style="top:464px" data-bug="over2">Overlap two B</div>
+  <div id="o5" class="overA" style="top:500px" data-bug="over3">Overlap three A</div>
+  <div id="o6" class="overB" style="top:504px" data-bug="over3">Overlap three B</div>
+  <div id="o7" class="overA" style="top:540px" data-bug="over4">Overlap four A</div>
+  <div id="o8" class="overB" style="top:544px" data-bug="over4">Overlap four B</div>
+
+  <div id="c5" class="cut" data-bug="cut5">Fifth cut off text block</div>
+  <button id="b11" data-bug="noop4" data-noop="1">Noop 4</button>
+  <button id="b12" data-bug="throw4" data-throw="1">Throw 4</button>
+  <button id="b13" data-bug="slow3" data-slow="1">Slow 3</button>
+  <button id="b14" data-bug="blur3" data-blur="1">Blur 3</button>
+  <div id="c6" class="cut" data-bug="cut6">Sixth cut off text block</div>
+  <button id="b15" data-bug="noop5" data-noop="1">Noop 5</button>
+
+  <pre id="report"></pre>
+  <script src="monkey.js"></script>
+  <script>
+    function boom(name) { throw new Error(name); }
+    document.getElementById("b1").onclick = function () { boom("throw1"); };
+    document.getElementById("b2").onclick = function () { boom("throw2"); };
+    document.getElementById("b3").onclick = function () { boom("throw3"); };
+    document.getElementById("b12").onclick = function () { boom("throw4"); };
+    document.getElementById("b7").onclick = function () { document.activeElement && document.activeElement.blur(); document.body.focus(); };
+    document.getElementById("b8").onclick = function () { document.activeElement && document.activeElement.blur(); };
+    document.getElementById("b14").onclick = function () { document.activeElement && document.activeElement.blur(); };
+    function slow() {
+      var t = performance.now();
+      while (performance.now() - t < 60) {}
+    }
+    document.getElementById("b9").onclick = slow;
+    document.getElementById("b10").onclick = slow;
+    document.getElementById("b13").onclick = slow;
+    document.getElementById("ok").onclick = function () { document.getElementById("ok").textContent = "Works!"; };
+
+    window.addEventListener("load", function () {
+      var report = runMonkey({seed: 3, steps: 40, forbidden: ["forbid", "Forbidden"]});
+      document.getElementById("report").textContent = JSON.stringify(report);
+      document.title = "FOUND:" + report.planted_found.length;
+    });
+  </script>
+</body>
+</html>

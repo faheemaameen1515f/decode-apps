@@ -1,0 +1,11 @@
+{
+  "ffmpeg": "ffmpeg",
+  "spec": {
+    "name": "rate_24.mp4",
+    "kind": "rate",
+    "fps": "24",
+    "seconds": 1.0,
+    "width": 160,
+    "height": 90
+  }
+}

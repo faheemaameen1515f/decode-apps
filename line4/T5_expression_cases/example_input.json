@@ -1,0 +1,4 @@
+{
+  "expression": "linear(time, 0, 1, 0, 10)",
+  "scene": {"time": 0.5, "value": 0}
+}
