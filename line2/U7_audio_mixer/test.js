@@ -420,12 +420,30 @@ function test_clip_wave() {
   p.c.destroy();
 }
 
+function test_read_automation() {
+  var p = panel();
+  p.c.set({
+    time: 1,
+    tracks: [{ id: "A1", faderDb: 0, automation: "read", keys: [{ time: 0, param: "fader", value: -12 }, { time: 2, param: "fader", value: 0 }] }]
+  });
+  var fader = findAttr(p.host, "data-fader", "A1");
+  var mid = fader.children[0].style.top;
+  p.c.set({
+    time: 0,
+    tracks: [{ id: "A1", faderDb: 0, automation: "read", keys: [{ time: 0, param: "fader", value: -12 }, { time: 2, param: "fader", value: 0 }] }]
+  });
+  var start = findAttr(p.host, "data-fader", "A1").children[0].style.top;
+  assert(p.c.get().tracks[0].faderDb === 0, "stored fader stays");
+  assert(mid !== start, "read mode moves the cap between keys");
+  p.c.destroy();
+}
+
 [
   test_empty, test_nan_clamp, test_inf_fader, test_fader_scale, test_same_state,
   test_peak_from_state, test_automation_keyframe, test_sends_inserts,
   test_click_send_and_insert, test_send_drag, test_solo_does_not_mute_others, test_unicode_names, test_thirty_two_tracks,
   test_escape_and_drag, test_touch_drag_keyframe, test_commands_and_keys,
-  test_destroy_copy_kind, test_wrong_types, test_measure, test_meter_uses_box, test_clip_wave
+  test_destroy_copy_kind, test_wrong_types, test_measure, test_meter_uses_box, test_clip_wave, test_read_automation
 ].forEach(function (fn) {
   try { fn(); }
   catch (err) { failed++; console.log("FAIL: " + fn.name + " threw " + err.stack); }

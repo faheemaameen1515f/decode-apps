@@ -101,8 +101,28 @@
       meter: cleanMeter(s.meter),
       sends: sends,
       inserts: inserts,
-      wave: Array.isArray(s.wave) ? s.wave.slice(0, 256).map(function (n) { return clamp(num(n, 0), -1, 1); }) : []
+      wave: Array.isArray(s.wave) ? s.wave.slice(0, 256).map(function (n) { return clamp(num(n, 0), -1, 1); }) : [],
+      keys: Array.isArray(s.keys) ? s.keys.map(function (k) {
+        k = k && typeof k === "object" ? k : {};
+        return { time: Math.max(0, num(k.time, 0)), param: k.param === "pan" ? "pan" : "fader", value: num(k.value, 0) };
+      }).sort(function (a, b) { return a.time - b.time; }) : []
     };
+  }
+
+  function readKey(strip, param, time, fallback) {
+    if (strip.automation !== "read" || !strip.keys.length) return fallback;
+    var prev = null, next = null, i, k;
+    for (i = 0; i < strip.keys.length; i++) {
+      k = strip.keys[i];
+      if (k.param !== param) continue;
+      if (k.time <= time) prev = k;
+      else { next = k; break; }
+    }
+    if (!prev && !next) return fallback;
+    if (!prev) return next.value;
+    if (!next || next.time === prev.time) return prev.value;
+    var t = (time - prev.time) / (next.time - prev.time);
+    return prev.value + (next.value - prev.value) * t;
   }
 
   function defaultState() {
@@ -466,9 +486,11 @@
     if (ui.arm) ui.arm.setAttribute("aria-pressed", strip.arm ? "true" : "false");
     ui.clip.className = "dc-mx-clip" + (strip.meter.clip ? " on" : "");
     this._drawWave(ui.wave, strip.wave, v.kind === "clip");
-    ui.cap.style.top = (dbToY(strip.faderDb) * 100) + "%";
-    if (document.activeElement !== ui.db) ui.db.value = formatDb(strip.faderDb);
-    ui.pth.style.left = ((strip.pan + 1) / 2 * 100) + "%";
+    var shownDb = readKey(strip, "fader", v.time, strip.faderDb);
+    var shownPan = readKey(strip, "pan", v.time, strip.pan);
+    ui.cap.style.top = (dbToY(shownDb) * 100) + "%";
+    if (document.activeElement !== ui.db) ui.db.value = formatDb(shownDb);
+    ui.pth.style.left = ((clamp(shownPan, -1, 1) + 1) / 2 * 100) + "%";
     ui.auto.value = strip.automation;
     ui.sends.innerHTML = "";
     if (!strip.sends.length) ui.sends.textContent = TEXT.sends;

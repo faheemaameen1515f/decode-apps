@@ -18,7 +18,7 @@ c.destroy();
 
 - `kind`: `track` or `clip`
 - `time`: seconds, used when a keyframe is recorded
-- `tracks[]`: id, name, mute, solo, arm, faderDb, pan, automation, meter, sends, inserts, optional `wave[]` samples in -1..1
+- `tracks[]`: id, name, mute, solo, arm, faderDb, pan, automation, meter, sends, inserts, optional `wave[]` samples in -1..1, optional `keys[]` `{time, param, value}`
 - `master`: same without solo / arm
 - `selected`: strip ids
 - `meter`: `{l, r, peakL, peakR, clip}` levels in linear 0..1 (values up to 4 are kept). If peak is missing, peak = level. Clip is true if the flag is set or a level is >= 1.
@@ -43,15 +43,15 @@ Keys: `1` track mixer, `2` clip mixer, `M` mute, `S` solo, Up/Down fader, Left/R
 
 Machine: this Windows VM, Edge headless, not the i5-8250U. Demo has 8 tracks + master.
 
-120 full draws: min 0.50 ms, median 0.60 ms, max 4.50 ms. One `set` + draw: 1.10 ms.
+120 full draws: min 0.50 ms, median 0.60 ms, max 4.80 ms. One `set` + draw: 1.10 ms.
 
-`node test.js`: 72 checks, all passed. 32 tracks set+draw stayed under the test 250 ms guard on the stub DOM.
+`node test.js`: 74 checks, all passed. 32 tracks set+draw stayed under the test 250 ms guard on the stub DOM.
 `node hostile.js`: 100 hostile inputs, 0 failed.
 
 ## WHAT DOES NOT WORK
 
 - Drag a send row left or right to set its level. A click with no move still mutes the send. Insert click still bypasses.
-- Automation modes share one record path. The panel does not play back automation or thin keyframes.
+- In `read`, the fader and pan follow `keys` at `time`. Other automation modes share one record path. The panel does not thin keyframes.
 - When any track is soloed, other tracks dim. Their mute flags stay as the program set them. The panel does not mix audio.
 - Meter drawing uses the laid-out canvas box, measured once per draw, with 18×140 as the fallback when the box has no size. The meter fills the fader row height.
 - Meter bar colours are painted values, not CSS variables.
