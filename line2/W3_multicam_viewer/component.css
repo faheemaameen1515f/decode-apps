@@ -59,6 +59,30 @@
   background: rgba(0,0,0,0.45);
   padding: 0 4px;
 }
+.dc-mc-ruler {
+  position: relative;
+  height: 18px;
+  margin: 0 8px;
+  background: var(--field);
+  border-top: 1px solid var(--line);
+}
+.dc-mc-head {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 18px;
+  background: var(--blue);
+}
+.dc-mc-mark {
+  position: absolute;
+  top: 3px;
+  width: 6px;
+  height: 12px;
+  margin-left: -3px;
+  background: var(--t2);
+  cursor: pointer;
+}
+.dc-mc-mark.sel { background: var(--blue); }
 .dc-mc-cuts {
   height: 72px;
   overflow: auto;

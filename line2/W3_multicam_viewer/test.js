@@ -109,6 +109,11 @@ function test_change_cut() {
   p.c.command("changeCut", { index: 1, camera: 2, time: 3.5 });
   assert(ev.after.cuts[1].time === 3.5, "cuts re-sorted");
   assert(ev.after.cuts[1].camera === 2, "cut camera changed");
+  p.c.set({ cameras: cams(3), time: 2, cuts: [{ time: 1, camera: 0 }, { time: 4, camera: 1 }] });
+  assert(p.c.ruler.children.length === 3, "ruler has playhead and two cuts");
+  var mark = p.c.ruler.children[2];
+  mark.dispatchEvent({ type: "pointerdown", target: mark, clientX: 20, clientY: 4, bubbles: true });
+  assert(ev.after.selectedCut === 1, "ruler mark selects the cut");
   p.c.destroy();
 }
 

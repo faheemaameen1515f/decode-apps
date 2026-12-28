@@ -98,9 +98,11 @@
     bar.appendChild(this.recBtn);
     bar.appendChild(this.followBtn);
     this.grid = el("div", "dc-mc-grid");
+    this.ruler = el("div", "dc-mc-ruler");
     this.cutsEl = el("div", "dc-mc-cuts");
     this.rootEl.appendChild(bar);
     this.rootEl.appendChild(this.grid);
+    this.rootEl.appendChild(this.ruler);
     this.rootEl.appendChild(this.cutsEl);
     this.host.appendChild(this.rootEl);
   };
@@ -258,6 +260,20 @@
         tile.children[1].textContent = (i + 1) + "  " + cam.name;
       });
     }
+    var span = Math.max(1, v.time);
+    var ci;
+    for (ci = 0; ci < v.cuts.length; ci++) if (v.cuts[ci].time > span) span = v.cuts[ci].time;
+    this.ruler.innerHTML = "";
+    var head = el("div", "dc-mc-head");
+    head.style.left = (clamp(v.time / span, 0, 1) * 100) + "%";
+    this.ruler.appendChild(head);
+    v.cuts.forEach(function (cut, i) {
+      var mark = el("div", "dc-mc-mark" + (i === v.selectedCut ? " sel" : ""));
+      mark.setAttribute("data-cut", String(i));
+      mark.setAttribute("title", cut.time.toFixed(2) + "s  cam " + (cut.camera + 1));
+      mark.style.left = (clamp(cut.time / span, 0, 1) * 100) + "%";
+      self.ruler.appendChild(mark);
+    });
     this.cutsEl.innerHTML = "";
     v.cuts.forEach(function (cut, i) {
       var row = el("div", "dc-mc-cut" + (i === v.selectedCut ? " sel" : ""), {
