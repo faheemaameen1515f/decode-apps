@@ -13,7 +13,7 @@ Each cut may hold `words`, `audio`, `sr`, `frames`, and `colour` as RGB gains. T
 
 ## Measured numbers
 
-Run on this VM, 28 Dec 2026. `python test_compare.py`: all 6 tests passed.
+Run on this VM, 28 Dec 2026. `python test_compare.py`: all 7 tests passed.
 
 | check | value |
 | --- | ---: |
@@ -30,6 +30,6 @@ Run on this VM, 28 Dec 2026. `python test_compare.py`: all 6 tests passed.
 - A spelling change is caught only when the two words share a start of 3 letters.
 - Sound offset uses a 1 ms envelope search up to 2 s. A noisy second device can lock on the wrong lag.
 - Loudness is whole-cut RMS. A louder ending with a quieter start can cancel out.
-- Picture match uses mean brightness per frame. A colour swap that keeps the same mean is missed.
+- Picture match uses mean brightness plus left and right halves. A change inside one half that keeps those means is still missed.
 - Colour compare needs the grade numbers. It does not read colour from the frames.
 - Python 3.12 was used here. The line asks for 3.13.

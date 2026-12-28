@@ -142,11 +142,25 @@ def _sound_offset(xa, xb, sr, max_s):
     return best / 1000.0
 
 
-def _frame_mean(frame):
+def _frame_sig(frame):
     arr = np.array(frame, dtype=np.float64, copy=True)
     if arr.size == 0:
-        return 0.0
-    return float(np.mean(arr))
+        return (0.0, 0.0, 0.0)
+    if arr.ndim == 3:
+        gray = np.mean(arr, axis=2)
+    else:
+        gray = arr
+    if gray.ndim != 2 or gray.shape[1] < 2:
+        m = float(np.mean(gray))
+        return (m, m, m)
+    mid = gray.shape[1] // 2
+    return (float(np.mean(gray)), float(np.mean(gray[:, :mid])), float(np.mean(gray[:, mid:])))
+
+
+def _frame_delta(a, b):
+    sa = _frame_sig(a)
+    sb = _frame_sig(b)
+    return max(abs(sa[i] - sb[i]) for i in range(3))
 
 
 def compare(old, new, params=None):
@@ -255,7 +269,7 @@ def compare(old, new, params=None):
         n = min(len(fa), len(fb))
         diffs = 0
         for i in range(n):
-            if abs(_frame_mean(fa[i]) - _frame_mean(fb[i])) >= params["picture_delta"]:
+            if _frame_delta(fa[i], fb[i]) >= params["picture_delta"]:
                 diffs += 1
         if diffs or len(fa) != len(fb):
             changes.append(

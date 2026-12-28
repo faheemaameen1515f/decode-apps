@@ -95,6 +95,16 @@ def test_sound_and_picture_match():
         _fail("picture change missed: %s" % r["changes"])
 
 
+def test_picture_layout_change():
+    left = [[[200, 200, 200] for _ in range(4)] + [[20, 20, 20] for _ in range(4)] for _ in range(6)]
+    right = [[[20, 20, 20] for _ in range(4)] + [[200, 200, 200] for _ in range(4)] for _ in range(6)]
+    old = {"words": [], "sr": 16000, "frames": [left]}
+    new = {"words": [], "sr": 16000, "frames": [right]}
+    r = compare.compare(old, new)
+    if "picture" not in _kinds(r):
+        _fail("left/right swap with same mean missed: %s" % r["changes"])
+
+
 def test_identical_is_quiet():
     cut = {
         "words": _words([("aaj", 0.0, 0.2), ("hum", 0.2, 0.4)]),
@@ -141,6 +151,7 @@ def _run():
         test_added_removed_moved_changed,
         test_loudness_and_colour,
         test_sound_and_picture_match,
+        test_picture_layout_change,
         test_identical_is_quiet,
         test_edges_and_determinism,
         test_precision_recall,
