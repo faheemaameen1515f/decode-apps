@@ -2,6 +2,6 @@
 
 Finished packs: U6_color_panel, U7_audio_mixer, U8_project_browser, U9_monitor_overlay, U10_own_icons, W1_scopes, W2_audio_editors, W3_multicam_viewer
 Hostile inputs: 100 per pack, all passed.
-Finished repairs: U9 program picture, U10 save and reveal icons, U8 rename focus and row reuse, plus earlier pack repairs
-Current pack: U6 HSL mask paint
-Next pack: U8 column hide, then leftover NOTES items until budget ends
+Finished repairs: U6 HSL mask paint, U9 program picture, U10 save and reveal icons, plus earlier pack repairs
+Current pack: U8 column hide
+Next pack: leftover NOTES items until budget ends

@@ -938,6 +938,15 @@
         ctx.fillStyle = col;
         ctx.fillRect(clamp(p, 0, 1) * w - 1, 0, 3, h);
       }
+      if (v.hsl.showMask) {
+        ctx.fillStyle = "rgba(0,0,0,0.55)";
+        for (x = 0; x < w; x++) {
+          var u = x / (w - 1);
+          var inside = r.lo <= r.hi ? (u >= r.loSoft && u <= r.hiSoft) : (u >= r.loSoft || u <= r.hiSoft);
+          if (v.hsl.invert) inside = !inside;
+          if (!inside) ctx.fillRect(x, 0, 1, h);
+        }
+      }
       mark(r.loSoft, "#6a6a6a");
       mark(r.lo, "#d0d0d0");
       mark(r.hi, "#d0d0d0");

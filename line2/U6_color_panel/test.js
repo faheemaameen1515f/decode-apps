@@ -331,6 +331,8 @@ function test_hsl_wrap_and_order() {
   p.c.command("setHslInvert", { invert: true });
   assert(ev.after.hsl.invert === true, "invert flag");
   assert(ev.after.hsl.hue.lo === 0.9, "invert does not move handles");
+  p.c.set({ section: "hsl", hsl: { showMask: true, hue: { lo: 0.2, hi: 0.6, loSoft: 0.1, hiSoft: 0.7 } } });
+  assert(p.c.get().hsl.showMask === true, "show mask stays on");
   p.c.destroy();
 }
 
