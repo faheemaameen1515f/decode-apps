@@ -109,6 +109,11 @@
     };
   }
 
+  function addKey(strip, param, time, value) {
+    strip.keys.push({ time: Math.max(0, num(time, 0)), param: param === "pan" ? "pan" : "fader", value: value });
+    strip.keys.sort(function (a, b) { return a.time - b.time; });
+  }
+
   function readKey(strip, param, time, fallback) {
     if (strip.automation !== "read" || !strip.keys.length) return fallback;
     var prev = null, next = null, i, k;
@@ -318,12 +323,14 @@
       if (this._records(strip)) {
         type = "keyframe";
         extra = { id: strip.id, param: "faderDb", time: s.time, value: strip.faderDb, mode: strip.automation };
+        addKey(strip, "fader", s.time, strip.faderDb);
       }
     } else if (name === "setPan" && strip) {
       strip.pan = clamp(num(args.pan, strip.pan), -1, 1);
       if (this._records(strip)) {
         type = "keyframe";
         extra = { id: strip.id, param: "pan", time: s.time, value: strip.pan, mode: strip.automation };
+        addKey(strip, "pan", s.time, strip.pan);
       }
     } else if (name === "setMute" && strip) {
       strip.mute = !!args.mute;
@@ -709,6 +716,9 @@
         value: drag.hit.kind === "fader" ? strip.faderDb : strip.pan,
         mode: strip.automation
       };
+      addKey(strip, drag.hit.kind === "fader" ? "fader" : "pan", after.time, args.value);
+      after = normalize(after);
+      strip = findStrip(after, strip.id);
       if (strip.automation === "touch") {
         var orig = findStrip(drag.before, strip.id);
         if (orig) {

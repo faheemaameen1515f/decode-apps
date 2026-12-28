@@ -234,6 +234,7 @@ function test_automation_keyframe() {
   assert(ev.type === "keyframe", "touch mode records keyframe");
   assert(ev.args.time === 4, "keyframe uses state time");
   assert(ev.args.value === -3, "keyframe value");
+  assert(ev.after.tracks[0].keys.length === 1 && ev.after.tracks[0].keys[0].value === -3, "touch stores the key");
   assert(p.c.get().tracks[0].faderDb === -1.5, "waits for set");
   p.c.command("setFader", { id: "A2", db: -6 });
   assert(ev.type === "setFader", "read mode is a mix change");
