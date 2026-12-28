@@ -1,0 +1,6 @@
+{
+  "type": "dragOut",
+  "args": { "ids": ["m1"] },
+  "before": { "selected": ["m1"] },
+  "after": { "selected": ["m1"] }
+}

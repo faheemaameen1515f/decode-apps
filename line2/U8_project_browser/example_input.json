@@ -1,0 +1,13 @@
+{
+  "view": "list",
+  "currentBin": "day1",
+  "bins": [{ "id": "day1", "name": "Day 1", "parent": "root" }],
+  "search": "",
+  "sort": { "column": "name", "dir": "asc" },
+  "filters": { "type": "", "label": "", "missing": false },
+  "selected": ["m1"],
+  "items": [
+    { "id": "m1", "name": "A-cam wide", "bin": "day1", "type": "video", "duration": 12.5, "fps": 24, "size": 8400000, "codec": "h264", "label": "blue", "usage": 2, "missing": false, "in": 0.1, "out": 0.9 },
+    { "id": "m2", "name": "Room tone", "bin": "day1", "type": "audio", "duration": 40, "fps": 0, "size": 1200000, "codec": "aac", "label": "green", "usage": 1, "missing": true }
+  ]
+}
