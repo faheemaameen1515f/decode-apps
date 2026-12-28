@@ -1,0 +1,50 @@
+{
+  "n": 40000,
+  "joins": [
+    {
+      "at_s": 1.2,
+      "from_s": 0.384,
+      "score": 0.999999912043279,
+      "why": "spectrum match 1.000 at 0.384 s"
+    },
+    {
+      "at_s": 1.971,
+      "from_s": 0.384,
+      "score": 0.999999912043279,
+      "why": "spectrum match 1.000 at 0.384 s"
+    }
+  ],
+  "proposals": [
+    {
+      "kind": "join",
+      "a": 1.2,
+      "b": 1.2449999999999999,
+      "score": 0.999999912043279,
+      "why": "spectrum match 1.000 at 0.384 s"
+    },
+    {
+      "kind": "join",
+      "a": 1.971,
+      "b": 2.016,
+      "score": 0.999999912043279,
+      "why": "spectrum match 1.000 at 0.384 s"
+    },
+    {
+      "kind": "duck",
+      "a": 0.0,
+      "b": 2.5,
+      "score": 0.85,
+      "why": "speech from 0.00 to 2.50 s; duck 13.0 dB plus voice-fight"
+    },
+    {
+      "kind": "lift",
+      "a": 0.9,
+      "b": 1.08,
+      "score": 0.75,
+      "why": "section change at 0.90 s"
+    }
+  ],
+  "notes": [
+    "music mid band is strong under speech (share 1.22)"
+  ]
+}

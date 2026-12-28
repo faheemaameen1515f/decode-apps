@@ -1,0 +1,29 @@
+{
+  "sr": 16000,
+  "target_s": 2.5,
+  "words": [
+    {
+      "w": "baat",
+      "a": 0.7,
+      "b": 1.2,
+      "line": 0,
+      "conf": 0.9
+    }
+  ],
+  "lines": [
+    {
+      "i": 0,
+      "text": "hook",
+      "a": 0.0,
+      "b": 0.9,
+      "section": "hook"
+    },
+    {
+      "i": 1,
+      "text": "body",
+      "a": 0.9,
+      "b": 2.5,
+      "section": "body"
+    }
+  ]
+}
