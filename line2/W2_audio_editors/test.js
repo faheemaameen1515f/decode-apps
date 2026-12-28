@@ -188,6 +188,15 @@ function test_commands_destroy() {
   assert(p.c.get().effect === "eq", "destroy");
 }
 
+function test_gate_gr() {
+  var p = panel();
+  p.c.set({ effect: "gate", gate: { gr: 12 } });
+  assert(p.c.get().gate.gr === 12, "gate gr kept");
+  p.c.set({ gate: { gr: 99 } });
+  assert(p.c.get().gate.gr === 36, "gate gr clamped");
+  p.c.destroy();
+}
+
 function test_wrong_effect() {
   var p = panel();
   p.c.set({ effect: "flanger", spectrum: "no" });
@@ -198,7 +207,7 @@ function test_wrong_effect() {
 
 [
   test_empty_nan, test_eq_curve, test_comp_curve, test_bands_count, test_bypass_preset_param,
-  test_all_effects, test_escape_and_keys, test_commands_destroy, test_wrong_effect
+  test_all_effects, test_escape_and_keys, test_commands_destroy, test_gate_gr, test_wrong_effect
 ].forEach(function (fn) {
   try { fn(); }
   catch (err) { failed++; console.log("FAIL: " + fn.name + " threw " + err.stack); }

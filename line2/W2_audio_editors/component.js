@@ -39,7 +39,7 @@
       eq: { bands: bands },
       compressor: { threshold: -18, ratio: 4, knee: 6, attack: 10, release: 80, makeup: 0, gr: 0 },
       limiter: { ceiling: -1, release: 50, gr: 0 },
-      gate: { threshold: -40, range: -60, attack: 5, hold: 20, release: 80 },
+      gate: { threshold: -40, range: -60, attack: 5, hold: 20, release: 80, gr: 0 },
       reverb: { size: 0.4, decay: 1.8, mix: 0.2, predelay: 20 },
       deesser: { freq: 6500, threshold: -24, range: -8 },
       spectrum: [],
@@ -72,7 +72,7 @@
     take(d.compressor, s.compressor, ["threshold", "ratio", "knee", "attack", "release", "makeup", "gr"],
       [-60, 1, 0, 0.1, 1, -12, 0], [0, 20, 24, 200, 2000, 24, 36]);
     take(d.limiter, s.limiter, ["ceiling", "release", "gr"], [-12, 1, 0], [0, 1000, 36]);
-    take(d.gate, s.gate, ["threshold", "range", "attack", "hold", "release"], [-80, -80, 0.1, 0, 1], [0, 0, 200, 500, 2000]);
+    take(d.gate, s.gate, ["threshold", "range", "attack", "hold", "release", "gr"], [-80, -80, 0.1, 0, 1, 0], [0, 0, 200, 500, 2000, 36]);
     take(d.reverb, s.reverb, ["size", "decay", "mix", "predelay"], [0, 0.1, 0, 0], [1, 10, 1, 200]);
     take(d.deesser, s.deesser, ["freq", "threshold", "range"], [2000, -60, -24], [16000, 0, 0]);
     d.spectrum = Array.isArray(s.spectrum) ? s.spectrum.map(function (v) { return clamp(num(v, 0), 0, 1); }) : [];
@@ -362,7 +362,7 @@
       if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
     ctx.stroke();
-    var gr = v.effect === "compressor" ? v.compressor.gr : v.effect === "limiter" ? v.limiter.gr : 0;
+    var gr = v.effect === "compressor" ? v.compressor.gr : v.effect === "limiter" ? v.limiter.gr : v.gate.gr;
     ctx.fillStyle = "#5cbf74";
     ctx.fillRect(w - 22, 10, 12, h - 20);
     ctx.fillStyle = "#e0a03a";
