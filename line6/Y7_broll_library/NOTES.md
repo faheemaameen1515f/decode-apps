@@ -23,6 +23,9 @@ Run on this VM, 28 Dec 2026. `python test_broll.py`: all 6 tests passed.
 | index 1000 pictures of 16×16 | 1758 ms |
 | sqlite file after those 1000 | 782336 bytes |
 | second index of the same 200 pictures | 16.2 ms, 200 skipped |
+| index 20000 pictures of 8×8 | 31092 ms |
+| sqlite file after those 20000 | 15372288 bytes |
+| second index of the same 20000 | 1558 ms, 20000 skipped |
 
 ## Example
 
@@ -37,5 +40,5 @@ Run on this VM, 28 Dec 2026. `python test_broll.py`: all 6 tests passed.
 - Text search reads file and folder names, plus a short three-language list. A picture named `IMG_2033` cannot be found by what it shows.
 - Similar search uses a 4×4×4 colour histogram and the same hash. Two shots with the same palette and different action rank close.
 - OpenCV on this VM crashed while reading a hand-written uncompressed AVI. Video files that OpenCV cannot read are skipped. A `.clip` folder of pictures is the safe clip form here.
-- 20 000 files were not indexed on this run. 1000 tiny pictures took 1758 ms and 782336 bytes.
+- 20 000 tiny 8×8 pictures indexed in 31092 ms. Real camera files will take longer, because each file must be decoded.
 - Python 3.12 was used here. The line asks for 3.13.
