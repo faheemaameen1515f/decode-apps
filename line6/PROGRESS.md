@@ -1,5 +1,5 @@
 # Progress
 
-Finished packs: Y1_voice_repair, Y2_sync, Y3_music_bed, Y4_mistake_finder, Y5_pace_doctor, Y6_attention_map, Y7_broll_library, Y8_caption_motion, Y9_thumbnail_lab
-Current pack: Y10_version_compare
-Next pack: Y11_publish_pack
+Finished packs: Y1_voice_repair, Y2_sync, Y3_music_bed, Y4_mistake_finder, Y5_pace_doctor, Y6_attention_map, Y7_broll_library, Y8_caption_motion, Y9_thumbnail_lab, Y10_version_compare
+Current pack: Y11_publish_pack
+Next pack: none

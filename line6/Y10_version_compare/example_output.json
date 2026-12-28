@@ -1,0 +1,18 @@
+{
+  "changes": [
+    {
+      "kind": "added",
+      "text": "Added 'baat'.",
+      "score": 0.84,
+      "why": "word only in the new cut"
+    }
+  ],
+  "sound_offset_s": null,
+  "params": {
+    "move_s": 0.08,
+    "loud_db": 1.5,
+    "colour_delta": 0.06,
+    "picture_delta": 12.0,
+    "max_offset_s": 2.0
+  }
+}
