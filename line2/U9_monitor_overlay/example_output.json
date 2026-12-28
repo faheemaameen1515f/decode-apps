@@ -1,0 +1,6 @@
+{
+  "type": "move",
+  "args": { "handle": "move" },
+  "before": { "transform": { "x": 0.5, "y": 0.5 } },
+  "after": { "transform": { "x": 0.54, "y": 0.51 } }
+}
