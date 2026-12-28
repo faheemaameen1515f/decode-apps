@@ -73,18 +73,18 @@ Machine: this Windows VM, Edge headless, `demo.html`.
 
 Playhead `set` (preview + bar only), 40 frames:
 
-- median 0.20 ms
-- p95 0.60 ms
-- max 0.80 ms
+- median 0.30 ms
+- p95 1.10 ms
+- max 1.10 ms
 
 Full rebuild `set` (file name change), 20 frames:
 
-- median 2.5 ms
-- max 3.0 ms
+- median 3.90 ms
+- max 4.70 ms
 
-`correctState` × 2000 in Node: 106 ms (about 0.05 ms each).
+`correctState` × 2000 in Node: 96–169 ms.
 
-`node test.js`: 70 passed, 0 failed.
+`node test.js`: 75 passed, 0 failed.
 
 ## WHAT DOES NOT WORK
 
@@ -94,7 +94,7 @@ Full rebuild `set` (file name change), 20 frames:
 - Timecode is non-drop. 29.97 is shown as 30 frames per second.
 - Size estimate will not match a real H.264 / HEVC file.
 - Own preset ids use the preset count, so two saves with the same name after a delete can collide if the host does not keep the list.
-- Empty Location always shows a note, even before the user tries to queue.
+- Queue is blocked while Location is empty. The empty-location note appears only after a queue attempt.
 - Search is substring match, not fuzzy.
 - No audio waveform on the in/out bar.
 - Keyboard Space / I / O are ignored while a text field is focused, which is intended, but there is no separate shortcut map editor here.

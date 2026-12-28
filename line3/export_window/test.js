@@ -551,6 +551,25 @@ function test_empty_and_one_pixel_source() {
   c.destroy();
 }
 
+function test_empty_folder_blocks_queue() {
+  var DCUI = load();
+  var host = hostEl(document);
+  var c = DCUI.export_window(host);
+  var s = sampleState();
+  s.folder = "";
+  c.set(s);
+  assert(c.corrected().notes.indexOf("Location is empty.") < 0, "no note before queue");
+  var ev = null;
+  c.on("change", function (e) { ev = e; });
+  c.command("queue");
+  assert(ev && ev.type === "queueBlocked", "queue blocked");
+  assert(ev.after.showFolderNote === true, "note flag");
+  c.set(ev.after);
+  assert(c.corrected().notes.indexOf("Location is empty.") >= 0, "note after queue");
+  assert(c.get().queue.length === 0, "no job");
+  c.destroy();
+}
+
 function test_notes_visible_in_dom() {
   var DCUI = load();
   var host = hostEl(document);
@@ -613,6 +632,7 @@ var tests = [
   test_destroy_twice,
   test_commands_list,
   test_empty_and_one_pixel_source,
+  test_empty_folder_blocks_queue,
   test_notes_visible_in_dom,
   test_apply_preset_match_source,
   test_measure_correct_speed

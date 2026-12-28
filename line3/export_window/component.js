@@ -203,6 +203,7 @@
       tab: "video",
       queue: [],
       queueSeq: 0,
+      showFolderNote: false,
       notes: []
     };
   }
@@ -299,7 +300,7 @@
     if (cleaned !== String(state.fileName == null ? "" : state.fileName)) notes.push(TEXT.noteName);
     state.fileName = cleaned;
     state.folder = String(state.folder == null ? "" : state.folder);
-    if (!state.folder) notes.push(TEXT.noteFolder);
+    if (!state.folder && state.showFolderNote) notes.push(TEXT.noteFolder);
 
     var video = Object.assign({}, state.video);
     var size = resolveMatchSize(state, video);
@@ -1123,6 +1124,11 @@
           commit("pause", args, next);
         } else if (name === "queue") {
           var corrected = correctState(next);
+          if (!corrected.folder) {
+            next.showFolderNote = true;
+            commit("queueBlocked", args, next);
+            return api;
+          }
           var seq = num(corrected.queueSeq, 0) + 1;
           var job = {
             id: "job-" + seq,
