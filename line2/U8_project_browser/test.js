@@ -184,6 +184,13 @@ function test_sort_filter() {
   p.c.visible().forEach(function (it) { assert(it.type === "audio", "type filter"); });
   p.c.set({ items: makeItems(20), filters: { missing: true, type: "", label: "" } });
   p.c.visible().forEach(function (it) { assert(it.missing, "missing filter"); });
+  p.c.set({ items: makeItems(20), filters: { missing: false, type: "", label: "blue" } });
+  p.c.visible().forEach(function (it) { assert(it.label === "blue", "label filter"); });
+  var ev;
+  p.c.on("change", function (e) { ev = e; });
+  p.c.labelSel.value = "green";
+  p.c.labelSel.dispatchEvent({ type: "change", target: p.c.labelSel, bubbles: true });
+  assert(ev && ev.after.filters.label === "green", "label select sets filter");
   p.c.destroy();
 }
 
@@ -301,6 +308,18 @@ function test_click_bin_and_item() {
   p.c.destroy();
 }
 
+function test_root_hides_bin_items() {
+  var p = panel();
+  p.c.set({
+    currentBin: "root",
+    bins: [{ id: "b1", name: "Day 1", parent: "root" }],
+    items: [{ id: "1", name: "Root clip", bin: "root" }, { id: "2", name: "Bin clip", bin: "b1" }]
+  });
+  var ids = p.c.visible().map(function (it) { return it.id; }).join(",");
+  assert(ids === "1", "root shows only root items, got " + ids);
+  p.c.destroy();
+}
+
 function test_same_state() {
   var p = panel();
   var s = { items: makeItems(8), search: "Clip 1" };
@@ -315,7 +334,8 @@ function test_same_state() {
 [
   test_empty, test_nan_and_mutate, test_bin_and_search, test_sort_filter, test_rename,
   test_select_and_drag, test_virtual_5000, test_icon_view, test_keys_and_commands,
-  test_unicode_emoji, test_destroy_copy, test_wrong_types, test_click_bin_and_item, test_same_state
+  test_unicode_emoji, test_destroy_copy, test_wrong_types, test_click_bin_and_item,
+  test_root_hides_bin_items, test_same_state
 ].forEach(function (fn) {
   try { fn(); }
   catch (err) { failed++; console.log("FAIL: " + fn.name + " threw " + err.stack); }

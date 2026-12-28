@@ -19,6 +19,7 @@
     empty: "No items",
     panel: "Project",
     typeAll: "All types",
+    labelAll: "All labels",
     missingOnly: "Missing only"
   };
 
@@ -143,7 +144,7 @@
     var i, it;
     for (i = 0; i < state.items.length; i++) {
       it = state.items[i];
-      if (bin !== "root" && it.bin !== bin) continue;
+      if (it.bin !== bin) continue;
       if (state.filters.type && it.type !== state.filters.type) continue;
       if (state.filters.label && it.label !== state.filters.label) continue;
       if (state.filters.missing && !it.missing) continue;
@@ -204,8 +205,16 @@
       o.textContent = t || TEXT.typeAll;
       this.typeSel.appendChild(o);
     }.bind(this));
+    this.labelSel = el("select", "dc-pb-btn");
+    ["", "none", "blue", "green", "yellow", "red"].forEach(function (t) {
+      var o = document.createElement("option");
+      o.setAttribute("value", t);
+      o.textContent = t || TEXT.labelAll;
+      this.labelSel.appendChild(o);
+    }.bind(this));
     top.appendChild(this.search);
     top.appendChild(this.typeSel);
+    top.appendChild(this.labelSel);
     top.appendChild(this.btnMissing);
     top.appendChild(this.btnList);
     top.appendChild(this.btnIcon);
@@ -253,6 +262,7 @@
     this.scroll.addEventListener("scroll", this._bound.scroll);
     this.search.addEventListener("input", this._bound.input);
     this.typeSel.addEventListener("change", this._bound.change);
+    this.labelSel.addEventListener("change", this._bound.change);
     this.rootEl.addEventListener("pointermove", this._bound.move);
     this._bound.up = function () { self._dragIds = null; self._dragStart = null; self._fromPointer = false; };
     if (root.addEventListener) root.addEventListener("pointerup", this._bound.up);
@@ -266,6 +276,7 @@
     this.scroll.removeEventListener("scroll", this._bound.scroll);
     this.search.removeEventListener("input", this._bound.input);
     this.typeSel.removeEventListener("change", this._bound.change);
+    this.labelSel.removeEventListener("change", this._bound.change);
     this.rootEl.removeEventListener("pointermove", this._bound.move);
     if (root.removeEventListener) root.removeEventListener("pointerup", this._bound.up);
   };
@@ -357,6 +368,7 @@
     this._vis = vis;
     if (document.activeElement !== this.search) this.search.value = v.search;
     this.typeSel.value = v.filters.type;
+    this.labelSel.value = v.filters.label;
     this.btnList.setAttribute("aria-pressed", v.view === "list" ? "true" : "false");
     this.btnIcon.setAttribute("aria-pressed", v.view === "icon" ? "true" : "false");
     this.btnMissing.setAttribute("aria-pressed", v.filters.missing ? "true" : "false");
@@ -589,7 +601,7 @@
   };
 
   Browser.prototype._onFilter = function () {
-    this.command("setFilter", { type: this.typeSel.value });
+    this.command("setFilter", { type: this.typeSel.value, label: this.labelSel.value });
   };
 
   Browser.prototype._onKey = function (e) {
