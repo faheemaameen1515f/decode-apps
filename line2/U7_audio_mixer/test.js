@@ -292,6 +292,11 @@ function test_solo_does_not_mute_others() {
   p.c.command("setSolo", { id: "A1", solo: true });
   assert(ev.after.tracks[0].solo === true, "solo on");
   assert(ev.after.tracks[1].mute === false, "other mute flag unchanged");
+  p.c.set(ev.after);
+  var other = findAttr(p.host, "data-fader", "A2");
+  var box = other;
+  while (box && String(box.className).indexOf("dc-mx-strip") < 0) box = box.parentNode;
+  assert(box && String(box.className).indexOf("dim") >= 0, "solo dims the other strip");
   p.c.destroy();
 }
 

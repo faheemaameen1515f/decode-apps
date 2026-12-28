@@ -50,6 +50,7 @@
 }
 .dc-mx-strip.master { background: #191919; }
 .dc-mx-strip.sel { box-shadow: inset 0 0 0 1px var(--blue); }
+.dc-mx-strip.dim { opacity: 0.45; }
 .dc-mx-name {
   width: 100%;
   text-align: center;

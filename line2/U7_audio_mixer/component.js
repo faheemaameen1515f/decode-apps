@@ -436,6 +436,8 @@
     this.btnTrack.setAttribute("aria-pressed", v.kind === "track" ? "true" : "false");
     this.btnClip.setAttribute("aria-pressed", v.kind === "clip" ? "true" : "false");
     this._ensureStrips(v);
+    this._anySolo = false;
+    v.tracks.forEach(function (t) { if (t.solo) this._anySolo = true; }.bind(this));
     this._meterBox = { w: 18, h: 140 };
     var ids = Object.keys(this.stripUi);
     if (ids.length && this.stripUi[ids[0]].meter) {
@@ -451,8 +453,9 @@
     var ui = this.stripUi[strip.id];
     if (!ui) return;
     ui.name.textContent = strip.name;
+    var silent = this._anySolo && strip.id !== "master" && strip.id !== v.master.id && !strip.solo;
     ui.box.className = "dc-mx-strip" + (strip.id === "master" || strip.id === v.master.id ? " master" : "") +
-      (v.selected.indexOf(strip.id) >= 0 ? " sel" : "");
+      (v.selected.indexOf(strip.id) >= 0 ? " sel" : "") + (silent ? " dim" : "");
     ui.mute.setAttribute("aria-pressed", strip.mute ? "true" : "false");
     if (ui.solo) ui.solo.setAttribute("aria-pressed", strip.solo ? "true" : "false");
     if (ui.arm) ui.arm.setAttribute("aria-pressed", strip.arm ? "true" : "false");
