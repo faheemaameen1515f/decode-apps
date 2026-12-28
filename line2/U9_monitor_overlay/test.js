@@ -158,6 +158,8 @@ function test_masks_and_pen() {
   p.c.on("change", function (e) { ev = e; });
   p.c.command("addPenPoint", { x: 0.6, y: 0.6 });
   assert(ev.after.masks[0].points.length === 3, "add pen point");
+  var added = ev.after.masks[0].points[2];
+  assert(added.outX !== added.x || added.outY !== added.y, "new pen point starts with a handle off the point");
   p.c.command("addMask", { type: "ellipse" });
   assert(ev.after.masks.length === 2, "add ellipse");
   p.c.destroy();

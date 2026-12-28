@@ -294,7 +294,24 @@
         pen = cleanMask({ type: "pen", points: [] }, s.masks.length);
         s.masks.push(pen);
       }
-      pen.points.push(cleanPoint({ x: args.x, y: args.y }));
+      var pt = cleanPoint({ x: args.x, y: args.y });
+      var prev = pen.points.length ? pen.points[pen.points.length - 1] : null;
+      var hx = 0.04, hy = 0;
+      if (prev) {
+        var dx = pt.x - prev.x, dy = pt.y - prev.y;
+        var len = Math.sqrt(dx * dx + dy * dy) || 1;
+        hx = dx / len * 0.04;
+        hy = dy / len * 0.04;
+        if (prev.outX === prev.x && prev.outY === prev.y) {
+          prev.outX = clamp(prev.x + hx, 0, 1);
+          prev.outY = clamp(prev.y + hy, 0, 1);
+        }
+      }
+      pt.inX = clamp(pt.x - hx, 0, 1);
+      pt.inY = clamp(pt.y - hy, 0, 1);
+      pt.outX = clamp(pt.x + hx, 0, 1);
+      pt.outY = clamp(pt.y + hy, 0, 1);
+      pen.points.push(pt);
     } else if (name === "addGuide") {
       s.guides.push({ id: "g" + s.guides.length, axis: args.axis === "h" ? "h" : "v", pos: args.pos });
     } else if (name === "setGuide") {
