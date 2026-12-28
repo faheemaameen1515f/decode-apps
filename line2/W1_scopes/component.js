@@ -284,7 +284,7 @@
     }
     var clip = this.bins.clipHigh || this.bins.clipLow;
     this.read.textContent = (clip ? TEXT.clip + "  " : "") +
-      (v.hover ? ("x " + v.hover.x + " y " + v.hover.y + "  IRE " + v.hover.ire.toFixed(1) + (v.hover.traceIre != null ? "  trace " + v.hover.traceIre.toFixed(1) : "") + (v.hover.histCount != null ? "  n " + v.hover.histCount : "")) : "");
+      (v.hover ? ("x " + v.hover.x + " y " + v.hover.y + "  IRE " + v.hover.ire.toFixed(1) + (v.hover.traceIre != null ? "  trace " + v.hover.traceIre.toFixed(1) : "") + (v.hover.histCount != null ? "  n " + v.hover.histCount : "") + (v.hover.vecCount != null ? "  n " + v.hover.vecCount : "")) : "");
     this.read.style.color = clip ? "#ff6b6b" : "#4096f3";
   };
 
@@ -490,6 +490,11 @@
       s.histBin = hi;
       s.histCount = this.bins.histY[hi];
       s.ire = hi / 255 * 100;
+    }
+    if (kind === "vector" && this.bins && this.bins.vec) {
+      var vx = clamp(Math.floor(px / Math.max(1, paneW) * VEC), 0, VEC - 1);
+      var vy = clamp(Math.floor(py / Math.max(1, paneH) * VEC), 0, VEC - 1);
+      s.vecCount = this.bins.vec[vy * VEC + vx];
     }
     this.state.hover = s;
     this.draw();

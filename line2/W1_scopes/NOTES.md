@@ -27,16 +27,16 @@ Machine: this Windows VM, not the i5-8250U.
 
 Node, 480×270 float RGB, 10 analyse calls after one warm-up: 3, 3, 3, 3, 4, 4, 4, 4, 4, 5 ms.
 
-Edge headless `demo.html`, analyse + draw of four scopes, after one warm-up, 20 runs: min 5.20 ms, median 7.50 ms, max 9.50 ms. The maximum is under 12 ms.
+Edge headless `demo.html`, analyse + draw of four scopes, after one warm-up, 20 runs: min 5.00 ms, median 5.20 ms, max 6.60 ms. The maximum is under 12 ms.
 
-`node test.js`: 30 checks, all passed.
+`node test.js`: 32 checks, all passed.
 `node hostile.js`: 100 hostile inputs, 0 failed.
 
 ## WHAT DOES NOT WORK
 
 - RGB waveform composites R, G and B into one buffer. Overlap is brighter, still not a measured phosphor.
 - Vectorscope uses BT.601-style Cb/Cr. The skin line is a fixed 123° ray, not a measured skin cluster.
-- Mouse readout uses the pane under the pointer. IRE comes from the plot height. On the waveform and parade, `traceIre` is the brightest bin in that column. On the histogram, `histCount` is the luma bin under the pointer.
+- Mouse readout uses the pane under the pointer. IRE comes from the plot height. On the waveform and parade, `traceIre` is the brightest bin in that column. On the histogram, `histCount` is the luma bin under the pointer. On the vectorscope, `vecCount` is the chroma bin under the pointer.
 - Parade uses the same waveform columns for each channel, scaled into a third of the pane.
 - Tests stub the canvas. They check bins and speed of analyse, not scope pixels.
 - NaN pixels are skipped. Inf values clamp to 0 or 1.
