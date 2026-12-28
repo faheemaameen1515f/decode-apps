@@ -44,9 +44,9 @@ This pack does not process audio.
 
 Machine: this Windows VM, Edge headless, not the i5-8250U.
 
-40 draws: min 0.10 ms, median 0.20 ms, max 0.70 ms.
+40 draws: min 0.10 ms, median 0.20 ms, max 0.30 ms.
 
-`node test.js`: 35 checks, all passed.
+`node test.js`: 36 checks, all passed.
 `node hostile.js`: 100 hostile inputs, 0 failed.
 
 ## WHAT DOES NOT WORK
@@ -55,7 +55,7 @@ Machine: this Windows VM, Edge headless, not the i5-8250U.
 - EQ curve is a sum of simple bells and shelves, not the exact cascade of the audio engine.
 - Reverb view is a decaying sketch, not an impulse from the engine.
 - De-esser view is a band marker, not a live sibilance scope.
-- Q is a number field. Dragging a point changes freq and gain only.
+- Drag an EQ point to change freq and gain. Hold Alt and drag vertically to change Q. Q is also a number field.
 - Preset Voice replaces EQ bands. It does not store a full chain.
 - Gate, limiter, and compressor share one gain-reduction meter. Gate reads `gate.gr` from the program.
 - Tests stub the canvas.

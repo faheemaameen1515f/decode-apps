@@ -470,8 +470,12 @@
     var x = (e.clientX - r.left) / (r.width || 1);
     var y = (e.clientY - r.top) / (r.height || 1);
     var b = this.preview.eq.bands[this.drag.index];
-    b.freq = xToFreq(x);
-    b.gain = clamp((0.5 - y) * 48, -24, 24);
+    if (e.altKey) {
+      b.q = clamp(0.1 + (1 - y) * 17.9, 0.1, 18);
+    } else {
+      b.freq = xToFreq(x);
+      b.gain = clamp((0.5 - y) * 48, -24, 24);
+    }
     this.drag.moved = true;
     this.preview = normalize(this.preview);
     this.draw();

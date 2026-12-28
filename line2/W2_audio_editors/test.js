@@ -175,6 +175,21 @@ function test_escape_and_keys() {
   p.c.destroy();
 }
 
+function test_alt_drag_q() {
+  var p = panel();
+  p.c.set({ effect: "eq" });
+  var ev;
+  p.c.on("change", function (e) { ev = e; });
+  var band = p.c.get().eq.bands[2];
+  var x = DCUI.audio_editors.freqToX(band.freq) * 480;
+  var y = (0.5 - band.gain / 48) * 220;
+  p.c.canvas.dispatchEvent({ type: "pointerdown", target: p.c.canvas, clientX: x, clientY: y, bubbles: true });
+  windowObj.dispatch({ type: "pointermove", clientX: x, clientY: 40, altKey: true });
+  windowObj.dispatch({ type: "pointerup", clientX: x, clientY: 40, altKey: true });
+  assert(ev && ev.after.eq.bands[2].q !== band.q, "alt drag changes Q");
+  p.c.destroy();
+}
+
 function test_commands_destroy() {
   var p = panel();
   var list = p.c.commands();
@@ -207,7 +222,7 @@ function test_wrong_effect() {
 
 [
   test_empty_nan, test_eq_curve, test_comp_curve, test_bands_count, test_bypass_preset_param,
-  test_all_effects, test_escape_and_keys, test_commands_destroy, test_gate_gr, test_wrong_effect
+  test_all_effects, test_escape_and_keys, test_alt_drag_q, test_commands_destroy, test_gate_gr, test_wrong_effect
 ].forEach(function (fn) {
   try { fn(); }
   catch (err) { failed++; console.log("FAIL: " + fn.name + " threw " + err.stack); }
