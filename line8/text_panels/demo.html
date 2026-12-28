@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Text Panels</title>
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="component.css">
+  <style>#host { height: 100vh; }</style>
+</head>
+<body>
+  <div id="host"></div>
+  <script src="component.js"></script>
+  <script>
+    function makeFonts(n) {
+      var base = ["Segoe UI", "Arial", "Georgia", "Consolas", "Times New Roman", "Verdana", "Tahoma", "Impact"];
+      var fonts = [];
+      for (var i = 0; i < n; i++) {
+        fonts.push({ family: i < base.length ? base[i] : ("Studio Face " + String(i).padStart(4, "0")), favourite: i < 4 });
+      }
+      return fonts;
+    }
+    var state = {
+      tab: "character",
+      fonts: makeFonts(3000),
+      fontQuery: "",
+      glyphQuery: "",
+      recentGlyphs: ["★", "—"],
+      layers: [
+        { id: "title", selected: true, x: 120, y: 80, w: 640, h: 90, font: "Segoe UI", size: 72, leading: 86, leadingAuto: true, tracking: 0, kerning: 0, baseline: 0, fill: "#ffffff", stroke: "#000000", strokeWidth: 0, text: "Harbour Title" },
+        { id: "sub", selected: true, x: 120, y: 190, w: 420, h: 40, font: "Georgia", size: 28, leading: 34, leadingAuto: true, tracking: 20, kerning: 0, baseline: 0, fill: "#d0d0d0", stroke: "#000000", strokeWidth: 0, text: "Episode 04" }
+      ],
+      paragraph: { align: "left", indentLeft: 0, indentRight: 0, firstLine: 0, spaceBefore: 0, spaceAfter: 0 },
+      alignRelative: "selection",
+      spacing: 16,
+      composition: { width: 1920, height: 1080 }
+    };
+    var c = DCUI.text_panels(document.getElementById("host"));
+    c.set(state);
+    c.on("change", function (ev) { state = ev.after; c.set(state); });
+
+    window.measureTextPanels = function () {
+      var t0 = performance.now();
+      c.set(state);
+      var setMs = performance.now() - t0;
+      var times = [];
+      var box = document.querySelector(".dc-fonts");
+      for (var i = 0; i < 30; i++) {
+        var t1 = performance.now();
+        box.scrollTop = i * 48;
+        box.dispatchEvent(new Event("scroll"));
+        times.push(performance.now() - t1);
+      }
+      times.sort(function (a, b) { return a - b; });
+      box.scrollTop = 0;
+      c.set(state);
+      return { setMs: setMs, visible: c.visibleFonts(), scrollMedian: times[15], scrollMax: times[times.length - 1] };
+    };
+    window.addEventListener("load", function () {
+      var m = window.measureTextPanels();
+      document.body.setAttribute("data-measure", JSON.stringify(m));
+      document.title = "Text panels " + m.setMs.toFixed(2) + " ms";
+    });
+  </script>
+</body>
+</html>

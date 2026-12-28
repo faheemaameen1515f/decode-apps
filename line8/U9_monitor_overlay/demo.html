@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Monitor overlay demo</title>
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="component.css">
+  <style>
+    body { display: flex; flex-direction: column; height: 100%; }
+    #stage { flex: 1; position: relative; background: #111; }
+    #pic { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #host { position: absolute; inset: 0; }
+    #speed { padding: 6px 10px; color: var(--blue); }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="pic" width="1280" height="720"></canvas>
+    <div id="host"></div>
+  </div>
+  <div id="speed">—</div>
+  <script src="component.js"></script>
+  <script>
+    var pic = document.getElementById("pic");
+    var g = pic.getContext("2d");
+    g.fillStyle = "#243040"; g.fillRect(0, 0, 1280, 720);
+    g.fillStyle = "#c4a882"; g.beginPath(); g.arc(640, 360, 90, 0, Math.PI * 2); g.fill();
+    var state = {
+      compW: 1920, compH: 1080, zoom: 1,
+      transform: { x: 0.5, y: 0.5, scaleX: 1, scaleY: 1, rotation: 12, anchorX: 0.5, anchorY: 0.5 },
+      masks: [
+        { id: "m1", type: "rect", x: 0.2, y: 0.2, w: 0.25, h: 0.3 },
+        { id: "m2", type: "ellipse", x: 0.55, y: 0.35, w: 0.2, h: 0.25 },
+        { id: "m3", type: "pen", name: "Pen mask", points: [
+          { x: 0.3, y: 0.7, outX: 0.35, outY: 0.62 },
+          { x: 0.5, y: 0.62, inX: 0.42, inY: 0.6, outX: 0.58, outY: 0.64 },
+          { x: 0.62, y: 0.74, inX: 0.58, inY: 0.7 }
+        ] }
+      ],
+      motion: [{ t: 0, x: 0.3, y: 0.4 }, { t: 1, x: 0.5, y: 0.45 }, { t: 2, x: 0.7, y: 0.4 }],
+      guides: [{ id: "gv", axis: "v", pos: 0.5 }, { id: "gh", axis: "h", pos: 0.33 }],
+      show: { rulers: true, grid: true, safe169: true, safeShorts: false, snap: true },
+      time: 1
+    };
+    var ov = DCUI.monitor_overlay(document.getElementById("host"), {});
+    ov.set(state);
+    ov.on("change", function (ev) { ov.set(ev.after); });
+    var times = [];
+    var i;
+    for (i = 0; i < 60; i++) times.push(ov.measureDraw());
+    times.sort(function (a, b) { return a - b; });
+    document.getElementById("speed").textContent = "Overlay draw min/median/max: " +
+      times[0].toFixed(2) + " / " + times[30].toFixed(2) + " / " + times[59].toFixed(2) + " ms. Keys: V C M P H, J K L, Esc.";
+  </script>
+</body>
+</html>

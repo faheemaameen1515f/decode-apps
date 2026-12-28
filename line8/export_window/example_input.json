@@ -1,0 +1,48 @@
+{
+  "source": {
+    "name": "Harbour Interview 04",
+    "duration": 186.4,
+    "width": 1920,
+    "height": 1080,
+    "fps": 25,
+    "hasAudio": true,
+    "hasCaptions": true,
+    "workIn": 12,
+    "workOut": 140
+  },
+  "inPoint": 8,
+  "outPoint": 172,
+  "playhead": 24,
+  "fileName": "Harbour:Interview 04",
+  "folder": "D:/Exports/Harbour",
+  "presetId": "shorts",
+  "format": "h264",
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 25,
+    "field": "upper",
+    "aspect": "wide",
+    "qualityMode": "vbr2",
+    "crf": 18,
+    "bitrate": 12,
+    "maxBitrate": 16
+  },
+  "audio": {
+    "enabled": true,
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2,
+    "bitrate": 320
+  },
+  "captions": "file",
+  "loudness": {
+    "enabled": true,
+    "target": -14,
+    "truePeak": -1
+  },
+  "range": "inout",
+  "tab": "video",
+  "queue": [],
+  "queueSeq": 0
+}

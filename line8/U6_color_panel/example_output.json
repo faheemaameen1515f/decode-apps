@@ -1,0 +1,10 @@
+{
+  "type": "wheel",
+  "args": { "wheel": "highlights", "x": 0.22, "y": 0.06, "luma": 0.04 },
+  "before": {
+    "highlights": { "x": 0.18, "y": 0.06, "luma": 0.04 }
+  },
+  "after": {
+    "highlights": { "x": 0.22, "y": 0.06, "luma": 0.04 }
+  }
+}

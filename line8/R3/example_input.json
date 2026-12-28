@@ -1,0 +1,23 @@
+{
+  "packs": [
+    "U6_color_panel",
+    "U7_audio_mixer",
+    "U8_project_browser",
+    "U9_monitor_overlay",
+    "U10_own_icons",
+    "W1_scopes",
+    "W2_audio_editors",
+    "W3_multicam_viewer",
+    "export_window",
+    "captions_panel",
+    "text_panels",
+    "shortcuts_editor",
+    "effects_browser",
+    "markers_history_info",
+    "preferences",
+    "start_and_palette",
+    "template_controls",
+    "review_page"
+  ],
+  "checks": ["keyboard", "scale", "1366x768", "3000 rows", "destroy", "escape drag", "two instances"]
+}

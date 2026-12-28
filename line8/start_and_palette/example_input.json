@@ -1,0 +1,9 @@
+{
+  "query": "expt",
+  "paletteOpen": true,
+  "recentCommands": ["file.save"],
+  "recents": [
+    { "id": "p1", "name": "Harbour Interview 04", "path": "D:/Projects/Harbour.proj", "thumb": "#004b67", "modified": "Today" }
+  ],
+  "crash": { "name": "Harbour Interview 04" }
+}

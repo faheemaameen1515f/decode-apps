@@ -1,0 +1,18 @@
+.dc-fx { display: flex; flex-direction: column; height: 100%; min-height: 320px; background: var(--panel); color: var(--t2); font: var(--fs) "Source Sans 3", "Segoe UI", sans-serif; outline: none; }
+.dc-fx * { box-sizing: border-box; }
+.dc-fx-head { display: flex; gap: 6px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.dc-fx input { flex: 1; height: var(--h-ctl); background: var(--field); color: var(--t1); border: 1px solid var(--line); border-radius: var(--r); padding: 0 6px; font: inherit; }
+.dc-fx button { height: var(--h-ctl); background: var(--on); color: var(--t1); border: 1px solid var(--line); border-radius: var(--r); padding: 0 8px; font: inherit; cursor: pointer; }
+.dc-fx input:focus, .dc-fx button:focus, .dc-fx:focus { outline: 1px solid var(--blue); outline-offset: 1px; }
+.dc-fx-tree { flex: 1; overflow: auto; }
+.dc-fx-row { display: flex; align-items: center; gap: 6px; height: var(--h-row); padding: 0 8px; cursor: pointer; }
+.dc-fx-row:hover { background: var(--hover); }
+.dc-fx-row.on { background: var(--clip-sel); color: var(--t1); }
+.dc-fx-folder { color: var(--t1); font-weight: 600; }
+.dc-fx-thumb { width: 40px; height: 24px; background: var(--field); border: 1px solid var(--line); flex: none; }
+.dc-fx-badge { font-size: 10px; padding: 0 4px; border-radius: 2px; background: var(--on); color: var(--t1); }
+.dc-fx-badge.gpu { background: var(--clip); }
+.dc-fx-badge.missing { background: var(--bad); }
+.dc-fx-badge.new { background: var(--ok); color: #111; }
+.dc-fx-star { color: var(--warn); width: 16px; }
+.dc-fx-empty { padding: 12px; color: var(--t3); }

@@ -1,0 +1,6 @@
+{
+  "type": "switchCamera",
+  "args": { "camera": 1 },
+  "before": { "program": 0, "cuts": [{ "time": 1.0, "camera": 0 }] },
+  "after": { "program": 1, "cuts": [{ "time": 1.0, "camera": 0 }, { "time": 4.2, "camera": 1 }] }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Audio mixer demo</title>
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="component.css">
+  <style>
+    body { display: flex; flex-direction: column; height: 100%; }
+    #host { flex: 1; min-height: 0; }
+    #bar { padding: 6px 10px; color: var(--t2); border-top: 1px solid var(--line); }
+    #speed { color: var(--blue); }
+  </style>
+</head>
+<body>
+  <div id="host"></div>
+  <div id="bar"><span id="speed">Gesture frame: —</span> · Keys: 1 track, 2 clip, M mute, S solo, arrows fader / strip, Escape cancel.</div>
+  <script src="component.js"></script>
+  <script>
+    var names = ["Dialogue", "Lav", "Boom", "Music", "FX", "Amb", "VO", "Phone"];
+    var tracks = names.map(function (n, i) {
+      return {
+        id: "A" + (i + 1),
+        name: n,
+        mute: false, solo: false, arm: i === 0,
+        faderDb: i === 3 ? -8 : -1.5,
+        pan: (i % 3) * 0.1 - 0.1,
+        automation: i === 0 ? "touch" : "read",
+        meter: { l: 0.2, r: 0.2, peakL: 0.3, peakR: 0.3, clip: false },
+        sends: [{ id: "S1", name: "Reverb", db: -14, mute: false }, { id: "S2", name: "Delay", db: -20, mute: false }],
+        inserts: [{ id: "I1", name: "EQ", bypass: false }, { id: "I2", name: "Comp", bypass: i === 3 }]
+      };
+    });
+    var state = {
+      kind: "track",
+      time: 0,
+      selected: ["A1"],
+      tracks: tracks,
+      master: { id: "master", name: "Master", faderDb: 0, pan: 0, automation: "read",
+        meter: { l: 0.3, r: 0.3, peakL: 0.4, peakR: 0.4, clip: false } }
+    };
+    var mixer = DCUI.audio_mixer(document.getElementById("host"), {});
+    mixer.set(state);
+    mixer.on("change", function (ev) { mixer.set(ev.after); });
+    var times = [];
+    var n;
+    for (n = 0; n < 120; n++) times.push(mixer.measureDraw());
+    times.sort(function (a, b) { return a - b; });
+    var tSet0 = performance.now();
+    mixer.set(mixer.get());
+    var tSet1 = performance.now();
+    document.getElementById("speed").textContent = "Gesture frame min/median/max: " +
+      times[0].toFixed(2) + " / " + times[60].toFixed(2) + " / " + times[119].toFixed(2) +
+      " ms (120 draws); set+draw " + (tSet1 - tSet0).toFixed(2) + " ms";
+    var t = 0;
+    setInterval(function () {
+      t += 1 / 60;
+      var next = mixer.get();
+      next.time = t;
+      next.tracks.forEach(function (tr, i) {
+        var l = 0.15 + 0.55 * Math.abs(Math.sin(t * (1.2 + i * 0.17)));
+        var r = 0.15 + 0.55 * Math.abs(Math.sin(t * (1.1 + i * 0.13) + 0.4));
+        tr.meter.l = l; tr.meter.r = r;
+        tr.meter.peakL = Math.max(tr.meter.peakL * 0.96, l);
+        tr.meter.peakR = Math.max(tr.meter.peakR * 0.96, r);
+        tr.meter.clip = l >= 0.98 || r >= 0.98;
+      });
+      var ml = 0.2 + 0.5 * Math.abs(Math.sin(t));
+      next.master.meter.l = ml;
+      next.master.meter.r = ml * 0.95;
+      next.master.meter.peakL = Math.max(next.master.meter.peakL * 0.96, ml);
+      next.master.meter.peakR = Math.max(next.master.meter.peakR * 0.96, ml * 0.95);
+      mixer.set(next);
+    }, 1000 / 60);
+  </script>
+</body>
+</html>

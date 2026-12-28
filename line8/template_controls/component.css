@@ -1,0 +1,23 @@
+.dc-tpl { display: flex; flex-direction: column; height: 100%; min-height: 320px; background: var(--panel); color: var(--t2); font: var(--fs) "Source Sans 3", "Segoe UI", sans-serif; outline: none; }
+.dc-tpl * { box-sizing: border-box; }
+.dc-tpl-head { display: flex; gap: 6px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.dc-tpl button { height: var(--h-ctl); background: var(--on); color: var(--t1); border: 1px solid var(--line); border-radius: var(--r); padding: 0 8px; font: inherit; cursor: pointer; }
+.dc-tpl button.on { background: var(--tool); }
+.dc-tpl input, .dc-tpl select { height: var(--h-ctl); background: var(--field); color: var(--t1); border: 1px solid var(--line); border-radius: var(--r); padding: 0 6px; font: inherit; }
+.dc-tpl input:focus, .dc-tpl button:focus, .dc-tpl select:focus, .dc-tpl:focus { outline: 1px solid var(--blue); outline-offset: 1px; }
+.dc-tpl-body { flex: 1; overflow: auto; padding: 8px; }
+.dc-tpl-group { margin-bottom: 8px; border: 1px solid var(--line); }
+.dc-tpl-group h2 { margin: 0; padding: 6px 8px; background: var(--field); color: var(--t1); font-size: var(--fs); }
+.dc-tpl-row { display: flex; align-items: center; gap: 6px; min-height: var(--h-row); padding: 0 8px; }
+.dc-tpl-row.sel { background: var(--hover); }
+.dc-tpl-row label { width: 120px; flex: none; }
+.dc-tpl-row .grow { flex: 1; min-width: 0; }
+.dc-kf { width: 18px; height: 18px; padding: 0; border-radius: 50%; }
+.dc-kf.on { background: var(--blue); }
+.dc-media { min-width: 80px; height: 24px; background: var(--clip); color: var(--t1); padding: 0 6px; display: flex; align-items: center; }
+.dc-colour { display: flex; gap: 6px; align-items: center; }
+.dc-colour input[type="color"] { width: 28px; height: var(--h-ctl); padding: 0; background: var(--field); border: 1px solid var(--line); }
+.dc-edit-row { display: flex; gap: 4px; align-items: center; min-height: var(--h-row); }
+.dc-edit-row.depth-1 { padding-left: 12px; }
+.dc-edit-row.depth-2 { padding-left: 24px; }
+.dc-edit-row.depth-3 { padding-left: 36px; }

@@ -1,0 +1,6 @@
+{
+  "type": "eqBand",
+  "args": { "index": 1 },
+  "before": { "eq": { "bands": [{ "freq": 3000, "gain": 2.5 }] } },
+  "after": { "eq": { "bands": [{ "freq": 3400, "gain": 3.1 }] } }
+}

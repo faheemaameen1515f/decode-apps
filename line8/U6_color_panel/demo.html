@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Color panel demo</title>
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="component.css">
+  <style>
+    body { display: flex; height: 100%; }
+    #host { width: 420px; height: 100%; border-right: 1px solid var(--line); }
+    #side { flex: 1; padding: 12px; color: var(--t2); }
+    #pic { width: 480px; height: 270px; background: #222; display: block; }
+    #log { white-space: pre-wrap; font-size: 11px; color: var(--t3); }
+    #speed { color: var(--blue); }
+  </style>
+</head>
+<body>
+  <div id="host"></div>
+  <div id="side">
+    <canvas id="pic" width="480" height="270"></canvas>
+    <p id="speed">Gesture frame: —</p>
+    <p>Keys: 1-5 sections, R reset, I eyedropper, W wipe, B before, A after, arrows adjust, Escape cancel.</p>
+    <div id="log"></div>
+  </div>
+  <script src="component.js"></script>
+  <script>
+    function thumb(h) {
+      var c = document.createElement("canvas");
+      c.width = 160; c.height = 90;
+      var g = c.getContext("2d");
+      g.fillStyle = "hsl(" + h + ",45%,40%)";
+      g.fillRect(0, 0, 160, 90);
+      g.fillStyle = "hsl(" + ((h + 40) % 360) + ",50%,55%)";
+      g.fillRect(0, 50, 160, 40);
+      return c.toDataURL("image/png");
+    }
+    var looks = [];
+    var i;
+    for (i = 0; i < 12; i++) looks.push({ id: "look-" + i, name: "Look " + (i + 1), thumb: thumb(i * 28) });
+    var state = {
+      section: "wheels",
+      basic: { temperature: 8, tint: -3, exposure: 0.2, contrast: 6, highlights: -8, shadows: 10, whites: 2, blacks: -4, saturation: 106 },
+      wheels: {
+        shadows: { x: -0.1, y: 0.06, luma: -0.04 },
+        midtones: { x: 0.03, y: -0.02, luma: 0.01 },
+        highlights: { x: 0.14, y: 0.05, luma: 0.03 }
+      },
+      looks: looks,
+      lookId: "look-2",
+      lookIntensity: 0.75,
+      wipe: { enabled: true, position: 0.45, mode: "wipe" },
+      sample: { r: 0.62, g: 0.38, b: 0.27 }
+    };
+    var host = document.getElementById("host");
+    var panel = DCUI.color_panel(host, {});
+    panel.set(state);
+    var pic = document.getElementById("pic");
+    var pg = pic.getContext("2d");
+    function paintPic() {
+      var s = panel.get();
+      var grd = pg.createLinearGradient(0, 0, 480, 270);
+      grd.addColorStop(0, "#3a2a22");
+      grd.addColorStop(1, "#1a3040");
+      pg.fillStyle = grd;
+      pg.fillRect(0, 0, 480, 270);
+      pg.fillStyle = "#c4a882";
+      pg.beginPath(); pg.arc(180, 140, 50, 0, Math.PI * 2); pg.fill();
+      if (s.wipe.enabled && s.wipe.mode === "wipe") {
+        var x = s.wipe.position * 480;
+        pg.fillStyle = "rgba(0,0,0,0.35)";
+        pg.fillRect(0, 0, x, 270);
+        pg.strokeStyle = "#4096f3";
+        pg.beginPath(); pg.moveTo(x, 0); pg.lineTo(x, 270); pg.stroke();
+      }
+    }
+    paintPic();
+    panel.on("change", function (ev) {
+      document.getElementById("log").textContent = JSON.stringify(ev, null, 2);
+      panel.set(ev.after);
+      paintPic();
+    });
+    var times = [];
+    var n;
+    for (n = 0; n < 30; n++) times.push(panel.measureDraw());
+    times.sort(function (a, b) { return a - b; });
+    document.getElementById("speed").textContent = "Gesture frame min/median/max: " + times[0].toFixed(2) + " / " + times[15].toFixed(2) + " / " + times[29].toFixed(2) + " ms (30 draws)";
+    pic.addEventListener("click", function (e) {
+      var r = pic.getBoundingClientRect();
+      var x = Math.floor((e.clientX - r.left) * pic.width / r.width);
+      var y = Math.floor((e.clientY - r.top) * pic.height / r.height);
+      var d = pg.getImageData(x, y, 1, 1).data;
+      var next = panel.get();
+      next.sample = { r: d[0] / 255, g: d[1] / 255, b: d[2] / 255 };
+      panel.set(next);
+    });
+  </script>
+</body>
+</html>

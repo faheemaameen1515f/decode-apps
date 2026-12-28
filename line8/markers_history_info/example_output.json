@@ -1,0 +1,82 @@
+{
+  "corrected": {
+    "tab": "markers",
+    "duration": 60,
+    "fps": 25,
+    "playhead": 5,
+    "markers": [
+      {
+        "id": "a",
+        "time": 1,
+        "duration": 0,
+        "colour": "#5cbf74",
+        "comment": "Start",
+        "chapter": true,
+        "name": "Open"
+      },
+      {
+        "id": "b",
+        "time": 10,
+        "duration": 2,
+        "colour": "#4096f3",
+        "comment": "नमस्ते",
+        "chapter": false,
+        "name": "Note"
+      },
+      {
+        "id": "c",
+        "time": 10,
+        "duration": 0,
+        "colour": "#5cbf74",
+        "comment": "Bad",
+        "chapter": false,
+        "name": ""
+      }
+    ],
+    "markerFilter": {
+      "colour": "",
+      "chapter": false,
+      "text": "नमस्ते"
+    },
+    "selectedMarker": null,
+    "history": [
+      {
+        "id": "h1",
+        "label": "Open"
+      },
+      {
+        "id": "h2",
+        "label": "Cut"
+      }
+    ],
+    "historyIndex": 1,
+    "pendingJump": null,
+    "info": {
+      "name": "Clip A"
+    },
+    "jobs": [
+      {
+        "id": "j1",
+        "label": "Export",
+        "progress": 0.4,
+        "done": false,
+        "cancelled": false
+      }
+    ],
+    "message": {
+      "text": "Ready",
+      "kind": "info"
+    }
+  },
+  "filtered": [
+    {
+      "id": "b",
+      "time": 10,
+      "duration": 2,
+      "colour": "#4096f3",
+      "comment": "नमस्ते",
+      "chapter": false,
+      "name": "Note"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "index": 0,
+  "playhead": 1.24,
+  "places": [
+    {
+      "id": "p1",
+      "time": 1.24,
+      "reason": "Jump cut on the speaker",
+      "takes": [
+        { "id": "t1", "label": "Keep both" },
+        { "id": "t2", "label": "Trim 8 frames" }
+      ]
+    }
+  ]
+}

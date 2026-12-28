@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Project browser demo</title>
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="component.css">
+  <style>
+    #host { height: 100%; }
+    #speed { position: fixed; right: 8px; bottom: 8px; color: var(--blue); background: var(--panel); padding: 4px 8px; }
+  </style>
+</head>
+<body>
+  <div id="host"></div>
+  <div id="speed">—</div>
+  <script src="component.js"></script>
+  <script>
+    function thumb(h) {
+      var c = document.createElement("canvas");
+      c.width = 160; c.height = 90;
+      var g = c.getContext("2d");
+      g.fillStyle = "hsl(" + h + ",35%,32%)";
+      g.fillRect(0, 0, 160, 90);
+      g.fillStyle = "#d0d0d0";
+      g.fillRect(12, 50, 80, 8);
+      return c.toDataURL("image/png");
+    }
+    var bins = [
+      { id: "day1", name: "Day 1", parent: "root" },
+      { id: "day2", name: "Day 2", parent: "root" },
+      { id: "audio", name: "Audio", parent: "root" }
+    ];
+    var palette = [];
+    var items = [];
+    var i, frames, f;
+    for (i = 0; i < 24; i++) palette.push(thumb(i * 15));
+    for (i = 0; i < 5000; i++) {
+      frames = [];
+      for (f = 0; f < 6; f++) frames.push(palette[(i + f) % palette.length]);
+      items.push({
+        id: "m" + i,
+        name: i === 12 ? "संवाद take" : "Media " + i,
+        bin: i % 11 === 0 ? "root" : i % 9 === 0 ? "audio" : i % 2 ? "day1" : "day2",
+        type: i % 9 === 0 ? "audio" : "video",
+        duration: 3 + (i % 180),
+        fps: i % 9 === 0 ? 0 : 24,
+        size: 2e6 + i * 12000,
+        codec: i % 9 === 0 ? "aac" : "h264",
+        label: ["none", "blue", "green", "yellow", "red"][i % 5],
+        usage: i % 6,
+        missing: i % 97 === 0,
+        in: 0.05,
+        out: 0.85,
+        thumb: frames[0],
+        frames: frames
+      });
+    }
+    var state = { view: "list", bins: bins, currentBin: "day1", items: items, selected: ["m1"] };
+    var browser = DCUI.project_browser(document.getElementById("host"), {});
+    browser.set(state);
+    browser.on("change", function (ev) {
+      if (ev.type !== "dragOut") browser.set(ev.after);
+    });
+    var times = [];
+    for (i = 0; i < 60; i++) times.push(browser.measureDraw());
+    times.sort(function (a, b) { return a - b; });
+    document.getElementById("speed").textContent = "Day 1 list draw min/median/max: " +
+      times[0].toFixed(2) + " / " + times[30].toFixed(2) + " / " + times[59].toFixed(2) + " ms";
+  </script>
+</body>
+</html>

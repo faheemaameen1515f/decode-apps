@@ -1,0 +1,17 @@
+{
+  "tab": "character",
+  "fonts": [
+    { "family": "Segoe UI", "favourite": true },
+    { "family": "Georgia", "favourite": false },
+    { "family": "नमस्ते Sans", "favourite": false }
+  ],
+  "fontQuery": "",
+  "layers": [
+    { "id": "t1", "selected": true, "x": 10, "y": 20, "w": 100, "h": 40, "font": "Segoe UI", "size": 48, "leading": 58, "leadingAuto": true, "tracking": 0, "fill": "#ffffff", "text": "Title" },
+    { "id": "t2", "selected": true, "x": 200, "y": 80, "w": 80, "h": 30, "font": "Georgia", "size": 36, "leading": 44, "leadingAuto": true, "tracking": 10, "fill": "#ffffff", "text": "Sub" }
+  ],
+  "paragraph": { "align": "left", "indentLeft": 0, "indentRight": 0, "firstLine": 0, "spaceBefore": 0, "spaceAfter": 0 },
+  "alignRelative": "selection",
+  "spacing": 12,
+  "composition": { "width": 1920, "height": 1080 }
+}

@@ -1,0 +1,327 @@
+{
+  "corrected": {
+    "source": {
+      "name": "Harbour Interview 04",
+      "duration": 186.4,
+      "width": 1920,
+      "height": 1080,
+      "fps": 25,
+      "hasAudio": true,
+      "hasCaptions": true,
+      "workIn": 12,
+      "workOut": 140
+    },
+    "inPoint": 8,
+    "outPoint": 172,
+    "playhead": 24,
+    "playing": false,
+    "fileName": "Harbour_Interview 04",
+    "folder": "D:/Exports/Harbour",
+    "presetId": "shorts",
+    "presetQuery": "",
+    "presets": [
+      {
+        "id": "match",
+        "name": "Match Source – High Bitrate",
+        "favourite": true,
+        "builtin": true,
+        "settings": {
+          "format": "h264",
+          "video": {
+            "width": 0,
+            "height": 0,
+            "fps": 0,
+            "field": "progressive",
+            "aspect": "square",
+            "qualityMode": "vbr1",
+            "crf": 18,
+            "bitrate": 16,
+            "maxBitrate": 20
+          },
+          "audio": {
+            "enabled": true,
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": 2,
+            "bitrate": 320
+          },
+          "captions": "none",
+          "loudness": {
+            "enabled": false,
+            "target": -14,
+            "truePeak": -1
+          }
+        }
+      },
+      {
+        "id": "yt1080",
+        "name": "YouTube 1080p Full HD",
+        "favourite": true,
+        "builtin": true,
+        "settings": {
+          "format": "h264",
+          "video": {
+            "width": 1920,
+            "height": 1080,
+            "fps": 0,
+            "field": "progressive",
+            "aspect": "wide",
+            "qualityMode": "vbr2",
+            "crf": 18,
+            "bitrate": 12,
+            "maxBitrate": 16
+          },
+          "audio": {
+            "enabled": true,
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": 2,
+            "bitrate": 320
+          },
+          "captions": "none",
+          "loudness": {
+            "enabled": true,
+            "target": -14,
+            "truePeak": -1
+          }
+        }
+      },
+      {
+        "id": "yt2160",
+        "name": "YouTube 2160p 4K",
+        "favourite": true,
+        "builtin": true,
+        "settings": {
+          "format": "h264",
+          "video": {
+            "width": 3840,
+            "height": 2160,
+            "fps": 0,
+            "field": "progressive",
+            "aspect": "wide",
+            "qualityMode": "vbr2",
+            "crf": 18,
+            "bitrate": 40,
+            "maxBitrate": 50
+          },
+          "audio": {
+            "enabled": true,
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": 2,
+            "bitrate": 320
+          },
+          "captions": "none",
+          "loudness": {
+            "enabled": true,
+            "target": -14,
+            "truePeak": -1
+          }
+        }
+      },
+      {
+        "id": "shorts",
+        "name": "YouTube Shorts 1080×1920",
+        "favourite": true,
+        "builtin": true,
+        "settings": {
+          "format": "h264",
+          "video": {
+            "width": 1080,
+            "height": 1920,
+            "fps": 30,
+            "field": "progressive",
+            "aspect": "vertical",
+            "qualityMode": "vbr1",
+            "crf": 20,
+            "bitrate": 10,
+            "maxBitrate": 12
+          },
+          "audio": {
+            "enabled": true,
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": 2,
+            "bitrate": 192
+          },
+          "captions": "none",
+          "loudness": {
+            "enabled": true,
+            "target": -14,
+            "truePeak": -1
+          }
+        }
+      },
+      {
+        "id": "reels",
+        "name": "Instagram Reels 1080×1920",
+        "favourite": true,
+        "builtin": true,
+        "settings": {
+          "format": "h264",
+          "video": {
+            "width": 1080,
+            "height": 1920,
+            "fps": 30,
+            "field": "progressive",
+            "aspect": "vertical",
+            "qualityMode": "vbr1",
+            "crf": 20,
+            "bitrate": 10,
+            "maxBitrate": 12
+          },
+          "audio": {
+            "enabled": true,
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": 2,
+            "bitrate": 192
+          },
+          "captions": "none",
+          "loudness": {
+            "enabled": true,
+            "target": -14,
+            "truePeak": -1
+          }
+        }
+      },
+      {
+        "id": "tiktok",
+        "name": "TikTok 1080×1920",
+        "favourite": true,
+        "builtin": true,
+        "settings": {
+          "format": "h264",
+          "video": {
+            "width": 1080,
+            "height": 1920,
+            "fps": 30,
+            "field": "progressive",
+            "aspect": "vertical",
+            "qualityMode": "vbr1",
+            "crf": 20,
+            "bitrate": 10,
+            "maxBitrate": 12
+          },
+          "audio": {
+            "enabled": true,
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": 2,
+            "bitrate": 192
+          },
+          "captions": "none",
+          "loudness": {
+            "enabled": true,
+            "target": -14,
+            "truePeak": -1
+          }
+        }
+      },
+      {
+        "id": "gif",
+        "name": "Animated GIF",
+        "favourite": false,
+        "builtin": true,
+        "settings": {
+          "format": "gif",
+          "video": {
+            "width": 640,
+            "height": 360,
+            "fps": 15,
+            "field": "progressive",
+            "aspect": "square",
+            "qualityMode": "crf",
+            "crf": 23,
+            "bitrate": 2,
+            "maxBitrate": 2
+          },
+          "audio": {
+            "enabled": false,
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": 2,
+            "bitrate": 128
+          },
+          "captions": "none",
+          "loudness": {
+            "enabled": false,
+            "target": -14,
+            "truePeak": -1
+          }
+        }
+      },
+      {
+        "id": "prores",
+        "name": "Apple ProRes 422 HQ",
+        "favourite": false,
+        "builtin": true,
+        "settings": {
+          "format": "prores",
+          "video": {
+            "width": 0,
+            "height": 0,
+            "fps": 0,
+            "field": "progressive",
+            "aspect": "square",
+            "qualityMode": "vbr1",
+            "crf": 18,
+            "bitrate": 220,
+            "maxBitrate": 220
+          },
+          "audio": {
+            "enabled": true,
+            "codec": "pcm",
+            "sampleRate": 48000,
+            "channels": 2,
+            "bitrate": 1536
+          },
+          "captions": "none",
+          "loudness": {
+            "enabled": false,
+            "target": -23,
+            "truePeak": -1
+          }
+        }
+      }
+    ],
+    "format": "h264",
+    "video": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 25,
+      "field": "progressive",
+      "aspect": "vertical",
+      "qualityMode": "vbr2",
+      "crf": 18,
+      "bitrate": 12,
+      "maxBitrate": 16
+    },
+    "audio": {
+      "enabled": true,
+      "codec": "aac",
+      "sampleRate": 48000,
+      "channels": 2,
+      "bitrate": 320
+    },
+    "captions": "file",
+    "loudness": {
+      "enabled": true,
+      "target": -14,
+      "truePeak": -1
+    },
+    "range": "inout",
+    "tab": "video",
+    "queue": [],
+    "queueSeq": 0,
+    "notes": [
+      "The file name was cleaned.",
+      "This format is progressive. Field order was set to Progressive.",
+      "This preset uses a vertical 1080×1920 frame.",
+      "Source aspect differs from the export frame; the picture will be fit with bars."
+    ]
+  },
+  "estimateBytes": 255085600,
+  "estimateText": "243.3 MB",
+  "duration": 164
+}

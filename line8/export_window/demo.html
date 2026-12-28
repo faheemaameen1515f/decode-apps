@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Export</title>
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="component.css">
+  <style>
+    #host { height: 100vh; }
+    #log {
+      position: fixed;
+      right: 8px;
+      bottom: 8px;
+      max-width: 360px;
+      max-height: 160px;
+      overflow: auto;
+      background: var(--field);
+      border: 1px solid var(--line);
+      color: var(--t2);
+      padding: 6px;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <div id="host"></div>
+  <div id="log"></div>
+  <script src="component.js"></script>
+  <script>
+    var state = {
+      source: {
+        name: "Harbour Interview 04",
+        duration: 186.4,
+        width: 1920,
+        height: 1080,
+        fps: 25,
+        hasAudio: true,
+        hasCaptions: true,
+        workIn: 12,
+        workOut: 140
+      },
+      inPoint: 8,
+      outPoint: 172,
+      playhead: 24,
+      playing: false,
+      fileName: "Harbour_Interview_04",
+      folder: "D:/Exports/Harbour",
+      presetId: "yt1080",
+      presetQuery: "",
+      format: "h264",
+      video: { width: 1920, height: 1080, fps: 25, field: "progressive", aspect: "wide", qualityMode: "vbr2", crf: 18, bitrate: 12, maxBitrate: 16 },
+      audio: { enabled: true, codec: "aac", sampleRate: 48000, channels: 2, bitrate: 320 },
+      captions: "file",
+      loudness: { enabled: true, target: -14, truePeak: -1 },
+      range: "inout",
+      tab: "video",
+      queue: [],
+      queueSeq: 0
+    };
+
+    var logEl = document.getElementById("log");
+    function log(msg) {
+      logEl.textContent = msg + "\n" + logEl.textContent;
+    }
+
+    var c = DCUI.export_window(document.getElementById("host"));
+    c.set(state);
+    c.on("change", function (ev) {
+      log(ev.type);
+      if (ev.type === "browseFolder") return;
+      state = ev.after;
+      c.set(state);
+    });
+    c.on("queue", function (job) {
+      log("queued " + job.id + " " + job.fileName);
+    });
+
+    var last = 0;
+    var frames = [];
+    function tick(now) {
+      if (state.playing) {
+        var dt = last ? (now - last) / 1000 : 0;
+        state.playhead += dt;
+        if (state.playhead >= state.source.duration) {
+          state.playhead = 0;
+          state.playing = false;
+        }
+        var t0 = performance.now();
+        c.set(state);
+        frames.push(performance.now() - t0);
+        if (frames.length > 60) frames.shift();
+      }
+      last = now;
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    window.measureExportGesture = function () {
+      var times = [];
+      var full = [];
+      var s = JSON.parse(JSON.stringify(state));
+      for (var i = 0; i < 40; i++) {
+        s.playhead = 24 + i * 0.04;
+        var t0 = performance.now();
+        c.set(s);
+        times.push(performance.now() - t0);
+      }
+      for (var j = 0; j < 20; j++) {
+        s.fileName = "Harbour_Interview_04_" + j;
+        var t1 = performance.now();
+        c.set(s);
+        full.push(performance.now() - t1);
+      }
+      times.sort(function (a, b) { return a - b; });
+      full.sort(function (a, b) { return a - b; });
+      return {
+        median: times[Math.floor(times.length / 2)],
+        p95: times[Math.floor(times.length * 0.95)],
+        max: times[times.length - 1],
+        fullMedian: full[Math.floor(full.length / 2)],
+        fullMax: full[full.length - 1]
+      };
+    };
+
+    window.addEventListener("load", function () {
+      var m = window.measureExportGesture();
+      c.set(state);
+      document.body.setAttribute("data-measure", JSON.stringify(m));
+      var fn = document.getElementById("file-name");
+      document.body.setAttribute("data-filename", fn ? fn.value : "");
+      document.title = "Export median " + m.median.toFixed(2) + " ms";
+    });
+  </script>
+</body>
+</html>

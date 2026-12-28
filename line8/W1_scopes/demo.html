@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Scopes demo</title>
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="component.css">
+  <style>
+    body { display: flex; height: 100%; }
+    #pic { width: 480px; height: 270px; }
+    #host { flex: 1; }
+    #speed { position: fixed; left: 8px; bottom: 8px; color: var(--blue); }
+  </style>
+</head>
+<body>
+  <canvas id="pic" width="480" height="270"></canvas>
+  <div id="host"></div>
+  <div id="speed">—</div>
+  <script src="component.js"></script>
+  <script>
+    var pic = document.getElementById("pic");
+    var g = pic.getContext("2d");
+    var grd = g.createLinearGradient(0, 0, 480, 270);
+    grd.addColorStop(0, "#203040");
+    grd.addColorStop(0.5, "#c4a882");
+    grd.addColorStop(1, "#802020");
+    g.fillStyle = grd;
+    g.fillRect(0, 0, 480, 270);
+    g.fillStyle = "#f0f0f0";
+    g.fillRect(20, 20, 40, 40);
+    var img = g.getImageData(0, 0, 480, 270);
+    var scopes = DCUI.scopes(document.getElementById("host"));
+    scopes.set({
+      layout: ["waveform", "parade", "vector", "histogram"],
+      mode: "rgb",
+      brightness: 1.2,
+      image: { width: 480, height: 270, data: img.data, bytes: true, channels: 4 }
+    });
+    scopes.measure();
+    var times = [];
+    var i;
+    for (i = 0; i < 20; i++) times.push(scopes.measure());
+    times.sort(function (a, b) { return a - b; });
+    document.getElementById("speed").textContent = "480x270 analyse+draw min/median/max: " +
+      times[0].toFixed(2) + " / " + times[10].toFixed(2) + " / " + times[19].toFixed(2) + " ms";
+    pic.addEventListener("mousemove", function (e) {
+      var r = pic.getBoundingClientRect();
+      var x = Math.floor((e.clientX - r.left) * 480 / r.width);
+      var y = Math.floor((e.clientY - r.top) * 270 / r.height);
+      var s = DCUI.scopes.sampleAt({ width: 480, height: 270, data: img.data, bytes: true, channels: 4 }, x, y);
+      var st = scopes.get();
+      st.hover = s;
+      scopes.set(st);
+    });
+  </script>
+</body>
+</html>

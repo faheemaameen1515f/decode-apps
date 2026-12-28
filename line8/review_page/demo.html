@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Review Edit</title>
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="component.css">
+  <style>#host { height: 100vh; }</style>
+</head>
+<body>
+  <div id="host"></div>
+  <script src="component.js"></script>
+  <script>
+    var state = {
+      index: 0,
+      playing: false,
+      playhead: 1.24,
+      history: [],
+      places: [
+        { id: "p1", time: 1.24, reason: "Jump cut on the speaker", takes: [
+          { id: "t1", label: "Keep both", thumb: "#004b67", note: "Original" },
+          { id: "t2", label: "Trim 8 frames", thumb: "#195d76", note: "Tighter" },
+          { id: "t3", label: "Use B-roll", thumb: "#005576", note: "Cover" }
+        ]},
+        { id: "p2", time: 6.80, reason: "नमस्ते title overlaps the face", takes: [
+          { id: "u1", label: "Move title up", thumb: "#004b67" },
+          { id: "u2", label: "Drop title", thumb: "#751187" }
+        ]},
+        { id: "p3", time: 12.10, reason: "Audio pop 😀", takes: [
+          { id: "v1", label: "Crossfade", thumb: "#195d76" },
+          { id: "v2", label: "Mute 2 frames", thumb: "#004b67" }
+        ]}
+      ]
+    };
+    var c = DCUI.review_page(document.getElementById("host"));
+    c.set(state);
+    c.on("change", function (ev) { state = ev.after; c.set(state); });
+    window.measureReview = function () {
+      var times = [];
+      for (var i = 0; i < 30; i++) {
+        var s = JSON.parse(JSON.stringify(state));
+        s.playhead = 1.24 + i * 0.01;
+        var t0 = performance.now();
+        c.set(s);
+        times.push(performance.now() - t0);
+      }
+      times.sort(function (a, b) { return a - b; });
+      c.set(state);
+      return { median: times[15], max: times[times.length - 1] };
+    };
+    window.addEventListener("load", function () {
+      var m = window.measureReview();
+      document.body.setAttribute("data-measure", JSON.stringify(m));
+    });
+  </script>
+</body>
+</html>
