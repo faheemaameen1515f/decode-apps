@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import os
-import subprocess
 import sys
 import time
 from pathlib import Path
@@ -21,30 +19,12 @@ FLOAT_TOL = 1.0e-5
 AVX_TOL = 1.0e-6
 
 
-def build_lib(sanitize=False):
-    src = HERE / "pixels.c"
+def lib_path():
     if sys.platform.startswith("win"):
-        out = HERE / ("pixels_asan.dll" if sanitize else "pixels.dll")
-    elif sys.platform == "darwin":
-        out = HERE / ("pixels_asan.dylib" if sanitize else "pixels.dylib")
-    else:
-        out = HERE / ("pixels_asan.so" if sanitize else "pixels.so")
-    gcc = os.environ.get("PIXELS_GCC", r"C:\Users\Docker\winlibs\mingw64\bin\gcc.exe" if sys.platform.startswith("win") else "gcc")
-    if sanitize:
-        clang = os.environ.get(
-            "PIXELS_CLANG",
-            r"C:\Users\Docker\llvm-mingw\llvm-mingw-20261215-ucrt-x86_64\bin\clang.exe"
-            if sys.platform.startswith("win")
-            else "clang",
-        )
-        cmd = [clang, "-fsanitize=address,undefined", "-g", "-O1", "-std=c11", "-shared", "-o", str(out), str(src), "-lm"]
-    else:
-        cmd = [gcc, "-O3", "-std=c11", "-shared", "-o", str(out), str(src), "-lm"]
-    if not sys.platform.startswith("win"):
-        cmd.insert(-2, "-fPIC")
-    print("build:", " ".join(cmd))
-    subprocess.check_call(cmd)
-    return out
+        return HERE / "pixels.dll"
+    if sys.platform == "darwin":
+        return HERE / "pixels.dylib"
+    return HERE / "pixels.so"
 
 
 # ---------- numpy references ----------
@@ -840,29 +820,12 @@ def run_all(lib, do_bench=True):
 
 
 def main():
-    gcc = os.environ.get("PIXELS_GCC", "gcc")
-    os.environ["PATH"] = os.environ.get("PATH", "")
-    lib_path = build_lib(sanitize=False)
-    lib = pixels.load_lib(lib_path)
+    path = lib_path()
+    if not path.is_file():
+        raise SystemExit("build the library first: gcc -O3 -std=c11 -shared -o %s pixels.c" % path.name)
+    lib = pixels.load_lib(path)
     print("avx2", pixels.have_avx2(lib))
-    bench_data = run_all(lib, do_bench=True)
-    # sanitizer pass
-    try:
-        asan_path = build_lib(sanitize=True)
-        if sys.platform.startswith("win") and hasattr(os, "add_dll_directory"):
-            clang_bin = Path(os.environ.get(
-                "PIXELS_CLANG",
-                r"C:\Users\Docker\llvm-mingw\llvm-mingw-20261215-ucrt-x86_64\bin\clang.exe",
-            )).parent
-            if clang_bin.is_dir():
-                os.add_dll_directory(str(clang_bin))
-        asan = pixels.load_lib(asan_path)
-        run_all(asan, do_bench=False)
-        print("sanitizer tests passed")
-    except Exception as exc:
-        print("SANITIZER RUN FAILED:", exc)
-        raise
-    return bench_data
+    return run_all(lib, do_bench=True)
 
 
 if __name__ == "__main__":

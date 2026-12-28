@@ -190,6 +190,16 @@ def _as_rgba(arr, dtype, name: str):
     return arr
 
 
+def _finite_copy(arr: np.ndarray) -> np.ndarray:
+    if arr.dtype != np.float32:
+        return arr
+    if np.isfinite(arr).all():
+        return arr
+    out = np.array(arr, dtype=np.float32, copy=True, order="C")
+    out[~np.isfinite(out)] = 0.0
+    return out
+
+
 def _packed_or_copy(arr: np.ndarray):
     """Return (work, row_stride_in_elements, copied)."""
     item = arr.dtype.itemsize
@@ -232,7 +242,7 @@ def u8_to_f32(src, threads=1, lib=None):
 
 
 def f32_to_u8(src, threads=1, lib=None):
-    src = _as_rgba(src, np.float32, "src")
+    src = _finite_copy(_as_rgba(src, np.float32, "src"))
     threads = _check_threads(threads)
     work, stride, _ = _packed_or_copy(src)
     h, w = src.shape[:2]
@@ -245,7 +255,7 @@ def f32_to_u8(src, threads=1, lib=None):
 
 
 def _f32_map(fn_name, src, threads, lib):
-    src = _as_rgba(src, np.float32, "src")
+    src = _finite_copy(_as_rgba(src, np.float32, "src"))
     threads = _check_threads(threads)
     work, stride, _ = _packed_or_copy(src)
     h, w = src.shape[:2]
@@ -286,8 +296,9 @@ def _as_matte(matte, src_h, src_w):
     if matte.shape[0] != src_h or matte.shape[1] != src_w:
         raise PixelsError("matte size must match source")
     if matte.strides[1] == 4 and matte.strides[0] >= 4 * src_w and matte.strides[0] % 4 == 0:
+        matte = _finite_copy(matte)
         return matte, matte.strides[0] // 4
-    copy = np.ascontiguousarray(matte)
+    copy = np.ascontiguousarray(_finite_copy(matte))
     return copy, src_w
 
 
@@ -310,7 +321,7 @@ def blend(
     dst_xy is where source pixel (0, 0) lands in the destination.
     """
     dst = _as_rgba(dst, np.float32, "dst")
-    src = _as_rgba(src, np.float32, "src")
+    src = _finite_copy(_as_rgba(src, np.float32, "src"))
     threads = _check_threads(threads)
     if isinstance(mode, str):
         if mode not in MODE_BY_NAME:
@@ -320,6 +331,8 @@ def blend(
     if mode < 0 or mode > 37:
         raise PixelsError("blend mode must be 0..37")
     opacity = float(opacity)
+    if not np.isfinite(opacity):
+        raise PixelsError("opacity must be finite")
     dst_x, dst_y = int(dst_xy[0]), int(dst_xy[1])
     dst_h, dst_w = dst.shape[:2]
     src_h, src_w = src.shape[:2]
@@ -332,7 +345,10 @@ def blend(
         if rect_w < 0 or rect_h < 0:
             raise PixelsError("rect width and height must be >= 0")
 
-    dst_work, dst_stride, dst_copied = _packed_or_copy(dst)
+    dst_clean = _finite_copy(dst)
+    dst_work, dst_stride, dst_copied = _packed_or_copy(dst_clean)
+    if dst_clean is not dst:
+        dst_copied = True
     src_work, src_stride, _ = _packed_or_copy(src)
     if dst_work is src_work or (
         dst_work.ctypes.data == src_work.ctypes.data and dst_work.size and src_work.size

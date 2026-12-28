@@ -84,16 +84,18 @@ Machine for these numbers: Windows VM, Intel Xeon Platinum 8488C, 4 cores, 16 GB
 
 | call | 1 thread | 2 threads | 4 threads | numpy / cv2 |
 | --- | ---: | ---: | ---: | ---: |
-| u8_to_f32 | 11.860 | 6.960 | 4.839 | numpy 22.099, cv2 path 19.033 |
-| f32_to_u8 | 4.036 | 2.604 | 1.825 | |
-| srgb_to_linear | 23.163 | 13.167 | 7.625 | |
-| blend normal | 14.814 | 12.701 | 9.261 | numpy premul over 90.503 |
-| blend overlay | 82.558 | 45.556 | 26.927 | |
-| blend hue | 100.594 | 54.159 | 31.483 | |
+| u8_to_f32 | 11.307 | 6.190 | 4.759 | numpy 20.280, cv2 path 21.405 |
+| f32_to_u8 | 8.096 | 5.875 | 5.529 | |
+| srgb_to_linear | 27.493 | 15.091 | 12.821 | |
+| blend normal | 26.943 | 20.950 | 20.286 | numpy premul over 90.484 |
+| blend overlay | 93.608 | 56.077 | 38.335 | |
+| blend hue | 114.119 | 65.074 | 40.946 | |
 
 sRGB table max error against the analytic curve: 3.96e-8 (to linear), 4.66e-6 (to sRGB). Limit is 1/4096 = 2.44e-4.
 
-Tests: 200 random sizes, all 38 modes, AVX2 vs scalar, 1/2/4 threads, then the same tests on the sanitizer DLL. All passed.
+Tests: 200 random sizes, all 38 modes, AVX2 vs scalar, 1/2/4 threads. All passed. `test_hostile.py` runs 100 hostile inputs: empty, one pixel, NaN, Inf, wrong type, Hindi and emoji mode names, unaligned pointers, overlapping buffers. Each case returns a finite result or a clean error.
+
+NaN and Inf in a float picture or matte are replaced with 0 on a copy before the C call. The caller's array is left unchanged. Opacity that is NaN or Inf is refused.
 
 ## WHAT DOES NOT WORK
 
@@ -105,4 +107,5 @@ Tests: 200 random sizes, all 38 modes, AVX2 vs scalar, 1/2/4 threads, then the s
 - Float pointers must be aligned to 4 bytes. SIMD loads are unaligned at 32-byte granularity, not at 1-byte granularity.
 - Blend refuses overlapping `dst` and `src` buffers. In-place blend of a picture onto itself is not supported.
 - Values outside 0..1 are kept for several modes. Writing those results to uint8 clamps.
+- NaN and Inf are treated as 0. A picture that arrives with NaN is not refused; those samples become 0.
 - This pack does not convert YUV, warp, or blur.
