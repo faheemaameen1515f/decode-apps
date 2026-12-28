@@ -287,6 +287,14 @@ function test_curve_eval_monotone() {
   assert(almost(one, 0.6), "single point curve is flat");
 }
 
+function test_hue_wrap_cubic() {
+  var pts = [{ x: 0.2, y: 0.2 }, { x: 0.5, y: 0.8 }, { x: 0.8, y: 0.3 }];
+  var y = DCUI.color_panel.evalCurve(pts, 0.05, true);
+  var linear = 0.3 + (0.2 - 0.3) * ((0.05 + 1 - 0.8) / 0.4);
+  assert(y >= 0.2 && y <= 0.3, "wrap stays between end values, got " + y);
+  assert(Math.abs(y - linear) > 1e-4, "wrap is cubic, not the old straight line");
+}
+
 function test_wheel_command_and_reset() {
   var p = panel();
   var events = [];
@@ -515,6 +523,7 @@ var tests = [
   test_same_state_same_get,
   test_curves_clean,
   test_curve_eval_monotone,
+  test_hue_wrap_cubic,
   test_wheel_command_and_reset,
   test_hsl_wrap_and_order,
   test_looks_unicode_and_empty,

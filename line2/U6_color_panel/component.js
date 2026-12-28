@@ -274,9 +274,17 @@
       var a = pts[n - 1];
       var b = { x: pts[0].x + 1, y: pts[0].y };
       var xx = x < pts[0].x ? x + 1 : x;
+      m = curveTangents(pts, wrap);
       h = b.x - a.x;
-      t = h === 0 ? 0 : (xx - a.x) / h;
-      return lerp(a.y, b.y, t);
+      if (h <= 1e-12) return a.y;
+      t = (xx - a.x) / h;
+      t2 = t * t;
+      t3 = t2 * t;
+      y = (2 * t3 - 3 * t2 + 1) * a.y +
+        (t3 - 2 * t2 + t) * h * m[n - 1] +
+        (-2 * t3 + 3 * t2) * b.y +
+        (t3 - t2) * h * m[0];
+      return clamp(y, Math.min(a.y, b.y), Math.max(a.y, b.y));
     }
     for (i = 0; i < n - 1; i++) {
       if (x >= pts[i].x && x <= pts[i + 1].x) break;
