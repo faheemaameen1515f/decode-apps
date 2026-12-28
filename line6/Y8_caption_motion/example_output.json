@@ -1,0 +1,62 @@
+[
+  {
+    "text": "aaj",
+    "x": 72.0,
+    "y": 1523.2,
+    "w": 79.2,
+    "h": 55.199999999999996,
+    "size": 48.0,
+    "scale": 1.0,
+    "rot": 0.0,
+    "opacity": 1.0,
+    "blur": 0.0,
+    "colour": [
+      255,
+      255,
+      255
+    ],
+    "box": "none",
+    "score": 0.8,
+    "why": "style word_fade at t=0.60 progress 1.00"
+  },
+  {
+    "text": "hum",
+    "x": 164.64,
+    "y": 1523.2,
+    "w": 79.2,
+    "h": 55.199999999999996,
+    "size": 48.0,
+    "scale": 1.0,
+    "rot": 0.0,
+    "opacity": 1.0,
+    "blur": 0.0,
+    "colour": [
+      255,
+      255,
+      255
+    ],
+    "box": "none",
+    "score": 0.8,
+    "why": "style word_fade at t=0.60 progress 0.71"
+  },
+  {
+    "text": "baat",
+    "x": 257.28,
+    "y": 1523.2,
+    "w": 105.60000000000001,
+    "h": 55.199999999999996,
+    "size": 48.0,
+    "scale": 1.0,
+    "rot": 0.0,
+    "opacity": 0.0,
+    "blur": 0.0,
+    "colour": [
+      255,
+      255,
+      255
+    ],
+    "box": "none",
+    "score": 0.8,
+    "why": "style word_fade at t=0.60 progress 0.00"
+  }
+]

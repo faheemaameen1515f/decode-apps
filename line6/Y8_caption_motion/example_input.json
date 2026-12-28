@@ -1,0 +1,28 @@
+{
+  "words": [
+    {
+      "w": "aaj",
+      "a": 0.2,
+      "b": 0.5,
+      "line": 0,
+      "conf": 0.9
+    },
+    {
+      "w": "hum",
+      "a": 0.5,
+      "b": 0.8,
+      "line": 0,
+      "conf": 0.9
+    },
+    {
+      "w": "baat",
+      "a": 0.9,
+      "b": 1.2,
+      "line": 0,
+      "conf": 0.9
+    }
+  ],
+  "style": "word_fade",
+  "t": 0.6,
+  "platform": "shorts"
+}
