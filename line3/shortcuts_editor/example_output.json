@@ -1,0 +1,334 @@
+{
+  "corrected": {
+    "commands": [
+      {
+        "id": "file.save",
+        "label": "Save",
+        "group": "File",
+        "panel": "global"
+      },
+      {
+        "id": "file.export",
+        "label": "Export",
+        "group": "File",
+        "panel": "global"
+      },
+      {
+        "id": "edit.undo",
+        "label": "Undo",
+        "group": "Edit",
+        "panel": "global"
+      },
+      {
+        "id": "edit.redo",
+        "label": "Redo",
+        "group": "Edit",
+        "panel": "global"
+      },
+      {
+        "id": "edit.cut",
+        "label": "Cut",
+        "group": "Edit",
+        "panel": "global"
+      },
+      {
+        "id": "edit.copy",
+        "label": "Copy",
+        "group": "Edit",
+        "panel": "global"
+      },
+      {
+        "id": "edit.paste",
+        "label": "Paste",
+        "group": "Edit",
+        "panel": "global"
+      },
+      {
+        "id": "clip.speed",
+        "label": "Speed / Duration",
+        "group": "Clip",
+        "panel": "timeline"
+      },
+      {
+        "id": "seq.razor",
+        "label": "Razor",
+        "group": "Sequence",
+        "panel": "timeline"
+      },
+      {
+        "id": "play.toggle",
+        "label": "Play / Stop",
+        "group": "Playback",
+        "panel": "global"
+      },
+      {
+        "id": "play.shuttleBack",
+        "label": "Shuttle Left",
+        "group": "Playback",
+        "panel": "global"
+      },
+      {
+        "id": "play.shuttleStop",
+        "label": "Shuttle Stop",
+        "group": "Playback",
+        "panel": "global"
+      },
+      {
+        "id": "play.shuttleFwd",
+        "label": "Shuttle Right",
+        "group": "Playback",
+        "panel": "global"
+      },
+      {
+        "id": "tool.select",
+        "label": "Selection Tool",
+        "group": "Tools",
+        "panel": "timeline"
+      },
+      {
+        "id": "tool.razor",
+        "label": "Razor Tool",
+        "group": "Tools",
+        "panel": "timeline"
+      },
+      {
+        "id": "layer.new",
+        "label": "New Layer",
+        "group": "Layer",
+        "panel": "composition"
+      },
+      {
+        "id": "view.zoomIn",
+        "label": "Zoom In",
+        "group": "View",
+        "panel": "global"
+      },
+      {
+        "id": "view.zoomOut",
+        "label": "Zoom Out",
+        "group": "View",
+        "panel": "global"
+      },
+      {
+        "id": "win.export",
+        "label": "Export Window",
+        "group": "Window",
+        "panel": "global"
+      }
+    ],
+    "sets": [
+      {
+        "id": "premiere",
+        "name": "Like Premiere",
+        "builtin": true,
+        "bindings": {
+          "file.save": [
+            "Ctrl+S"
+          ],
+          "file.export": [
+            "Ctrl+M"
+          ],
+          "edit.undo": [
+            "Ctrl+Z"
+          ],
+          "edit.redo": [
+            "Ctrl+Shift+Z"
+          ],
+          "edit.cut": [
+            "Ctrl+X"
+          ],
+          "edit.copy": [
+            "Ctrl+C"
+          ],
+          "edit.paste": [
+            "Ctrl+V"
+          ],
+          "clip.speed": [
+            "Ctrl+R"
+          ],
+          "seq.razor": [
+            "Ctrl+K"
+          ],
+          "play.toggle": [
+            "Space"
+          ],
+          "play.shuttleBack": [
+            "J"
+          ],
+          "play.shuttleStop": [
+            "K"
+          ],
+          "play.shuttleFwd": [
+            "L"
+          ],
+          "tool.select": [
+            "V"
+          ],
+          "tool.razor": [
+            "C"
+          ],
+          "layer.new": [
+            "Ctrl+Alt+Y"
+          ],
+          "view.zoomIn": [
+            "="
+          ],
+          "view.zoomOut": [
+            "-"
+          ],
+          "win.export": [
+            "Ctrl+M"
+          ]
+        }
+      },
+      {
+        "id": "aftereffects",
+        "name": "Like After Effects",
+        "builtin": true,
+        "bindings": {
+          "file.save": [
+            "Ctrl+S"
+          ],
+          "file.export": [
+            "Ctrl+M"
+          ],
+          "edit.undo": [
+            "Ctrl+Z"
+          ],
+          "edit.redo": [
+            "Ctrl+Shift+Z"
+          ],
+          "edit.cut": [
+            "Ctrl+X"
+          ],
+          "edit.copy": [
+            "Ctrl+C"
+          ],
+          "edit.paste": [
+            "Ctrl+V"
+          ],
+          "clip.speed": [
+            "Ctrl+Alt+R"
+          ],
+          "seq.razor": [
+            "Ctrl+Shift+D"
+          ],
+          "play.toggle": [
+            "Space"
+          ],
+          "play.shuttleBack": [
+            "J"
+          ],
+          "play.shuttleStop": [
+            "K"
+          ],
+          "play.shuttleFwd": [
+            "L"
+          ],
+          "tool.select": [
+            "V"
+          ],
+          "tool.razor": [
+            "C"
+          ],
+          "layer.new": [
+            "Ctrl+Y"
+          ],
+          "view.zoomIn": [
+            ".",
+            "Ctrl+="
+          ],
+          "view.zoomOut": [
+            ",",
+            "Ctrl+-"
+          ],
+          "win.export": [
+            "Ctrl+M"
+          ]
+        }
+      },
+      {
+        "id": "own",
+        "name": "Own",
+        "builtin": false,
+        "bindings": {
+          "file.save": [
+            "Ctrl+S"
+          ],
+          "file.export": [
+            "Ctrl+M"
+          ],
+          "edit.undo": [
+            "Ctrl+Z"
+          ],
+          "edit.redo": [
+            "Ctrl+Shift+Z"
+          ],
+          "edit.cut": [
+            "Ctrl+X"
+          ],
+          "edit.copy": [
+            "Ctrl+C"
+          ],
+          "edit.paste": [
+            "Ctrl+V"
+          ],
+          "clip.speed": [
+            "Ctrl+R"
+          ],
+          "seq.razor": [
+            "Ctrl+K"
+          ],
+          "play.toggle": [
+            "Space"
+          ],
+          "play.shuttleBack": [
+            "J"
+          ],
+          "play.shuttleStop": [
+            "K"
+          ],
+          "play.shuttleFwd": [
+            "L"
+          ],
+          "tool.select": [
+            "V"
+          ],
+          "tool.razor": [
+            "C"
+          ],
+          "layer.new": [
+            "Ctrl+Alt+Y"
+          ],
+          "view.zoomIn": [
+            "="
+          ],
+          "view.zoomOut": [
+            "-"
+          ],
+          "win.export": [
+            "Ctrl+M"
+          ]
+        }
+      }
+    ],
+    "setId": "premiere",
+    "panel": "all",
+    "query": "",
+    "selectedId": "file.export",
+    "listening": false,
+    "importText": ""
+  },
+  "conflicts": [
+    {
+      "panel": "global",
+      "key": "Ctrl+M",
+      "commands": [
+        "file.export",
+        "win.export"
+      ]
+    }
+  ],
+  "sheet": "Shortcut sheet — Like Premiere\nFile / Save  Ctrl+S\nFile / Export  Ctrl+M\nEdit / Undo  Ctrl+Z\nEdit / Redo  Ctrl+Shift+Z\nEdit / Cut  Ctrl+X\nEdit / Copy  Ctrl+C\nEdit / Paste  Ctrl+V\nClip / Speed / Duration  Ctrl+R\nSequence / Razor  Ctrl+K\nPlayback / Play / Stop  Space\nPlayback / Shuttle Left  J\nPlayback / Shuttle Stop  K\nPlayback / Shuttle Right  L\nTools / Selection Tool  V\nTools / Razor Tool  C\nLayer / New Layer  Ctrl+Alt+Y\nView / Zoom In  =\nView / Zoom Out  -\nWindow / Export Window  Ctrl+M",
+  "json": "{\n  \"name\": \"Like Premiere\",\n  \"id\": \"premiere\",\n  \"bindings\": {\n    \"file.save\": [\n      \"Ctrl+S\"\n    ],\n    \"file.export\": [\n      \"Ctrl+M\"\n    ],\n    \"edit.undo\": [\n      \"Ctrl+Z\"\n    ],\n    \"edit.redo\": [\n      \"Ctrl+Shift+Z\"\n    ],\n    \"edit.cut\": [\n      \"Ctrl+X\"\n    ],\n    \"edit.copy\": [\n      \"Ctrl+C\"\n    ],\n    \"edit.paste\": [\n      \"Ctrl+V\"\n    ],\n    \"clip.speed\": [\n      \"Ctrl+R\"\n    ],\n    \"seq.razor\": [\n      \"Ctrl+K\"\n    ],\n    \"play.toggle\": [\n      \"Space\"\n    ],\n    \"play.shuttleBack\": [\n      \"J\"\n    ],\n    \"play.shuttleStop\": [\n      \"K\"\n    ],\n    \"play.shuttleFwd\": [\n      \"L\"\n    ],\n    \"tool.select\": [\n      \"V\"\n    ],\n    \"tool.razor\": [\n      \"C\"\n    ],\n    \"layer.new\": [\n      \"Ctrl+Alt+Y\"\n    ],\n    \"view.zoomIn\": [\n      \"=\"\n    ],\n    \"view.zoomOut\": [\n      \"-\"\n    ],\n    \"win.export\": [\n      \"Ctrl+M\"\n    ]\n  }\n}"
+}
