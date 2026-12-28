@@ -148,6 +148,23 @@ function test_input_not_mutated() {
   assert(JSON.stringify(s) === snap, "no mutate");
 }
 
+function test_ten_takes() {
+  var env = load();
+  var host = hostOf(env.document);
+  var c = env.DCUI.review_page(host);
+  var takes = [];
+  for (var i = 1; i <= 10; i++) takes.push({ id: "t" + i, label: "T" + i });
+  c.set({ places: [{ id: "p", time: 0, reason: "many", takes: takes }] });
+  var ev = null;
+  c.on("change", function (e) { ev = e; });
+  c.command("choose", { take: 10 });
+  assert(ev.after.places[0].chosen === "t10", "tenth take");
+  c.set(ev.after);
+  host.querySelector(".dc-rev").dispatchEvent({ type: "keydown", key: "]" });
+  assert(ev.after.places[0].chosen === "t1", "bracket wraps");
+  c.destroy();
+}
+
 function test_commands() {
   var env = load();
   var c = env.DCUI.review_page(hostOf(env.document));
@@ -171,7 +188,7 @@ function test_measure() {
   c.destroy();
 }
 
-var tests = [test_correct, test_keys, test_progress_and_same, test_input_not_mutated, test_commands, test_measure];
+var tests = [test_correct, test_keys, test_progress_and_same, test_input_not_mutated, test_ten_takes, test_commands, test_measure];
 for (var i = 0; i < tests.length; i++) {
   try { tests[i](); }
   catch (err) { failed += 1; console.log("FAIL " + tests[i].name + " threw " + (err && err.stack ? err.stack : err)); }

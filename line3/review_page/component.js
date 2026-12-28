@@ -11,7 +11,7 @@
     pause: "Pause (Space)",
     accept: "Accept (Enter)",
     undo: "Undo (Z)",
-    help: "1-9 choose a take. Enter accepts. Space plays. Z undoes. Up and Down move.",
+    help: "1-9 choose a take. [ and ] move through takes. Enter accepts. Space plays. Z undoes. Up and Down move.",
     decided: "decided",
     of: "of",
     place: "Place"
@@ -155,7 +155,7 @@
           if (/^#[0-9a-fA-F]{6}$/.test(t.thumb)) thumb.style.background = t.thumb;
         }
         card.appendChild(thumb);
-        card.appendChild(el(doc, "div", { className: "k", text: String(i + 1) }));
+        card.appendChild(el(doc, "div", { className: "k", text: i < 9 ? String(i + 1) : "[" + (i + 1) + "]" }));
         card.appendChild(el(doc, "div", { text: t.label }));
         if (t.note) card.appendChild(el(doc, "div", { className: "why", text: t.note }));
         card.addEventListener("click", function () { api.command("choose", { take: i + 1 }); });
@@ -181,15 +181,28 @@
       } else if (key === "z" || key === "Z") {
         api.command("undo");
         if (ev.preventDefault) ev.preventDefault();
-      } else if (key === "ArrowDown" || key === "ArrowRight") {
+      } else if (key === "ArrowDown") {
         api.command("goto", { index: view().index + 1 });
         if (ev.preventDefault) ev.preventDefault();
-      } else if (key === "ArrowUp" || key === "ArrowLeft") {
+      } else if (key === "ArrowUp") {
         api.command("goto", { index: view().index - 1 });
+        if (ev.preventDefault) ev.preventDefault();
+      } else if (key === "]" || key === "ArrowRight") {
+        api.command("stepTake", { dir: 1 });
+        if (ev.preventDefault) ev.preventDefault();
+      } else if (key === "[" || key === "ArrowLeft") {
+        api.command("stepTake", { dir: -1 });
         if (ev.preventDefault) ev.preventDefault();
       }
     }
+    function onDocKey(ev) {
+      if (destroyed) return;
+      var tag = ev.target && ev.target.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      onKey(ev);
+    }
     rootEl.addEventListener("keydown", onKey);
+    if (doc.addEventListener) doc.addEventListener("keydown", onDocKey);
 
     var api = {
       set: function (next) { state = next && typeof next === "object" ? clone(next) : defaultState(); drawAll(); return api; },
@@ -227,6 +240,16 @@
           next.playing = !v.playing;
           commit("togglePlay", args, next);
           emit("play", { playing: next.playing, playhead: next.playhead });
+        } else if (name === "stepTake") {
+          if (!place || !place.takes.length) return api;
+          var cur = 0;
+          place.takes.forEach(function (t, i) { if (t.id === place.chosen) cur = i; });
+          if (!place.chosen) cur = args.dir < 0 ? 0 : -1;
+          var ni = cur + (args.dir || 1);
+          if (ni < 0) ni = place.takes.length - 1;
+          if (ni >= place.takes.length) ni = 0;
+          api.command("choose", { take: ni + 1 });
+          return api;
         } else if (name === "undo") {
           var hist = (v.history || []).slice();
           var last = hist.pop();
@@ -248,13 +271,15 @@
           { name: "accept", label: TEXT.accept, keys: ["Enter"], args: {} },
           { name: "togglePlay", label: TEXT.play, keys: ["Space"], args: {} },
           { name: "undo", label: TEXT.undo, keys: ["Z"], args: {} },
-          { name: "goto", label: "Go to place", keys: ["ArrowUp", "ArrowDown"], args: { index: "number" } }
+          { name: "goto", label: "Go to place", keys: ["ArrowUp", "ArrowDown"], args: { index: "number" } },
+          { name: "stepTake", label: "Next take", keys: ["[", "]", "ArrowLeft", "ArrowRight"], args: { dir: "number" } }
         ];
       },
       destroy: function () {
         if (destroyed) return;
         destroyed = true;
         rootEl.removeEventListener("keydown", onKey);
+        if (doc.removeEventListener) doc.removeEventListener("keydown", onDocKey);
         if (rootEl.parentNode) rootEl.parentNode.removeChild(rootEl);
       }
     };

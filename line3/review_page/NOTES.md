@@ -16,9 +16,9 @@ One page to check an automatic edit. Doubtful places sit on the left with a reas
 </script>
 ```
 
-Open `demo.html` by double click. Click the page once if keys do nothing.
+Open `demo.html` by double click.
 
-Keys: 1-9 choose a take, Enter accepts and moves on, Space plays or pauses, Z undoes, Up/Down or Left/Right move between places.
+Keys: 1-9 choose a take, `[` and `]` or Left/Right step through takes, Enter accepts and moves on, Space plays or pauses, Z undoes, Up/Down move between places. Keys also work from the document when focus is not in a text field.
 
 Undo history is stored in `state.history`. The host must keep that field.
 
@@ -32,17 +32,16 @@ Undo history is stored in `state.history`. The host must keep that field.
 
 Machine: this Windows VM, Edge headless, `demo.html`.
 
-- playhead `set`, 30 times: median 0.10 ms, max 0.20 ms
+- playhead `set`, 30 times: median 0.10 ms, max 0.40 ms
 
-Node mock 40 redraws of 80 places: 15 ms.
+Node mock 40 redraws of 80 places: 21 ms.
 
-`node test.js`: 20 passed, 0 failed.
+`node test.js`: 22 passed, 0 failed.
 
 ## WHAT DOES NOT WORK
 
 - The video area is a slot. This pack does not decode or draw frames.
-- Takes after the ninth have no number key. The list still shows them.
+- Takes after the ninth have no number key. Use `[` and `]` to reach them.
 - A take thumbnail is a colour or a data attribute. There is no picture decode.
-- Keys work when the page has focus. A click on another panel can steal focus.
 - Enter on a place with no take only moves on.
 - Play only flips `playing` and emits `play`. The host must move the playhead.
