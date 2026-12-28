@@ -211,21 +211,38 @@
     var n = v.cameras.length;
     var cols = n <= 1 ? 1 : n <= 4 ? 2 : 3;
     this.grid.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
-    this.grid.innerHTML = "";
     var self = this;
-    if (!n) this.grid.textContent = TEXT.empty;
-    v.cameras.forEach(function (cam, i) {
-      var tile = el("div", "dc-mc-tile" + (i === v.program ? " program" : i === v.preview ? " preview" : ""));
-      tile.setAttribute("data-cam", String(i));
-      if (cam.picture) {
-        var img = el("img");
-        img.src = cam.picture;
-        img.setAttribute("alt", cam.name);
-        tile.appendChild(img);
+    if (!n) {
+      this.grid.innerHTML = "";
+      this.grid.textContent = TEXT.empty;
+      this._tiles = [];
+    } else {
+      if (!this._tiles || this._tiles.length !== n) {
+        this.grid.innerHTML = "";
+        this._tiles = [];
+        var ti;
+        for (ti = 0; ti < n; ti++) {
+          var made = el("div", "dc-mc-tile");
+          made.setAttribute("data-cam", String(ti));
+          var img0 = el("img");
+          made.appendChild(img0);
+          made.appendChild(el("div", "dc-mc-name"));
+          this.grid.appendChild(made);
+          this._tiles.push(made);
+        }
       }
-      tile.appendChild(el("div", "dc-mc-name", { text: (i + 1) + "  " + cam.name }));
-      self.grid.appendChild(tile);
-    });
+      v.cameras.forEach(function (cam, i) {
+        var tile = self._tiles[i];
+        tile.className = "dc-mc-tile" + (i === v.program ? " program" : i === v.preview ? " preview" : "");
+        var img = tile.children[0];
+        if (cam.picture) {
+          if (img.src !== cam.picture) img.src = cam.picture;
+          img.setAttribute("alt", cam.name);
+          img.style.display = "";
+        } else img.style.display = "none";
+        tile.children[1].textContent = (i + 1) + "  " + cam.name;
+      });
+    }
     this.cutsEl.innerHTML = "";
     v.cuts.forEach(function (cut, i) {
       var row = el("div", "dc-mc-cut" + (i === v.selectedCut ? " sel" : ""), {

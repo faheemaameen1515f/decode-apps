@@ -43,7 +43,7 @@ Machine: this Windows VM, Edge headless, not the i5-8250U.
 ## WHAT DOES NOT WORK
 
 - Pictures are whatever URL the program gives. This pack does not decode video or keep cameras in sync.
-- Draw rebuilds the tile DOM every time. Fine for 9 stills; wasteful if `set` is called every video frame with new data URLs.
+- Tiles are reused while the camera count stays the same. A new picture URL still replaces the image `src`.
 - Yellow and red are CSS borders. If preview equals program, the tile shows red only.
 - Cut time edit is a command. The list does not drag cuts on a timeline.
 - Audio follow is a flag and an index. This pack plays no sound.
