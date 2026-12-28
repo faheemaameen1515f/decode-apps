@@ -441,6 +441,10 @@ function test_hsl_arrow() {
   p.c.on("change", function (e) { ev = e; });
   fire(p.c.rootEl, "keydown", { key: "ArrowRight" });
   assert(ev && ev.after.hsl.hue.hi > 0.6, "arrow moves HSL hue high edge");
+  p.c.set(ev.after);
+  fire(p.c.rootEl, "keydown", { key: "Tab" });
+  fire(p.c.rootEl, "keydown", { key: "ArrowRight" });
+  assert(ev.after.hsl.hue.hiSoft > p.c.get().hsl.hue.hiSoft, "tab then arrow moves the high soft handle");
   p.c.destroy();
 }
 

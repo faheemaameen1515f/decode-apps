@@ -1124,6 +1124,7 @@
           if (d < bd) { bd = d; bi = k; }
         }
         this.drag.handle = keys[bi];
+        this.focusHslEdge = keys[bi];
       }
       rng[this.drag.handle] = pos;
       p.hsl[hit.id] = cleanRange(rng, hit.id === "hue");
@@ -1199,6 +1200,14 @@
     if (k === "b" || k === "B") { this.command("setWipe", { mode: "before", enabled: true }); return; }
     if (k === "a" || k === "A") { this.command("setWipe", { mode: "after", enabled: true }); return; }
     if (k === "w" || k === "W") { this.command("setWipe", { mode: "wipe", enabled: !v.wipe.enabled }); return; }
+    if (k === "Tab" && v.section === "hsl") {
+      var edges = ["loSoft", "lo", "hi", "hiSoft"];
+      var ei = edges.indexOf(this.focusHslEdge);
+      if (ei < 0) ei = 2;
+      this.focusHslEdge = edges[(ei + (e.shiftKey ? edges.length - 1 : 1)) % edges.length];
+      if (e.preventDefault) e.preventDefault();
+      return;
+    }
     if (k === "Delete" || k === "Backspace") {
       if (v.section === "curves") {
         var pts = v.curves[v.curves.active];
@@ -1228,10 +1237,10 @@
         this.command("setLookIntensity", { value: v.lookIntensity + dir * step });
       } else if (v.section === "hsl") {
         var range = v.hsl[this.focusHsl] || v.hsl.hue;
-        var edge = this.focusHslEdge === "lo" ? "lo" : "hi";
-        var next = {};
-        next[edge] = range[edge] + dir * step;
-        this.command("setHsl", { range: this.focusHsl || "hue", lo: edge === "lo" ? next.lo : range.lo, hi: edge === "hi" ? next.hi : range.hi });
+        var edge = ["loSoft", "lo", "hi", "hiSoft"].indexOf(this.focusHslEdge) >= 0 ? this.focusHslEdge : "hi";
+        var hslArgs = { range: this.focusHsl || "hue", lo: range.lo, hi: range.hi, loSoft: range.loSoft, hiSoft: range.hiSoft };
+        hslArgs[edge] = range[edge] + dir * step;
+        this.command("setHsl", hslArgs);
       }
       if (e.preventDefault) e.preventDefault();
     }
