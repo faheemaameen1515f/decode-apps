@@ -350,6 +350,8 @@ function test_touch_drag_keyframe() {
   windowObj.dispatch({ type: "pointermove", clientX: 10, clientY: 70 });
   windowObj.dispatch({ type: "pointerup", clientX: 10, clientY: 70 });
   assert(ev && ev.type === "keyframe", "touch drag records keyframe");
+  assert(ev.args.value !== -1.5, "touch keyframe keeps the moved value");
+  assert(ev.after.tracks[0].faderDb === -1.5, "touch returns the fader on release");
   p.c.destroy();
 }
 

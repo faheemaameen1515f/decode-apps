@@ -31,7 +31,7 @@ The program feeds new meter values every frame with `set`. Peak hold lives in th
 
 Fader and pan drag preview, then emit on release. Escape cancels. In `touch`, `latch`, or `write`, a fader or pan change emits `type: "keyframe"` with `{id, param, time, value, mode}`. In `off` and `read` the event type is the mix command.
 
-The panel records one keyframe per finished gesture. Touch return-to-previous, latch hold, and continuous write during playback are the program's job.
+The panel records one keyframe per finished gesture. In `touch`, release returns the fader or pan to the value before the drag. Latch hold and continuous write during playback are the program's job.
 
 Keys: `1` track mixer, `2` clip mixer, `M` mute, `S` solo, Up/Down fader, Left/Right select strip, Escape cancel.
 
@@ -43,15 +43,15 @@ Keys: `1` track mixer, `2` clip mixer, `M` mute, `S` solo, Up/Down fader, Left/R
 
 Machine: this Windows VM, Edge headless, not the i5-8250U. Demo has 8 tracks + master.
 
-120 full draws: min 0.50 ms, median 0.60 ms, max 4.80 ms. One `set` + draw: 1.10 ms.
+120 full draws: min 0.80 ms, median 1.10 ms, max 7.60 ms. One `set` + draw: 1.60 ms.
 
-`node test.js`: 74 checks, all passed. 32 tracks set+draw stayed under the test 250 ms guard on the stub DOM.
+`node test.js`: 76 checks, all passed. 32 tracks set+draw stayed under the test 250 ms guard on the stub DOM.
 `node hostile.js`: 100 hostile inputs, 0 failed.
 
 ## WHAT DOES NOT WORK
 
 - Drag a send row left or right to set its level. A click with no move still mutes the send. Insert click still bypasses.
-- In `read`, the fader and pan follow `keys` at `time`. Other automation modes share one record path. The panel does not thin keyframes.
+- In `read`, the fader and pan follow `keys` at `time`. In `touch`, release returns the control. Latch and write keep the moved value. The panel records one keyframe per finished gesture and does not thin keyframes.
 - When any track is soloed, other tracks dim. Their mute flags stay as the program set them. The panel does not mix audio.
 - Meter drawing uses the laid-out canvas box, measured once per draw, with 18×140 as the fallback when the box has no size. The meter fills the fader row height.
 - Meter bar colours are painted values, not CSS variables.

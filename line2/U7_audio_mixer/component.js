@@ -709,6 +709,14 @@
         value: drag.hit.kind === "fader" ? strip.faderDb : strip.pan,
         mode: strip.automation
       };
+      if (strip.automation === "touch") {
+        var orig = findStrip(drag.before, strip.id);
+        if (orig) {
+          if (drag.hit.kind === "fader") strip.faderDb = orig.faderDb;
+          else strip.pan = orig.pan;
+          after = normalize(after);
+        }
+      }
     }
     this.pending = after;
     this.draw();
