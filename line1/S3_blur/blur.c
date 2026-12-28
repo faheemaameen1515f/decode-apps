@@ -178,7 +178,8 @@ static void fetch(const float *img, int stride, int w, int h, int x, int y, int 
     }
     {
         const float *p = img + (size_t)y * (size_t)stride + x * 4;
-        o[0] = p[0]; o[1] = p[1]; o[2] = p[2]; o[3] = p[3];
+        int c;
+        for (c = 0; c < 4; c++) o[c] = isfinite(p[c]) ? p[c] : 0.0f;
     }
 }
 
@@ -275,7 +276,7 @@ API int blur_box(const float *src, int ss, float *dst, int ds, int w, int h,
     int r;
     if (!src || !dst) return -2;
     if (w < 1 || h < 1 || ss < w * 4 || ds < w * 4) return -1;
-    if (radius < 0.0f) return -1;
+    if (!isfinite(radius) || radius < 0.0f || radius > 500.0f) return -1;
     if (threads < 1) return -1;
     r = (int)floorf(radius + 0.5f);
     if (r < 1) {
@@ -612,7 +613,7 @@ API int blur_directional(const float *src, int ss, float *dst, int ds, int w, in
     float ang;
     if (!src || !dst) return -2;
     if (w < 1 || h < 1 || ss < w * 4 || ds < w * 4) return -1;
-    if (radius < 0.0f || threads < 1) return -1;
+    if (!isfinite(radius) || !isfinite(angle_deg) || radius < 0.0f || radius > 500.0f || threads < 1) return -1;
     ang = angle_deg * 0.01745329252f;
     ctx.src = src; ctx.dst = dst; ctx.ss = ss; ctx.ds = ds;
     ctx.w = w; ctx.h = h; ctx.edge = edge;
@@ -657,8 +658,12 @@ static void rad_rows(void *v, int y0, int y1)
                     sy = c->cy + vx * sa + vy * ca;
                 }
                 {
-                    int x0 = (int)floorf(sx - 0.5f);
-                    int y0s = (int)floorf(sy - 0.5f);
+                    int x0, y0s;
+                    if (!isfinite(sx) || !isfinite(sy) || sx < -1.0e8f || sx > 1.0e8f || sy < -1.0e8f || sy > 1.0e8f) {
+                        continue;
+                    }
+                    x0 = (int)floorf(sx - 0.5f);
+                    y0s = (int)floorf(sy - 0.5f);
                     float tx = (sx - 0.5f) - (float)x0;
                     float ty = (sy - 0.5f) - (float)y0s;
                     float p00[4], p10[4], p01[4], p11[4];
@@ -687,6 +692,7 @@ API int blur_radial(const float *src, int ss, float *dst, int ds, int w, int h,
     RadCtx ctx;
     if (!src || !dst) return -2;
     if (w < 1 || h < 1 || ss < w * 4 || ds < w * 4 || threads < 1) return -1;
+    if (!isfinite(amount) || !isfinite(cx) || !isfinite(cy)) return -1;
     ctx.src = src; ctx.dst = dst; ctx.ss = ss; ctx.ds = ds;
     ctx.w = w; ctx.h = h; ctx.edge = edge; ctx.zoom = 0;
     ctx.cx = cx; ctx.cy = cy; ctx.amount = amount;
@@ -701,6 +707,7 @@ API int blur_zoom(const float *src, int ss, float *dst, int ds, int w, int h,
     RadCtx ctx;
     if (!src || !dst) return -2;
     if (w < 1 || h < 1 || ss < w * 4 || ds < w * 4 || threads < 1) return -1;
+    if (!isfinite(amount) || !isfinite(cx) || !isfinite(cy)) return -1;
     ctx.src = src; ctx.dst = dst; ctx.ss = ss; ctx.ds = ds;
     ctx.w = w; ctx.h = h; ctx.edge = edge; ctx.zoom = 1;
     ctx.cx = cx; ctx.cy = cy; ctx.amount = amount;

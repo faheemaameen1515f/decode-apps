@@ -60,12 +60,20 @@ def load_lib(path=None):
     return lib
 
 
+MAX_SIDE = 16384
+
+
 def _prep(src):
     if not isinstance(src, np.ndarray) or src.dtype != np.float32 or src.ndim != 3 or src.shape[2] != 4:
         raise BlurError("src must be float32 (h, w, 4)")
     if src.shape[0] < 1 or src.shape[1] < 1:
         raise BlurError("empty picture")
+    if src.shape[0] > MAX_SIDE or src.shape[1] > MAX_SIDE:
+        raise BlurError("picture is larger than %d on one side" % MAX_SIDE)
     src_c = np.ascontiguousarray(src)
+    if not np.isfinite(src_c).all():
+        src_c = np.array(src_c, copy=True, order="C")
+        src_c[~np.isfinite(src_c)] = 0.0
     dst = np.empty_like(src_c)
     return src_c, dst
 
@@ -76,6 +84,26 @@ def _edge(edge):
     if edge in ("repeat", "repeated", 1):
         return 1
     raise BlurError("edge must be transparent or repeat")
+
+
+def _threads(threads):
+    try:
+        n = int(threads)
+    except (TypeError, ValueError, OverflowError):
+        raise BlurError("threads must be an integer >= 1")
+    if n < 1:
+        raise BlurError("threads must be >= 1")
+    return n
+
+
+def _finite(value, name):
+    try:
+        v = float(value)
+    except (TypeError, ValueError, OverflowError):
+        raise BlurError("%s must be a finite number" % name)
+    if not np.isfinite(v):
+        raise BlurError("%s must be a finite number" % name)
+    return v
 
 
 def _call(fn, src, extra, lib):
@@ -89,39 +117,70 @@ def _call(fn, src, extra, lib):
 
 def box(src, radius, edge="repeat", threads=1, lib=None):
     lib = lib or load_lib()
-    return _call(lib.blur_box, src, [ctypes.c_float(radius), _edge(edge), int(threads)], lib)
+    radius = _finite(radius, "radius")
+    if radius < 0.0 or radius > 500.0:
+        raise BlurError("box radius must be 0..500")
+    return _call(lib.blur_box, src, [ctypes.c_float(radius), _edge(edge), _threads(threads)], lib)
 
 
 def gaussian(src, radius, edge="repeat", threads=1, lib=None):
     lib = lib or load_lib()
-    return _call(lib.blur_gaussian, src, [ctypes.c_float(radius), _edge(edge), int(threads)], lib)
+    radius = _finite(radius, "radius")
+    if radius < 0.1 or radius > 500.0:
+        raise BlurError("gaussian radius must be 0.1..500")
+    return _call(lib.blur_gaussian, src, [ctypes.c_float(radius), _edge(edge), _threads(threads)], lib)
 
 
 def directional(src, radius, angle_deg, edge="repeat", threads=1, lib=None):
     lib = lib or load_lib()
-    return _call(lib.blur_directional, src, [ctypes.c_float(radius), ctypes.c_float(angle_deg), _edge(edge), int(threads)], lib)
+    radius = _finite(radius, "radius")
+    angle_deg = _finite(angle_deg, "angle")
+    if radius < 0.0 or radius > 500.0:
+        raise BlurError("directional radius must be 0..500")
+    return _call(lib.blur_directional, src, [ctypes.c_float(radius), ctypes.c_float(angle_deg), _edge(edge), _threads(threads)], lib)
 
 
 def radial(src, amount, cx, cy, edge="repeat", threads=1, lib=None):
     lib = lib or load_lib()
-    return _call(lib.blur_radial, src, [ctypes.c_float(amount), ctypes.c_float(cx), ctypes.c_float(cy), _edge(edge), int(threads)], lib)
+    amount = _finite(amount, "amount")
+    cx = _finite(cx, "cx")
+    cy = _finite(cy, "cy")
+    return _call(lib.blur_radial, src, [ctypes.c_float(amount), ctypes.c_float(cx), ctypes.c_float(cy), _edge(edge), _threads(threads)], lib)
 
 
 def zoom(src, amount, cx, cy, edge="repeat", threads=1, lib=None):
     lib = lib or load_lib()
-    return _call(lib.blur_zoom, src, [ctypes.c_float(amount), ctypes.c_float(cx), ctypes.c_float(cy), _edge(edge), int(threads)], lib)
+    amount = _finite(amount, "amount")
+    cx = _finite(cx, "cx")
+    cy = _finite(cy, "cy")
+    return _call(lib.blur_zoom, src, [ctypes.c_float(amount), ctypes.c_float(cx), ctypes.c_float(cy), _edge(edge), _threads(threads)], lib)
 
 
 def unsharp(src, radius, amount, edge="repeat", threads=1, lib=None):
     lib = lib or load_lib()
-    return _call(lib.blur_unsharp, src, [ctypes.c_float(radius), ctypes.c_float(amount), _edge(edge), int(threads)], lib)
+    radius = _finite(radius, "radius")
+    amount = _finite(amount, "amount")
+    if radius < 0.1 or radius > 500.0:
+        raise BlurError("unsharp radius must be 0.1..500")
+    return _call(lib.blur_unsharp, src, [ctypes.c_float(radius), ctypes.c_float(amount), _edge(edge), _threads(threads)], lib)
 
 
 def glow(src, threshold, radius, intensity, edge="repeat", threads=1, lib=None):
     lib = lib or load_lib()
-    return _call(lib.blur_glow, src, [ctypes.c_float(threshold), ctypes.c_float(radius), ctypes.c_float(intensity), _edge(edge), int(threads)], lib)
+    threshold = _finite(threshold, "threshold")
+    radius = _finite(radius, "radius")
+    intensity = _finite(intensity, "intensity")
+    if radius < 0.1 or radius > 250.0:
+        raise BlurError("glow radius must be 0.1..250")
+    return _call(lib.blur_glow, src, [ctypes.c_float(threshold), ctypes.c_float(radius), ctypes.c_float(intensity), _edge(edge), _threads(threads)], lib)
 
 
 def median(src, ksize, edge="repeat", threads=1, lib=None):
     lib = lib or load_lib()
-    return _call(lib.blur_median, src, [int(ksize), _edge(edge), int(threads)], lib)
+    try:
+        ksize = int(ksize)
+    except (TypeError, ValueError, OverflowError):
+        raise BlurError("median size must be 3 or 5")
+    if ksize != 3 and ksize != 5:
+        raise BlurError("median size must be 3 or 5")
+    return _call(lib.blur_median, src, [ksize, _edge(edge), _threads(threads)], lib)

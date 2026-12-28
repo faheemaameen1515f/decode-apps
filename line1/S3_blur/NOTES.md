@@ -52,11 +52,13 @@ Same VM as earlier packs (Xeon 8488C). 1920x1080, milliseconds:
 
 | call | 1 thread | 2 threads | 4 threads |
 | --- | ---: | ---: | ---: |
-| gaussian sigma 5 | 213.335 | 117.022 | 60.270 |
-| box radius 5 | 23.180 | 18.680 | 16.829 |
-| median 3x3 | 664.034 | 330.241 | 167.873 |
+| gaussian sigma 5 | 667.415 | 344.286 | 175.937 |
+| box radius 5 | 29.211 | 24.641 | 22.183 |
+| median 3x3 | 739.350 | 382.504 | 192.512 |
 
-cv2.GaussianBlur sigma 5: 19.294 ms. cv2.blur 11x11: 20.134 ms.
+cv2.GaussianBlur sigma 5: 19.311 ms. cv2.blur 11x11: 20.679 ms.
+
+These times were measured again after the hostile-input pass. The VM was slower on this run than on the first S3 measurement.
 
 Box blur now uses a sliding sum, so radius 32 costs about the same as radius 5. The vertical pass is one running sum over the picture and does not split across threads.
 
@@ -70,3 +72,5 @@ Box blur now uses a sliding sum, so radius 32 costs about the same as radius 5. 
 - Median 5x5 uses insertion sort. It is correct and faster than the first qsort version, still not a histogram median.
 - Large gaussian radii are expensive: the FIR kernel grows with sigma, so radius 500 on 1080p is far slower than radius 5.
 - The 0.5% impulse test was measured at sigma 2, 16 and 32. Radius 500 uses the same FIR rule and was not timed on 1080p in this pack.
+- NaN and Inf in the source become 0. Radius, angle, centre and amount must be finite. Box and directional radius must be 0..500. Glow radius must be 0.1..250 so the doubled pass stays inside 500.
+- `test_hostile.py` runs 100 hostile inputs. Each case returns a finite result or a clean error.
