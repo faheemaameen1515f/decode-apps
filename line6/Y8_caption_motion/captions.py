@@ -340,8 +340,9 @@ def render(words, style, t, platform="shorts", width=1080, height=1920, params=N
         if it["box"] == "underline":
             cv2.line(img, (x, y + h - 2), (x + w, y + h - 2), colour, 2)
         font_scale = max(0.4, it["size"] / 32.0)
+        layer = np.zeros_like(img)
         cv2.putText(
-            img,
+            layer,
             it["text"],
             (x, y + int(h * 0.78)),
             cv2.FONT_HERSHEY_SIMPLEX,
@@ -350,5 +351,15 @@ def render(words, style, t, platform="shorts", width=1080, height=1920, params=N
             2,
             cv2.LINE_AA,
         )
+        if abs(it["rot"]) >= 0.4:
+            cx = x + w * 0.5
+            cy = y + h * 0.5
+            mat = cv2.getRotationMatrix2D((cx, cy), float(it["rot"]), 1.0)
+            layer = cv2.warpAffine(layer, mat, (img.shape[1], img.shape[0]), flags=cv2.INTER_LINEAR)
+        if it["blur"] >= 0.6:
+            k = int(max(1, round(it["blur"]))) * 2 + 1
+            layer = cv2.GaussianBlur(layer, (k, k), 0)
+        mask = np.any(layer > 0, axis=2)
+        img[mask] = layer[mask]
     # Return nested lists so tests can stay on the standard library.
     return img.tolist()

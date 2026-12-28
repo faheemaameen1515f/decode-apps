@@ -23,7 +23,7 @@ Run on this VM, 28 Dec 2026. `python test_captions.py`: all 7 tests passed.
 | check | value |
 | --- | ---: |
 | styles that keep the spoken word visible | precision 1.000, recall 1.000 |
-| preview render 360×640, one frame | 31.8 ms |
+| preview render 360×640, one frame | 34.3 ms |
 
 ## Example
 
@@ -32,8 +32,8 @@ Run on this VM, 28 Dec 2026. `python test_captions.py`: all 7 tests passed.
 ## WHAT DOES NOT WORK
 
 - The preview uses OpenCV Hershey text. It is a check picture, not the final editor type.
-- Rotation is stored on each item. The preview does not rotate the glyphs, so a strong spin looks upright in the preview.
-- Blur is a number on the item. The preview does not blur.
+- The preview rotates and blurs each caption patch. The rotation is around the item box, so a long line can clip at the safe edge.
+- Blur uses a small Gaussian on the preview only. The draw data still carries the blur number for the editor.
 - Letter timing splits a word evenly. It does not follow real letter sounds.
 - Long lines wrap only by clamping into the safe box. A very long word can be squeezed against the edge.
 - Colour is one of four named colours, not a full palette.
