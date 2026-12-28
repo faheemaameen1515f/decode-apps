@@ -103,6 +103,9 @@ function test_eq_curve() {
   assert(Math.abs(at - 6) < 0.15, "peak centre is the band gain, got " + at);
   assert(Math.abs(off) < 1, "far from peak near 0");
   assert(Math.abs(DCUI.audio_editors.eqGainAt([{ freq: 1000, gain: 0, q: 1, type: "peak" }], 400)) < 0.05, "flat band stays flat");
+  var shelfSoft = DCUI.audio_editors.eqGainAt([{ freq: 200, gain: 6, q: 0.3, type: "lowshelf" }], 400);
+  var shelfSteep = DCUI.audio_editors.eqGainAt([{ freq: 200, gain: 6, q: 1, type: "lowshelf" }], 400);
+  assert(Math.abs(shelfSoft - shelfSteep) > 0.05, "shelf Q changes the slope");
   var x = DCUI.audio_editors.freqToX(1000);
   var f = DCUI.audio_editors.xToFreq(x);
   assert(Math.abs(f - 1000) < 1, "freq map round trip");

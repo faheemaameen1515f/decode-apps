@@ -31,7 +31,7 @@ EQ points drag on a log frequency axis. Escape cancels. Keys 1-6 pick the effect
 
 ## Curve maths
 
-EQ display sums RBJ biquad magnitudes at 48 kHz. Peak bands use the band Q. Shelves use slope 1.
+EQ display sums RBJ biquad magnitudes at 48 kHz. Peak bands use the band Q. Shelf slope is the band Q, clamped to 0.1..1.
 Compressor display uses a hard or soft knee and `threshold + over/ratio`. Ratio 1 is a straight line.
 
 This pack does not process audio.
@@ -44,15 +44,15 @@ This pack does not process audio.
 
 Machine: this Windows VM, Edge headless, not the i5-8250U.
 
-40 draws: min 0.50 ms, median 0.70 ms, max 0.90 ms.
+40 draws: min 0.20 ms, median 0.30 ms, max 1.00 ms.
 
-`node test.js`: 43 checks, all passed.
+`node test.js`: 44 checks, all passed.
 `node hostile.js`: 100 hostile inputs, 0 failed.
 
 ## WHAT DOES NOT WORK
 
 - No DSP. The program must run the filters and fill `gr` and `spectrum`.
-- EQ curve is the cascade of RBJ biquads at 48 kHz. Shelves use slope 1, so the band Q does not change a shelf. The audio engine may use another sample rate or topology.
+- EQ curve is the cascade of RBJ biquads at 48 kHz. Shelf slope follows Q up to 1. The audio engine may use another sample rate or topology.
 - Reverb view is a decaying sketch, not an impulse from the engine.
 - De-esser view draws the band marker and, when `spectrum` is given, that spectrum behind it. It is not a live sibilance scope of its own.
 - Drag an EQ point to change freq and gain. Hold Alt and drag vertically to change Q. Q is also a number field.

@@ -107,7 +107,7 @@
       a1 = -2 * cos;
       a2 = 1 - alpha / A;
     } else if (b.type === "lowshelf") {
-      S = 1;
+      S = clamp(q, 0.1, 1);
       alpha = sin / 2 * Math.sqrt((A + 1 / A) * (1 / S - 1) + 2);
       two = 2 * Math.sqrt(A) * alpha;
       b0 = A * ((A + 1) - (A - 1) * cos + two);
@@ -117,7 +117,7 @@
       a1 = -2 * ((A - 1) + (A + 1) * cos);
       a2 = (A + 1) + (A - 1) * cos - two;
     } else {
-      S = 1;
+      S = clamp(q, 0.1, 1);
       alpha = sin / 2 * Math.sqrt((A + 1 / A) * (1 / S - 1) + 2);
       two = 2 * Math.sqrt(A) * alpha;
       b0 = A * ((A + 1) + (A - 1) * cos + two);
