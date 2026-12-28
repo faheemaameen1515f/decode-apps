@@ -550,9 +550,11 @@
       card = el("div", "dc-pb-icon" + (v.selected.indexOf(it.id) >= 0 ? " sel" : "") + (it.missing ? " missing" : ""));
       card.setAttribute("data-item", it.id);
       thumb = el("div", "dc-pb-thumb");
-      if (it.thumb) {
+      var src = it.thumb;
+      if (this._scrub && this._scrub.id === it.id && it.frames[this._scrub.frame]) src = it.frames[this._scrub.frame];
+      if (src) {
         img = el("img");
-        img.src = it.thumb;
+        img.src = src;
         img.setAttribute("alt", it.name);
         thumb.appendChild(img);
       }
@@ -675,7 +677,14 @@
     var t = clamp((e.clientX - r.left) / (r.width || 1), 0, 0.999);
     var fi = Math.floor(t * item.frames.length);
     var img = thumb.children && thumb.children[0];
-    if (img && img.tagName === "IMG") img.src = item.frames[fi];
+    if (!img || img.tagName !== "IMG") {
+      img = el("img");
+      img.setAttribute("alt", item.name);
+      if (thumb.children && thumb.children.length) thumb.children.unshift(img);
+      else thumb.appendChild(img);
+      img.parentNode = thumb;
+    }
+    img.src = item.frames[fi];
     this._scrub = { id: item.id, frame: fi };
   };
 

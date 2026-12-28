@@ -43,16 +43,16 @@ Keys: `1` list, `2` icon, arrows move selection, Ctrl+A selects the visible set,
 
 Machine: this Windows VM, Edge headless, not the i5-8250U. Demo holds 5000 items.
 
-60 list draws of the Day 1 bin: min 0.90 ms, median 1.00 ms, max 4.20 ms. Under the 8 ms gesture limit.
+60 list draws of the Day 1 bin: min 1.00 ms, median 1.80 ms, max 4.40 ms. Under the 8 ms gesture limit.
 
-`node test.js`: 75 checks, all passed. 5000-item set+draw stayed under the test 400 ms guard on the stub DOM, and drew fewer than 80 rows.
+`node test.js`: 76 checks, all passed. 5000-item set+draw stayed under the test 400 ms guard on the stub DOM, and drew fewer than 80 rows.
 `node hostile.js`: 100 hostile inputs, 0 failed.
 
 ## WHAT DOES NOT WORK
 
 - A bin shows items whose `bin` matches. The Children button also shows items in nested bins.
 - The top bar filters type, label, missing, and children.
-- Hover scrub changes the `<img>` src in the live DOM. It does not write state. A later `draw()` puts the thumb back.
+- Hover scrub changes the shown frame and keeps that frame across `draw()`. It does not write the frame into state.
 - Drag-out is a pointer-move threshold, not the HTML5 drag-and-drop API. The program must start its own drag from the event.
 - Drag the right edge of a column header to resize it. Escape restores the width. Shift-click a header hides that column. The last visible column stays shown.
 - Rename focuses the name field when F2 or double-click starts it.

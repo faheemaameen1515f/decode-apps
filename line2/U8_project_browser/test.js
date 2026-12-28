@@ -247,6 +247,11 @@ function test_icon_view() {
   p.c.set({ view: "icon", items: makeItems(30) });
   assert(p.c.get().view === "icon", "icon view");
   assert(p.c._drawnRows > 0 && p.c._drawnRows <= 30, "icon window drawn");
+  var card = p.c.icons.children[0];
+  p.c._onMove({ clientX: 500, clientY: 20, target: card });
+  p.c.draw();
+  var img = p.c.icons.children[0].children[0].children[0];
+  assert(img && img.src === "f2", "hover scrub stays after draw, got " + (img && img.src));
   p.c.destroy();
 }
 
