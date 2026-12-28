@@ -49,14 +49,14 @@ Snap pulls a move to 0, 0.5, 1 and to guides when snap is on.
 
 Machine: this Windows VM, Edge headless, not the i5-8250U.
 
-60 draws of the demo overlay: min 0.00 ms, median 0.10 ms, max 0.50 ms.
+60 draws of the demo overlay: min 0.00 ms, median 0.10 ms, max 0.70 ms.
 
-`node test.js`: 60 checks, all passed.
+`node test.js`: 62 checks, all passed.
 `node hostile.js`: 100 hostile inputs, 0 failed.
 
 ## WHAT DOES NOT WORK
 
 - When `picture` is given, the overlay paints that frame under the handles. With no picture, the host draws the program. Trim paints `outPicture` on the left of the cut and `inPicture` on the right when those frames are given. With no frames, trim is a split line and In / Out labels.
 - Pen click adds a point with short handles along the path. Drag a point or an in/out handle to reshape it.
-- Safe-area sizes are the usual 90% / 80% action and title, and a 9:16 centre column for vertical apps. They are not a legal certification of any platform.
+- Safe-area sizes are the usual 90% / 80% action and title, and a 9:16 centre column for vertical apps. The overlay labels those boxes Action, Title, and 9:16. They are not a legal certification of any platform.
 - Tests use a stub canvas. They check state and mapping, not pixels.

@@ -428,6 +428,12 @@
     ctx.strokeRect(m.ox + m.dw * 0.05, m.oy + m.dh * 0.05, m.dw * 0.9, m.dh * 0.9);
     ctx.strokeStyle = "#ff6b6b";
     ctx.strokeRect(m.ox + m.dw * 0.1, m.oy + m.dh * 0.1, m.dw * 0.8, m.dh * 0.8);
+    if (ctx.fillText) {
+      ctx.fillStyle = "#e0a03a";
+      ctx.fillText("Action", m.ox + m.dw * 0.05 + 4, m.oy + m.dh * 0.05 + 12);
+      ctx.fillStyle = "#ff6b6b";
+      ctx.fillText("Title", m.ox + m.dw * 0.1 + 4, m.oy + m.dh * 0.1 + 12);
+    }
   };
 
   Overlay.prototype._drawSafeShorts = function (ctx, m) {
@@ -436,6 +442,10 @@
     ctx.strokeStyle = "#4096f3";
     ctx.strokeRect(x, m.oy, w, m.dh);
     ctx.strokeRect(x + w * 0.06, m.oy + m.dh * 0.08, w * 0.88, m.dh * 0.72);
+    if (ctx.fillText) {
+      ctx.fillStyle = "#4096f3";
+      ctx.fillText("9:16", x + 4, m.oy + 12);
+    }
   };
 
   Overlay.prototype._drawGuides = function (ctx, m, v) {

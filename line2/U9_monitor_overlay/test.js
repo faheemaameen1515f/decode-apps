@@ -70,7 +70,8 @@ MiniNode.prototype.getBoundingClientRect = function () {
   return { left: 0, top: 0, width: this._w || 640, height: this._h || 360 };
 };
 MiniNode.prototype.getContext = function () {
-  return {
+  if (this._ctx) return this._ctx;
+  this._ctx = {
     setTransform: function () {}, clearRect: function () {}, fillRect: function () {}, strokeRect: function () {},
     beginPath: function () {}, closePath: function () {}, moveTo: function () {}, lineTo: function () {},
     arc: function () {}, ellipse: function () {}, bezierCurveTo: function () {}, fill: function () {}, stroke: function () {},
@@ -79,6 +80,7 @@ MiniNode.prototype.getContext = function () {
     putImageData: function () {}, drawImage: function () {},
     fillStyle: "", strokeStyle: ""
   };
+  return this._ctx;
 };
 
 var document = { activeElement: null, createElement: function (tag) { return new MiniNode(tag); } };
@@ -208,6 +210,12 @@ function test_trim_and_show() {
   assert(ev.after.trim.cut === 1, "cut clamped");
   p.c.command("setShow", { safeShorts: true, grid: true });
   assert(ev.after.show.safeShorts === true, "shorts safe");
+  var labels = [];
+  p.c.canvas.getContext("2d").fillText = function (t) { labels.push(t); };
+  p.c.set(Object.assign({}, p.c.get(), { show: { safe169: true, safeShorts: true, grid: true, guides: true, masks: true, transform: true, crop: true, motion: true } }));
+  p.c.draw();
+  assert(labels.indexOf("Action") >= 0 && labels.indexOf("Title") >= 0, "safe 16:9 labels");
+  assert(labels.indexOf("9:16") >= 0, "shorts label");
   p.c.destroy();
 }
 
