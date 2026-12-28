@@ -1,0 +1,73 @@
+{
+  "corrected": {
+    "recents": [
+      {
+        "id": "p1",
+        "name": "Harbour Interview 04",
+        "path": "D:/Projects/Harbour.proj",
+        "thumb": "#004b67",
+        "modified": "Today"
+      }
+    ],
+    "templates": [],
+    "crash": {
+      "name": "Harbour Interview 04"
+    },
+    "commands": [
+      {
+        "id": "file.new",
+        "label": "New Project",
+        "keys": "Ctrl+N"
+      },
+      {
+        "id": "file.open",
+        "label": "Open Project",
+        "keys": "Ctrl+O"
+      },
+      {
+        "id": "file.save",
+        "label": "Save",
+        "keys": "Ctrl+S"
+      },
+      {
+        "id": "file.export",
+        "label": "Export",
+        "keys": "Ctrl+M"
+      },
+      {
+        "id": "edit.undo",
+        "label": "Undo",
+        "keys": "Ctrl+Z"
+      },
+      {
+        "id": "view.zoom",
+        "label": "Zoom to Fit",
+        "keys": "\\"
+      }
+    ],
+    "recentCommands": [
+      "file.save"
+    ],
+    "paletteOpen": true,
+    "query": "expt",
+    "paletteIndex": 0,
+    "tour": {
+      "active": false,
+      "index": 0,
+      "steps": []
+    },
+    "tooltip": {
+      "text": "",
+      "x": 0,
+      "y": 0,
+      "visible": false
+    }
+  },
+  "ranked": [
+    {
+      "id": "file.export",
+      "label": "Export",
+      "keys": "Ctrl+M"
+    }
+  ]
+}

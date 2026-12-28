@@ -1,0 +1,26 @@
+.dc-start { position: relative; height: 100%; min-height: 420px; background: var(--panel); color: var(--t2); font: var(--fs) "Source Sans 3", "Segoe UI", sans-serif; outline: none; }
+.dc-start * { box-sizing: border-box; }
+.dc-start-head { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-bottom: 1px solid var(--line); color: var(--t1); }
+.dc-start button { height: var(--h-ctl); background: var(--on); color: var(--t1); border: 1px solid var(--line); border-radius: var(--r); padding: 0 10px; font: inherit; cursor: pointer; }
+.dc-start button.dc-cta { background: var(--cta); border-color: var(--cta); }
+.dc-start button:hover { background: var(--hover); }
+.dc-start input { height: var(--h-ctl); background: var(--field); color: var(--t1); border: 1px solid var(--line); border-radius: var(--r); padding: 0 6px; font: inherit; width: 100%; }
+.dc-start input:focus, .dc-start button:focus, .dc-start:focus { outline: 1px solid var(--blue); outline-offset: 1px; }
+.dc-start-body { display: flex; height: calc(100% - 40px); }
+.dc-start-side { width: 200px; padding: 12px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.dc-start-main { flex: 1; overflow: auto; padding: 12px; }
+.dc-start-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.dc-card { width: 160px; background: var(--field); border: 1px solid var(--line); cursor: pointer; }
+.dc-card:hover { border-color: var(--blue); }
+.dc-thumb { height: 90px; background: var(--clip); }
+.dc-card .name { padding: 6px; color: var(--t1); }
+.dc-card .meta { padding: 0 6px 6px; color: var(--t3); }
+.dc-crash { margin-bottom: 12px; padding: 8px; border: 1px solid var(--warn); color: var(--warn); }
+.dc-palette { position: absolute; left: 50%; top: 48px; width: 420px; margin-left: -210px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 8px 24px #000; z-index: 5; }
+.dc-palette-row { height: var(--h-row); display: flex; align-items: center; justify-content: space-between; padding: 0 8px; cursor: pointer; }
+.dc-palette-row.on, .dc-palette-row:hover { background: var(--clip-sel); color: var(--t1); }
+.dc-tour-mask { position: absolute; inset: 0; background: rgba(0,0,0,0.55); z-index: 6; }
+.dc-tour-hole { position: absolute; border: 2px solid var(--blue); box-shadow: 0 0 0 9999px rgba(0,0,0,0.55); z-index: 7; }
+.dc-tour-card { position: absolute; width: 240px; background: var(--panel); border: 1px solid var(--line); padding: 8px; z-index: 8; color: var(--t1); }
+.dc-tip { position: absolute; background: var(--field); border: 1px solid var(--line); color: var(--t1); padding: 4px 6px; z-index: 9; opacity: 0; transform: translateY(4px); transition: opacity 120ms linear, transform 120ms linear; pointer-events: none; }
+.dc-tip.on { opacity: 1; transform: translateY(0); }
