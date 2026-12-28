@@ -64,6 +64,16 @@ function test_no_color_in_path() {
   });
 }
 
+function test_paths_mostly_distinct() {
+  var seen = {};
+  var n = 0;
+  Object.keys(DCUI.icons).forEach(function (name) {
+    var d = DCUI.icons[name];
+    if (!seen[d]) { seen[d] = 1; n++; }
+  });
+  assert(n >= 280, "at least 280 distinct paths, got " + n);
+}
+
 function test_hostile_names() {
   assert(DCUI.iconPath("") === "", "empty name");
   assert(DCUI.iconPath("PLAY") === "", "case sensitive");
@@ -71,7 +81,7 @@ function test_hostile_names() {
 
 [
   test_count_and_unique, test_grid_bounds, test_required_names,
-  test_unknown, test_no_color_in_path, test_hostile_names
+  test_unknown, test_no_color_in_path, test_paths_mostly_distinct, test_hostile_names
 ].forEach(function (fn) {
   try { fn(); }
   catch (err) { failed++; console.log("FAIL: " + fn.name + " threw " + err.stack); }
