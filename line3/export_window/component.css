@@ -1,0 +1,290 @@
+.dc-export {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 480px;
+  background: var(--gap);
+  color: var(--t2);
+  font: var(--fs) "Source Sans 3", "Segoe UI", sans-serif;
+  outline: none;
+}
+
+.dc-export * {
+  box-sizing: border-box;
+}
+
+.dc-export-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--h-tab);
+  padding: 0 10px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  color: var(--t1);
+}
+
+.dc-export-head h1 {
+  margin: 0;
+  font-size: var(--fs);
+  font-weight: 600;
+}
+
+.dc-export-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  gap: 1px;
+  background: var(--gap);
+}
+
+.dc-export-left,
+.dc-export-right {
+  background: var(--panel);
+  min-height: 0;
+}
+
+.dc-export-left {
+  flex: 1.15;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  gap: 8px;
+}
+
+.dc-export-right {
+  flex: 0.95;
+  overflow: auto;
+  padding: 10px 12px 16px;
+}
+
+.dc-export-preview {
+  position: relative;
+  flex: 1;
+  min-height: 180px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.dc-export-preview canvas {
+  max-width: 100%;
+  max-height: 100%;
+  image-rendering: auto;
+}
+
+.dc-export-preview-meta {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+
+.dc-export-bar {
+  position: relative;
+  height: 28px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.dc-export-bar-range {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--range);
+  opacity: 0.85;
+}
+
+.dc-export-bar-in,
+.dc-export-bar-out,
+.dc-export-bar-play {
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 100%;
+  margin-left: -4px;
+}
+
+.dc-export-bar-in,
+.dc-export-bar-out {
+  background: var(--t1);
+  cursor: ew-resize;
+}
+
+.dc-export-bar-play {
+  width: 2px;
+  margin-left: -1px;
+  background: var(--blue);
+  cursor: ew-resize;
+}
+
+.dc-export-times {
+  display: flex;
+  justify-content: space-between;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+
+.dc-export-section {
+  margin-top: 12px;
+}
+
+.dc-export-section h2 {
+  margin: 0 0 6px;
+  font-size: var(--fs);
+  font-weight: 600;
+  color: var(--t1);
+}
+
+.dc-export-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--h-row);
+}
+
+.dc-export-row label {
+  width: 108px;
+  flex: none;
+  color: var(--t2);
+}
+
+.dc-export-row .dc-grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.dc-export input[type="text"],
+.dc-export input[type="number"],
+.dc-export select {
+  height: var(--h-ctl);
+  background: var(--field);
+  color: var(--t1);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 0 6px;
+  font: inherit;
+  width: 100%;
+}
+
+.dc-export input:focus,
+.dc-export select:focus,
+.dc-export button:focus,
+.dc-export [tabindex]:focus {
+  outline: 1px solid var(--blue);
+  outline-offset: 1px;
+}
+
+.dc-export button {
+  height: var(--h-ctl);
+  background: var(--on);
+  color: var(--t1);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 0 10px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dc-export button:hover {
+  background: var(--hover);
+}
+
+.dc-export button.dc-cta {
+  background: var(--cta);
+  border-color: var(--cta);
+  color: var(--t1);
+  min-width: 88px;
+}
+
+.dc-export button.dc-star.on {
+  color: var(--warn);
+}
+
+.dc-export-presets {
+  border: 1px solid var(--line);
+  background: var(--field);
+  max-height: 140px;
+  overflow: auto;
+}
+
+.dc-export-preset {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--h-ctl);
+  padding: 0 6px;
+  cursor: pointer;
+}
+
+.dc-export-preset:hover {
+  background: var(--hover);
+}
+
+.dc-export-preset.on {
+  background: var(--clip-sel);
+  color: var(--t1);
+}
+
+.dc-export-notes {
+  margin-top: 8px;
+  padding: 6px 8px;
+  border: 1px solid var(--warn);
+  color: var(--warn);
+  background: var(--field);
+}
+
+.dc-export-notes div + div {
+  margin-top: 4px;
+}
+
+.dc-export-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 10px;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+
+.dc-export-est {
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+
+.dc-export-foot .dc-spacer {
+  flex: 1;
+}
+
+.dc-export-tabs {
+  display: flex;
+  gap: 1px;
+  margin-top: 8px;
+}
+
+.dc-export-tabs button {
+  flex: 1;
+  background: var(--field);
+}
+
+.dc-export-tabs button.on {
+  background: var(--on);
+  color: var(--t1);
+}
+
+.dc-export .dc-muted {
+  color: var(--t3);
+}
+
+.dc-export input:disabled,
+.dc-export select:disabled,
+.dc-export button:disabled {
+  color: var(--t3);
+  cursor: default;
+}
