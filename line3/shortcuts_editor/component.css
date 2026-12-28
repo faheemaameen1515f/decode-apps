@@ -12,6 +12,7 @@
 .dc-kb-key.wide { min-width: 52px; }
 .dc-kb-key.space { min-width: 180px; }
 .dc-kb-key.conflict { outline: 1px solid var(--bad); }
+.dc-kb-key.shared { box-shadow: inset 0 -2px 0 var(--warn); }
 .dc-keys-body { display: flex; flex: 1; min-height: 0; }
 .dc-keys-list { flex: 1; overflow: auto; }
 .dc-keys-row { display: flex; align-items: center; gap: 8px; min-height: var(--h-row); padding: 0 8px; border-bottom: 1px solid var(--line); cursor: pointer; }

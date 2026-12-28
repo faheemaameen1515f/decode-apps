@@ -37,15 +37,15 @@ Import JSON must contain `bindings`. Bad JSON emits `importError`.
 
 Machine: this Windows VM, Edge headless, `demo.html`.
 
-- redraw `set`, 30 times: median 0.60 ms, max 1.70 ms
+- redraw `set`, 30 times: median 0.70 ms, max 2.60 ms
 
-Node mock 40 redraws: 40 ms.
+Node mock 40 redraws: 41 ms.
 
-`node test.js`: 25 passed, 0 failed.
+`node test.js`: 28 passed, 0 failed.
 
 ## WHAT DOES NOT WORK
 
-- The coloured keyboard paints a key by its bare letter. Ctrl+C and C share one cap, so the last command in the list wins the colour.
+- The coloured keyboard still paints one cap per bare letter. Ctrl+C and C share that cap. The tooltip lists every command on the letter, a shared key gets a warning bar, and the selected command wins the colour when it uses that letter.
 - The built-in Premiere-like set ships with a Ctrl+M conflict on purpose, so the conflict tools have something to show.
 - Import reads `state.importText` or `args.text`. There is no file picker.
 - Print uses a hidden sheet and a `printSheet` event. The host should call `window.print` if it wants the browser dialog.

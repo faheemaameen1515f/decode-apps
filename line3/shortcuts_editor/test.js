@@ -170,6 +170,20 @@ function test_sheet_and_sets() {
   c.destroy();
 }
 
+function test_shared_key_title() {
+  var env = load();
+  var host = hostOf(env.document);
+  var c = env.DCUI.shortcuts_editor(host);
+  c.set({ setId: "premiere", selectedId: "tool.razor" });
+  var keys = host.querySelectorAll(".dc-kb-key");
+  var cKey = null;
+  for (var i = 0; i < keys.length; i++) if (keys[i].textContent === "C") cKey = keys[i];
+  assert(cKey, "C key drawn");
+  assert((" " + cKey.className + " ").indexOf(" shared ") >= 0, "C is shared");
+  assert(cKey.getAttribute("title").indexOf("Copy") >= 0 && cKey.getAttribute("title").indexOf("Razor Tool") >= 0, "title lists both");
+  c.destroy();
+}
+
 function test_measure_draw() {
   var env = load();
   var c = env.DCUI.shortcuts_editor(hostOf(env.document));
@@ -184,7 +198,7 @@ function test_measure_draw() {
 var tests = [
   test_norm_and_dupes, test_conflicts_same_panel, test_search_and_panel, test_import_export,
   test_unknown_binding_dropped, test_input_not_mutated, test_assign_and_solve,
-  test_listen_escape_and_key, test_sheet_and_sets, test_measure_draw
+  test_listen_escape_and_key, test_sheet_and_sets, test_shared_key_title, test_measure_draw
 ];
 for (var i = 0; i < tests.length; i++) {
   try { tests[i](); }

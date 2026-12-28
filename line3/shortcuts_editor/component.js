@@ -17,6 +17,7 @@
     print: "Print Sheet",
     saveOwn: "Save Own Set",
     conflict: "Conflict",
+    shared: "Shared key",
     empty: "No commands match.",
     likePremiere: "Like Premiere",
     likeAe: "Like After Effects",
@@ -360,11 +361,12 @@
       ]));
 
       var kb = el(doc, "div", { className: "dc-kb" });
-      var keyOwner = {};
+      var keyOwners = {};
       v.commands.forEach(function (c) {
         (set.bindings[c.id] || []).forEach(function (k) {
           var main = k.split("+").pop();
-          if (!keyOwner[main]) keyOwner[main] = c;
+          if (!keyOwners[main]) keyOwners[main] = [];
+          if (keyOwners[main].indexOf(c) < 0) keyOwners[main].push(c);
         });
       });
       KEY_ROWS.forEach(function (row) {
@@ -374,8 +376,15 @@
           if (lab === "Space") cls += " space";
           else if (lab.length > 1) cls += " wide";
           if (conflictKeys[lab] || conflictKeys[normKey(lab)]) cls += " conflict";
-          var keyEl = el(doc, "div", { className: cls, text: lab, title: lab });
-          var owner = keyOwner[lab] || keyOwner[lab.toUpperCase()];
+          var owners = keyOwners[lab] || keyOwners[lab.toUpperCase()] || [];
+          var owner = null;
+          owners.forEach(function (c) { if (c.id === v.selectedId) owner = c; });
+          if (!owner && owners.length) owner = owners[0];
+          if (owners.length > 1) cls += " shared";
+          var title = lab;
+          if (owners.length) title = lab + ": " + owners.map(function (c) { return c.label; }).join(", ");
+          if (owners.length > 1) title = TEXT.shared + " — " + title;
+          var keyEl = el(doc, "div", { className: cls, text: lab, title: title });
           if (owner) keyEl.style.background = GROUP_COLOR[owner.group] || "#4b4b4b";
           r.appendChild(keyEl);
         });
