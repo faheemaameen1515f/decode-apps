@@ -509,7 +509,7 @@
         if (t.getAttribute("data-mute")) return { kind: "mute", id: t.getAttribute("data-mute") };
         if (t.getAttribute("data-solo")) return { kind: "solo", id: t.getAttribute("data-solo") };
         if (t.getAttribute("data-arm")) return { kind: "arm", id: t.getAttribute("data-arm") };
-        if (t.getAttribute("data-send")) return { kind: "send", id: t.getAttribute("data-send") };
+        if (t.getAttribute("data-send")) return { kind: "send", id: t.getAttribute("data-send"), node: t };
         if (t.getAttribute("data-insert")) return { kind: "insert", id: t.getAttribute("data-insert") };
         if (t.getAttribute("data-strip")) return { kind: "strip", id: t.getAttribute("data-strip") };
       }
@@ -543,10 +543,8 @@
       return;
     }
     if (hit.kind === "send") {
-      var sp = hit.id.split(":");
-      strip = findStrip(v, sp[0]);
-      var send = strip && strip.sends.filter(function (s) { return s.id === sp[1]; })[0];
-      this.command("setSendMute", { id: sp[0], send: sp[1], mute: !(send && send.mute) });
+      this.preview = clone(this.state);
+      this.drag = { hit: hit, before: clone(this.state), moved: false };
       return;
     }
     if (hit.kind === "insert") {
@@ -571,6 +569,20 @@
     if (!this.drag || !this.preview) return;
     var hit = this.drag.hit;
     var r = rectOf(hit.node);
+    if (hit.kind === "send") {
+      var sp = hit.id.split(":");
+      var sendStrip = findStrip(this.preview, sp[0]);
+      if (!sendStrip) return;
+      this.drag.moved = true;
+      var sx = (e.clientX - r.left) / (r.width || 1);
+      var sdb = FADER_MIN + clamp(sx, 0, 1) * (FADER_MAX - FADER_MIN);
+      sendStrip.sends.forEach(function (sd) {
+        if (sd.id === sp[1]) sd.db = Math.round(sdb * 10) / 10;
+      });
+      this.preview = normalize(this.preview);
+      this.draw();
+      return;
+    }
     var strip = findStrip(this.preview, hit.id);
     if (!strip) return;
     this.drag.moved = true;
@@ -599,10 +611,25 @@
     var after = normalize(this.preview || this.state);
     this.preview = null;
     this.drag = null;
-    if (!drag.moved) { this.draw(); return; }
-    var strip = findStrip(after, drag.hit.id);
+    if (!drag.moved) {
+      if (drag.hit.kind === "send") {
+        var muteSp = drag.hit.id.split(":");
+        var muteStrip = findStrip(this.state, muteSp[0]);
+        var muteSend = muteStrip && muteStrip.sends.filter(function (s) { return s.id === muteSp[1]; })[0];
+        this.command("setSendMute", { id: muteSp[0], send: muteSp[1], mute: !(muteSend && muteSend.mute) });
+        return;
+      }
+      this.draw();
+      return;
+    }
+    var strip = findStrip(after, drag.hit.kind === "send" ? drag.hit.id.split(":")[0] : drag.hit.id);
     var type = drag.hit.kind;
-    var args = { id: drag.hit.id };
+    var args = { id: drag.hit.kind === "send" ? drag.hit.id.split(":")[0] : drag.hit.id };
+    if (drag.hit.kind === "send") {
+      args.send = drag.hit.id.split(":")[1];
+      var sent = strip && strip.sends.filter(function (s) { return s.id === args.send; })[0];
+      if (sent) args.db = sent.db;
+    }
     if (strip && this._records(strip) && (drag.hit.kind === "fader" || drag.hit.kind === "pan")) {
       type = "keyframe";
       args = {

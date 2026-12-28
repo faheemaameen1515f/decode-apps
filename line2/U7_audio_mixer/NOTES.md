@@ -43,13 +43,15 @@ Keys: `1` track mixer, `2` clip mixer, `M` mute, `S` solo, Up/Down fader, Left/R
 
 Machine: this Windows VM, Edge headless, not the i5-8250U. Demo has 8 tracks + master.
 
-120 full draws: min 0.00 ms, median 0.10 ms, max 0.50 ms. One `set` + draw: 0.20 ms.
+120 full draws: min 0.00 ms, median 0.10 ms, max 4.10 ms. One `set` + draw: 0.20 ms.
 
-`node test.js`: 64 checks, all passed. 32 tracks set+draw stayed under the test 250 ms guard on the stub DOM.
+`node test.js`: 66 checks, all passed. 32 tracks set+draw stayed under the test 250 ms guard on the stub DOM.
+`node hostile.js`: 100 hostile inputs, 0 failed.
 
 ## WHAT DOES NOT WORK
 
-- Send level is not a drag fader. Click a send to mute it; click an insert to bypass it. Level changes go through `setSend`.
+- Drag a send row left or right to set its level. A click with no move still mutes the send. Insert click still bypasses.
+- Automation modes share one record path. The panel does not play back automation or thin keyframes.
 - Automation modes share one record path. The panel does not play back automation or thin keyframes.
 - Solo is a flag. The panel does not mute other tracks by itself.
 - Meter drawing uses fixed 18×140 CSS pixels, not the laid-out box.

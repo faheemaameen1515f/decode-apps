@@ -264,10 +264,24 @@ function test_click_send_and_insert() {
   var ins = findAttr(p.host, "data-insert", "A1:I1");
   assert(!!send && !!ins, "send and insert rows exist");
   fire(send, "pointerdown", { x: 4, y: 4 });
+  windowObj.dispatch({ type: "pointerup", clientX: 4, clientY: 4 });
   assert(ev.after.tracks[0].sends[0].mute === true, "click mutes send");
   p.c.set(ev.after);
   fire(findAttr(p.host, "data-insert", "A1:I1"), "pointerdown", { x: 4, y: 4 });
   assert(ev.after.tracks[0].inserts[0].bypass === true, "click bypasses insert");
+  p.c.destroy();
+}
+
+function test_send_drag() {
+  var p = panel(sample);
+  var ev;
+  p.c.on("change", function (e) { ev = e; });
+  var send = findAttr(p.host, "data-send", "A1:S1");
+  fire(send, "pointerdown", { x: 4, y: 4 });
+  windowObj.dispatch({ type: "pointermove", clientX: 40, clientY: 4 });
+  windowObj.dispatch({ type: "pointerup", clientX: 40, clientY: 4 });
+  assert(ev && ev.type === "send", "send drag emits");
+  assert(ev.after.tracks[0].sends[0].db !== sample.tracks[0].sends[0].db, "send level changed");
   p.c.destroy();
 }
 
@@ -380,7 +394,7 @@ function test_measure() {
 [
   test_empty, test_nan_clamp, test_inf_fader, test_fader_scale, test_same_state,
   test_peak_from_state, test_automation_keyframe, test_sends_inserts,
-  test_click_send_and_insert, test_solo_does_not_mute_others, test_unicode_names, test_thirty_two_tracks,
+  test_click_send_and_insert, test_send_drag, test_solo_does_not_mute_others, test_unicode_names, test_thirty_two_tracks,
   test_escape_and_drag, test_touch_drag_keyframe, test_commands_and_keys,
   test_destroy_copy_kind, test_wrong_types, test_measure
 ].forEach(function (fn) {
