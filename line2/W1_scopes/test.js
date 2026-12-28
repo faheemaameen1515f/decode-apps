@@ -154,6 +154,13 @@ function test_sample_clamp() {
   assert(s.x === 3 && s.y === 0, "sample clamps");
 }
 
+function test_analyse_independent() {
+  var a = DCUI.scopes.analyse(solid(2, 2, 0.2, 0.2, 0.2, false));
+  var b = DCUI.scopes.analyse(solid(2, 2, 0.8, 0.8, 0.8, false));
+  assert(a.histY !== b.histY, "separate bins");
+  assert(a.count === 4 && b.count === 4, "both counted");
+}
+
 function test_speed_480() {
   var w = 480, h = 270;
   var data = new Array(w * h * 3);
@@ -171,7 +178,7 @@ function test_speed_480() {
 [
   test_empty, test_one_pixel, test_grey_vector_centre, test_bytes_and_float,
   test_nan_skipped, test_input_not_mutated, test_same_input, test_wrong_length,
-  test_clip_low, test_layout_and_commands, test_sample_clamp, test_speed_480
+  test_clip_low, test_layout_and_commands, test_sample_clamp, test_analyse_independent, test_speed_480
 ].forEach(function (fn) {
   try { fn(); }
   catch (err) { failed++; console.log("FAIL: " + fn.name + " threw " + err.stack); }

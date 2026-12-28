@@ -25,19 +25,18 @@ Clipping warning shows when any channel is 0 or 1. Mouse on the canvas maps to a
 
 Machine: this Windows VM, not the i5-8250U.
 
-Node, 480×270 float RGB, mean of 10 analyse calls after one warm-up: 6.30 ms.
+Node, 480×270 float RGB, 10 analyse calls after one warm-up: 3, 3, 3, 3, 4, 4, 4, 4, 4, 5 ms.
 
-Edge headless `demo.html`, analyse + draw of four scopes, after one warm-up, 20 runs: min 6.40 ms, median 6.80 ms, max 26.50 ms. Median is under the 12 ms limit. One later run spiked to 26.50 ms.
+Edge headless `demo.html`, analyse + draw of four scopes, after one warm-up, 20 runs: first run min 7.30 ms, median 8.20 ms, max 10.30 ms. Second run min 4.90 ms, median 6.70 ms, max 8.70 ms. Both maxima are under 12 ms.
 
-`node test.js`: 21 checks, all passed.
+`node test.js`: 23 checks, all passed.
+`node hostile.js`: 100 hostile inputs, 0 failed.
 
 ## WHAT DOES NOT WORK
 
-- Draw of four scopes rebuilds four 256×256 ImageData buffers. A slow frame can pass 12 ms even when the median does not.
-- RGB waveform paints R, G and B on the same plot. Overlap turns pale; it is not a true additive phosphor.
+- RGB waveform composites R, G and B into one buffer. Overlap is brighter, still not a measured phosphor.
 - Vectorscope uses BT.601-style Cb/Cr. The skin line is a fixed 123° ray, not a measured skin cluster.
 - Mouse readout on the scope canvas maps canvas x/y onto the source image. It does not read the trace under the pointer.
-- Histogram is luma only. RGB histogram bins are computed and not drawn.
 - Parade uses the same waveform columns for each channel, scaled into a third of the pane.
 - Tests stub the canvas. They check bins and speed of analyse, not scope pixels.
 - NaN pixels are skipped. Inf values clamp to 0 or 1.

@@ -66,25 +66,44 @@
     return { w: w, h: h, data: data, bytes: !!bytes, stride: image.channels === 4 ? 4 : 3 };
   }
 
-  function analyse(image) {
+  function emptyBins() {
+    return {
+      waveY: new Uint16Array(WAVE_W * WAVE_H),
+      waveR: new Uint16Array(WAVE_W * WAVE_H),
+      waveG: new Uint16Array(WAVE_W * WAVE_H),
+      waveB: new Uint16Array(WAVE_W * WAVE_H),
+      vec: new Uint16Array(VEC * VEC),
+      histY: new Uint32Array(HIST),
+      histR: new Uint32Array(HIST),
+      histG: new Uint32Array(HIST),
+      histB: new Uint32Array(HIST),
+      clipLow: 0, clipHigh: 0, count: 0, w: 0, h: 0
+    };
+  }
+
+  function analyse(image, bins) {
     var img = readImage(image);
-    var waveY = new Uint16Array(WAVE_W * WAVE_H);
-    var waveR = new Uint16Array(WAVE_W * WAVE_H);
-    var waveG = new Uint16Array(WAVE_W * WAVE_H);
-    var waveB = new Uint16Array(WAVE_W * WAVE_H);
-    var vec = new Uint16Array(VEC * VEC);
-    var histY = new Uint32Array(HIST);
-    var histR = new Uint32Array(HIST);
-    var histG = new Uint32Array(HIST);
-    var histB = new Uint32Array(HIST);
+    bins = bins || emptyBins();
+    bins.waveY.fill(0);
+    bins.waveR.fill(0);
+    bins.waveG.fill(0);
+    bins.waveB.fill(0);
+    bins.vec.fill(0);
+    bins.histY.fill(0);
+    bins.histR.fill(0);
+    bins.histG.fill(0);
+    bins.histB.fill(0);
+    var waveY = bins.waveY, waveR = bins.waveR, waveG = bins.waveG, waveB = bins.waveB;
+    var vec = bins.vec, histY = bins.histY, histR = bins.histR, histG = bins.histG, histB = bins.histB;
     var clipLow = 0, clipHigh = 0, count = 0;
     var x, y, i, r, g, b, luma, wx, wy, vx, vy, cb, cr, data, stride, scale, xMap;
     if (!img.data) {
-      return {
-        waveY: waveY, waveR: waveR, waveG: waveG, waveB: waveB, vec: vec,
-        histY: histY, histR: histR, histG: histG, histB: histB,
-        clipLow: 0, clipHigh: 0, count: 0, w: 0, h: 0
-      };
+      bins.clipLow = 0;
+      bins.clipHigh = 0;
+      bins.count = 0;
+      bins.w = 0;
+      bins.h = 0;
+      return bins;
     }
     data = img.data;
     stride = img.stride;
@@ -123,11 +142,12 @@
         histB[(b * 255 + 0.5) | 0]++;
       }
     }
-    return {
-      waveY: waveY, waveR: waveR, waveG: waveG, waveB: waveB, vec: vec,
-      histY: histY, histR: histR, histG: histG, histB: histB,
-      clipLow: clipLow, clipHigh: clipHigh, count: count, w: img.w, h: img.h
-    };
+    bins.clipLow = clipLow;
+    bins.clipHigh = clipHigh;
+    bins.count = count;
+    bins.w = img.w;
+    bins.h = img.h;
+    return bins;
   }
 
   function sampleAt(image, x, y) {
@@ -153,7 +173,7 @@
   function Scopes(host) {
     this.host = host;
     this.state = defaultState();
-    this.bins = analyse(null);
+    this.bins = analyse(null, emptyBins());
     this.listeners = { change: [] };
     this.alive = true;
     this._bound = {};
@@ -193,7 +213,7 @@
   Scopes.prototype.set = function (state) {
     if (!this.alive) return;
     this.state = normalize(state);
-    this.bins = analyse(this.state.image);
+    this.bins = analyse(this.state.image, this.bins);
     this.draw();
   };
   Scopes.prototype.get = function () { return clone(this.state); };
@@ -290,8 +310,12 @@
     if (this._off.height !== bh) this._off.height = bh;
     var octx = this._off.getContext("2d");
     if (!octx || !octx.createImageData) return null;
-    var img = octx.createImageData(bw, bh);
+    if (!this._img || this._img.width !== bw || this._img.height !== bh) {
+      this._img = octx.createImageData(bw, bh);
+    }
+    var img = this._img;
     var d = img.data;
+    d.fill(0);
     var i, v, a, p;
     for (i = 0; i < bins.length; i++) {
       v = bins[i];
@@ -309,6 +333,44 @@
     return this._off;
   };
 
+  Scopes.prototype._plotRgbWave = function (ctx, b, x, y, w, h, bright) {
+    if (!this._off) {
+      this._off = document.createElement("canvas");
+      this._off.width = WAVE_W;
+      this._off.height = WAVE_H;
+    }
+    if (this._off.width !== WAVE_W) this._off.width = WAVE_W;
+    if (this._off.height !== WAVE_H) this._off.height = WAVE_H;
+    var octx = this._off.getContext("2d");
+    if (!octx || !octx.createImageData) return;
+    if (!this._img || this._img.width !== WAVE_W) this._img = octx.createImageData(WAVE_W, WAVE_H);
+    var d = this._img.data;
+    d.fill(0);
+    var i, vr, vg, vb, ar, ag, ab, p, a;
+    for (i = 0; i < b.waveR.length; i++) {
+      vr = b.waveR[i]; vg = b.waveG[i]; vb = b.waveB[i];
+      if (!vr && !vg && !vb) continue;
+      ar = vr ? Math.log(1 + vr) / 6 * bright : 0;
+      ag = vg ? Math.log(1 + vg) / 6 * bright : 0;
+      ab = vb ? Math.log(1 + vb) / 6 * bright : 0;
+      if (ar && ar < 0.08) ar = 0.08;
+      if (ag && ag < 0.08) ag = 0.08;
+      if (ab && ab < 0.08) ab = 0.08;
+      if (ar > 1) ar = 1;
+      if (ag > 1) ag = 1;
+      if (ab > 1) ab = 1;
+      p = i * 4;
+      d[p] = (ar * 255) | 0;
+      d[p + 1] = (ag * 255) | 0;
+      d[p + 2] = (ab * 255) | 0;
+      a = ar > ag ? ar : ag;
+      if (ab > a) a = ab;
+      d[p + 3] = (a * 255) | 0;
+    }
+    octx.putImageData(this._img, 0, 0);
+    if (ctx.drawImage) ctx.drawImage(this._off, x, y, w, h);
+  };
+
   Scopes.prototype._plotBins = function (ctx, bins, bw, bh, x, y, w, h, rgb, bright) {
     var off = this._binsToCanvas(bins, bw, bh, rgb, bright);
     if (off && ctx.drawImage) ctx.drawImage(off, x, y, w, h);
@@ -324,11 +386,7 @@
     var br = v.brightness;
     if (kind === "waveform") {
       if (v.mode === "luma") this._plotBins(ctx, b.waveY, WAVE_W, WAVE_H, x, y, w, h, [208, 208, 208], br);
-      else {
-        this._plotBins(ctx, b.waveR, WAVE_W, WAVE_H, x, y, w, h, [255, 107, 107], br);
-        this._plotBins(ctx, b.waveG, WAVE_W, WAVE_H, x, y, w, h, [92, 191, 116], br);
-        this._plotBins(ctx, b.waveB, WAVE_W, WAVE_H, x, y, w, h, [64, 150, 243], br);
-      }
+      else this._plotRgbWave(ctx, b, x, y, w, h, br);
     } else if (kind === "parade") {
       var pw = w / 3;
       this._plotBins(ctx, b.waveR, WAVE_W, WAVE_H, x, y, pw, h, [255, 107, 107], br);
@@ -344,13 +402,42 @@
       ctx.lineTo(cx + Math.cos(ang) * w * 0.42, cy - Math.sin(ang) * h * 0.42);
       ctx.stroke();
     } else if (kind === "histogram") {
-      var max = 1, i;
-      for (i = 0; i < 256; i++) if (b.histY[i] > max) max = b.histY[i];
-      ctx.fillStyle = "rgba(208,208,208,0.7)";
+      var max = 1, i, hh;
       for (i = 0; i < 256; i++) {
-        var hh = (b.histY[i] / max) * (h - 4);
+        if (b.histY[i] > max) max = b.histY[i];
+        if (b.histR[i] > max) max = b.histR[i];
+        if (b.histG[i] > max) max = b.histG[i];
+        if (b.histB[i] > max) max = b.histB[i];
+      }
+      ctx.fillStyle = "rgba(208,208,208,0.45)";
+      for (i = 0; i < 256; i++) {
+        hh = (b.histY[i] / max) * (h - 4);
         ctx.fillRect(x + i * w / 256, y + h - hh, Math.max(1, w / 256), hh);
       }
+      ctx.strokeStyle = "#ff6b6b";
+      ctx.beginPath();
+      for (i = 0; i < 256; i++) {
+        hh = (b.histR[i] / max) * (h - 4);
+        if (i === 0) ctx.moveTo(x, y + h - hh);
+        else ctx.lineTo(x + i * w / 256, y + h - hh);
+      }
+      ctx.stroke();
+      ctx.strokeStyle = "#5cbf74";
+      ctx.beginPath();
+      for (i = 0; i < 256; i++) {
+        hh = (b.histG[i] / max) * (h - 4);
+        if (i === 0) ctx.moveTo(x, y + h - hh);
+        else ctx.lineTo(x + i * w / 256, y + h - hh);
+      }
+      ctx.stroke();
+      ctx.strokeStyle = "#4096f3";
+      ctx.beginPath();
+      for (i = 0; i < 256; i++) {
+        hh = (b.histB[i] / max) * (h - 4);
+        if (i === 0) ctx.moveTo(x, y + h - hh);
+        else ctx.lineTo(x + i * w / 256, y + h - hh);
+      }
+      ctx.stroke();
     }
     ctx.restore();
   };
@@ -376,7 +463,7 @@
 
   Scopes.prototype.measure = function () {
     var t0 = (root.performance && root.performance.now) ? root.performance.now() : Date.now();
-    this.bins = analyse(this.state.image);
+    this.bins = analyse(this.state.image, this.bins);
     this.draw();
     var t1 = (root.performance && root.performance.now) ? root.performance.now() : Date.now();
     return t1 - t0;
