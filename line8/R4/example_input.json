@@ -1,0 +1,11 @@
+{
+  "page": "edit",
+  "project": {
+    "selected": ["clip0"],
+    "search": "",
+    "items": [
+      { "id": "clip0", "name": "Harbour नमस्ते", "duration": 4, "type": "video" }
+    ]
+  },
+  "time": 2.5
+}

@@ -400,7 +400,17 @@
   }
 
   var DCUI = root.DCUI || (root.DCUI = {});
-  DCUI.start_and_palette = startAndPalette;
+  function wrapShared(make) {
+    return function (host, options) {
+      var c = make(host, options);
+      function paint() { if (root.DCUI && root.DCUI.controls) root.DCUI.controls.adopt(host); }
+      var rawSet = c.set;
+      c.set = function (s) { var r = rawSet.call(c, s); paint(); return r; };
+      paint();
+      return c;
+    };
+  }
+  DCUI.start_and_palette = wrapShared(startAndPalette);
   DCUI._start = { TEXT: TEXT, correctState: correctState, rankCommands: rankCommands, scoreCommand: scoreCommand };
   if (typeof module !== "undefined" && module.exports) module.exports = DCUI;
 })(typeof globalThis !== "undefined" ? globalThis : this);

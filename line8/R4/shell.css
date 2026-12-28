@@ -1,0 +1,33 @@
+html, body { margin: 0; height: 100%; background: var(--gap); color: var(--t2); font: var(--fs) "Source Sans 3", "Segoe UI", sans-serif; }
+.dc-shell { display: flex; flex-direction: column; height: 100vh; background: var(--gap); }
+.dc-menubar { display: flex; align-items: center; gap: 4px; height: 28px; padding: 0 8px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.dc-menubar .brand { color: var(--t1); font-weight: 600; margin-right: 8px; }
+.dc-menubar button { height: 22px; }
+.dc-work { flex: 1; display: grid; grid-template-columns: 400px 1fr 270px; grid-template-rows: 1fr 200px; gap: 2px; min-height: 0; }
+.dc-work .dc-pb-bins { width: 110px; flex-basis: 110px; }
+.dc-pane { background: var(--panel); min-width: 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.dc-pane h3 { margin: 0; height: 22px; line-height: 22px; padding: 0 8px; color: var(--t3); font-size: 11px; font-weight: 600; border-bottom: 1px solid var(--line); }
+.dc-pane .host { flex: 1; min-height: 0; overflow: hidden; }
+.dc-monitors { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; height: 100%; }
+.dc-monitor { background: #000; position: relative; overflow: hidden; }
+.dc-monitor canvas { width: 100%; height: 100%; display: block; }
+.dc-monitor .host { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.dc-monitor .dc-mo { background: transparent; }
+.dc-timeline { display: flex; flex-direction: column; height: 100%; }
+.dc-tl-ruler { height: 18px; background: var(--field); border-bottom: 1px solid var(--line); color: var(--t3); padding: 0 8px; line-height: 18px; }
+.dc-tl-tracks { flex: 1; overflow: auto; }
+.dc-tl-row { display: flex; align-items: center; min-height: 32px; border-bottom: 1px solid var(--line); padding: 2px 0; }
+.dc-tl-clip { height: 28px; margin: 0 0 0 4px; background: var(--clip); border: 1px solid var(--clip-edge); color: var(--t1); padding: 0 8px; line-height: 28px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; box-sizing: border-box; flex: 0 0 auto; }
+.dc-tl-clip.on { background: var(--clip-sel); }
+.dc-page { display: none; flex: 1; min-height: 0; }
+.dc-page.on { display: flex; flex-direction: column; }
+.dc-page .host { flex: 1; min-height: 0; overflow: auto; }
+.dc-page .dc-icons { flex: 0 0 120px; overflow: auto; border-top: 1px solid var(--line); }
+#page-colour, #page-audio, #page-prefs, #page-more { display: none; }
+#page-colour.on, #page-audio.on, #page-prefs.on, #page-more.on { display: grid; grid-template-rows: 1fr 1fr; }
+#page-more.on { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.dc-rev-video canvas { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
+.dc-status { height: 20px; line-height: 20px; padding: 0 8px; background: var(--panel); color: var(--t3); border-top: 1px solid var(--line); }
+@media (max-width: 1400px) {
+  .dc-work { grid-template-columns: 372px 1fr 230px; grid-template-rows: 1fr 170px; }
+}

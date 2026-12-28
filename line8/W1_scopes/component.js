@@ -504,6 +504,22 @@
   factory.sampleAt = sampleAt;
   factory.normalize = normalize;
   factory.readImage = readImage;
+  function wrapShared(make) {
+    return function (host, options) {
+      var c = make(host, options);
+      function paint() { if (root.DCUI && root.DCUI.controls) root.DCUI.controls.adopt(host); }
+      var rawSet = c.set;
+      c.set = function (s) { var r = rawSet.call(c, s); paint(); return r; };
+      paint();
+      return c;
+    };
+  }
+  var sharedScopes = wrapShared(factory);
+  sharedScopes.TEXT = factory.TEXT;
+  sharedScopes.analyse = factory.analyse;
+  sharedScopes.sampleAt = factory.sampleAt;
+  sharedScopes.normalize = factory.normalize;
+  sharedScopes.readImage = factory.readImage;
   root.DCUI = root.DCUI || {};
-  root.DCUI.scopes = factory;
+  root.DCUI.scopes = sharedScopes;
 })(typeof globalThis !== "undefined" ? globalThis : this);

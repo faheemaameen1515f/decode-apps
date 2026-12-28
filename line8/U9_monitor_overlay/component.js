@@ -929,6 +929,20 @@
   factory.TEXT = TEXT;
   factory.normalize = normalize;
   factory.defaultState = defaultState;
+  function wrapShared(make) {
+    return function (host, options) {
+      var c = make(host, options);
+      function paint() { if (root.DCUI && root.DCUI.controls) root.DCUI.controls.adopt(host); }
+      var rawSet = c.set;
+      c.set = function (s) { var r = rawSet.call(c, s); paint(); return r; };
+      paint();
+      return c;
+    };
+  }
+  var sharedOverlay = wrapShared(factory);
+  sharedOverlay.TEXT = factory.TEXT;
+  sharedOverlay.normalize = factory.normalize;
+  sharedOverlay.defaultState = factory.defaultState;
   root.DCUI = root.DCUI || {};
-  root.DCUI.monitor_overlay = factory;
+  root.DCUI.monitor_overlay = sharedOverlay;
 })(typeof globalThis !== "undefined" ? globalThis : this);

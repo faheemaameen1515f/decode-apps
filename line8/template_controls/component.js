@@ -443,7 +443,17 @@
   }
 
   var DCUI = root.DCUI || (root.DCUI = {});
-  DCUI.template_controls = templateControls;
+  function wrapShared(make) {
+    return function (host, options) {
+      var c = make(host, options);
+      function paint() { if (root.DCUI && root.DCUI.controls) root.DCUI.controls.adopt(host); }
+      var rawSet = c.set;
+      c.set = function (s) { var r = rawSet.call(c, s); paint(); return r; };
+      paint();
+      return c;
+    };
+  }
+  DCUI.template_controls = wrapShared(templateControls);
   DCUI._tpl = { TEXT: TEXT, correctState: correctState, findControl: findControl, nextId: nextId };
   if (typeof module !== "undefined" && module.exports) module.exports = DCUI;
 })(typeof globalThis !== "undefined" ? globalThis : this);

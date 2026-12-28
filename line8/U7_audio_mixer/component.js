@@ -739,6 +739,22 @@
   factory.yToDb = yToDb;
   factory.defaultState = defaultState;
 
+  function wrapShared(make) {
+    return function (host, options) {
+      var c = make(host, options);
+      function paint() { if (root.DCUI && root.DCUI.controls) root.DCUI.controls.adopt(host); }
+      var rawSet = c.set;
+      c.set = function (s) { var r = rawSet.call(c, s); paint(); return r; };
+      paint();
+      return c;
+    };
+  }
+  var sharedMixer = wrapShared(factory);
+  sharedMixer.TEXT = factory.TEXT;
+  sharedMixer.normalize = factory.normalize;
+  sharedMixer.dbToY = factory.dbToY;
+  sharedMixer.yToDb = factory.yToDb;
+  sharedMixer.defaultState = factory.defaultState;
   root.DCUI = root.DCUI || {};
-  root.DCUI.audio_mixer = factory;
+  root.DCUI.audio_mixer = sharedMixer;
 })(typeof globalThis !== "undefined" ? globalThis : this);

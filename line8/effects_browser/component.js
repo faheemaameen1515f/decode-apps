@@ -395,7 +395,17 @@
   }
 
   var DCUI = root.DCUI || (root.DCUI = {});
-  DCUI.effects_browser = effectsBrowser;
+  function wrapShared(make) {
+    return function (host, options) {
+      var c = make(host, options);
+      function paint() { if (root.DCUI && root.DCUI.controls) root.DCUI.controls.adopt(host); }
+      var rawSet = c.set;
+      c.set = function (s) { var r = rawSet.call(c, s); paint(); return r; };
+      paint();
+      return c;
+    };
+  }
+  DCUI.effects_browser = wrapShared(effectsBrowser);
   DCUI._effects = {
     TEXT: TEXT,
     correctState: correctState,

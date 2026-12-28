@@ -67,8 +67,11 @@
   border-bottom: 1px solid var(--line);
   background: var(--field);
   flex: 0 0 auto;
+  overflow: hidden;
 }
 .dc-pb-col {
+  flex: 0 0 auto;
+  box-sizing: border-box;
   padding: 0 6px;
   line-height: var(--h-ctl);
   border-right: 1px solid var(--line);
@@ -79,17 +82,20 @@
 .dc-pb-col[aria-sort="ascending"], .dc-pb-col[aria-sort="descending"] { color: var(--t1); }
 .dc-pb-scroll { flex: 1 1 auto; overflow: auto; position: relative; background: var(--panel); }
 .dc-pb-spacer { width: 1px; }
-.dc-pb-rows { position: absolute; left: 0; right: 0; top: 0; }
+.dc-pb-rows { position: absolute; left: 0; top: 0; min-width: 100%; }
 .dc-pb-row {
   display: flex;
   height: var(--h-row);
   border-bottom: 1px solid var(--line);
   align-items: center;
+  min-width: max-content;
 }
 .dc-pb-row:hover { background: var(--hover); }
 .dc-pb-row.sel { background: var(--clip-sel); color: var(--t1); }
 .dc-pb-row.missing .dc-pb-cell.name { color: var(--bad); }
 .dc-pb-cell {
+  flex: 0 0 auto;
+  box-sizing: border-box;
   padding: 0 6px;
   overflow: hidden;
   text-overflow: ellipsis;

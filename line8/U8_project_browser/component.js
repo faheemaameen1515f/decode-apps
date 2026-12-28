@@ -286,7 +286,10 @@
     var self = this;
     this._bound.down = function (e) { self._onDown(e); };
     this._bound.key = function (e) { self._onKey(e); };
-    this._bound.scroll = function () { self._onScroll(); };
+    this._bound.scroll = function () {
+      self.head.scrollLeft = self.scroll.scrollLeft;
+      self._onScroll();
+    };
     this._bound.input = function () { self._onSearch(); };
     this._bound.change = function () { self._onFilter(); };
     this._bound.move = function (e) { self._onMove(e); };
@@ -764,6 +767,21 @@
   factory.normalize = normalize;
   factory.visibleItems = visibleItems;
   factory.defaultState = defaultState;
+  function wrapShared(make) {
+    return function (host, options) {
+      var c = make(host, options);
+      function paint() { if (root.DCUI && root.DCUI.controls) root.DCUI.controls.adopt(host); }
+      var rawSet = c.set;
+      c.set = function (s) { var r = rawSet.call(c, s); paint(); return r; };
+      paint();
+      return c;
+    };
+  }
+  var sharedBrowser = wrapShared(factory);
+  sharedBrowser.TEXT = factory.TEXT;
+  sharedBrowser.normalize = factory.normalize;
+  sharedBrowser.visibleItems = factory.visibleItems;
+  sharedBrowser.defaultState = factory.defaultState;
   root.DCUI = root.DCUI || {};
-  root.DCUI.project_browser = factory;
+  root.DCUI.project_browser = sharedBrowser;
 })(typeof globalThis !== "undefined" ? globalThis : this);

@@ -550,6 +550,24 @@
   factory.freqToX = freqToX;
   factory.xToFreq = xToFreq;
   factory.defaultState = defaultState;
+  function wrapShared(make) {
+    return function (host, options) {
+      var c = make(host, options);
+      function paint() { if (root.DCUI && root.DCUI.controls) root.DCUI.controls.adopt(host); }
+      var rawSet = c.set;
+      c.set = function (s) { var r = rawSet.call(c, s); paint(); return r; };
+      paint();
+      return c;
+    };
+  }
+  var sharedEditors = wrapShared(factory);
+  sharedEditors.TEXT = factory.TEXT;
+  sharedEditors.normalize = factory.normalize;
+  sharedEditors.eqGainAt = factory.eqGainAt;
+  sharedEditors.compOut = factory.compOut;
+  sharedEditors.freqToX = factory.freqToX;
+  sharedEditors.xToFreq = factory.xToFreq;
+  sharedEditors.defaultState = factory.defaultState;
   root.DCUI = root.DCUI || {};
-  root.DCUI.audio_editors = factory;
+  root.DCUI.audio_editors = sharedEditors;
 })(typeof globalThis !== "undefined" ? globalThis : this);

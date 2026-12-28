@@ -1,0 +1,8 @@
+{
+  "page": "edit",
+  "events": ["project.select", "layout.page", "timeline.select"],
+  "startUnderMs": 1500,
+  "dragStepUnderMs": 16,
+  "programShowsPicture": true,
+  "projectNameVisible": "Harbour नमस्ते"
+}

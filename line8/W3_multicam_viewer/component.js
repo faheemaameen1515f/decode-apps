@@ -389,6 +389,20 @@
   factory.TEXT = TEXT;
   factory.normalize = normalize;
   factory.defaultState = defaultState;
+  function wrapShared(make) {
+    return function (host, options) {
+      var c = make(host, options);
+      function paint() { if (root.DCUI && root.DCUI.controls) root.DCUI.controls.adopt(host); }
+      var rawSet = c.set;
+      c.set = function (s) { var r = rawSet.call(c, s); paint(); return r; };
+      paint();
+      return c;
+    };
+  }
+  var sharedViewer = wrapShared(factory);
+  sharedViewer.TEXT = factory.TEXT;
+  sharedViewer.normalize = factory.normalize;
+  sharedViewer.defaultState = factory.defaultState;
   root.DCUI = root.DCUI || {};
-  root.DCUI.multicam_viewer = factory;
+  root.DCUI.multicam_viewer = sharedViewer;
 })(typeof globalThis !== "undefined" ? globalThis : this);

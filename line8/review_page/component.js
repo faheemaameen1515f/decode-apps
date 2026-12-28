@@ -312,7 +312,17 @@
   }
 
   var DCUI = root.DCUI || (root.DCUI = {});
-  DCUI.review_page = reviewPage;
+  function wrapShared(make) {
+    return function (host, options) {
+      var c = make(host, options);
+      function paint() { if (root.DCUI && root.DCUI.controls) root.DCUI.controls.adopt(host); }
+      var rawSet = c.set;
+      c.set = function (s) { var r = rawSet.call(c, s); paint(); return r; };
+      paint();
+      return c;
+    };
+  }
+  DCUI.review_page = wrapShared(reviewPage);
   DCUI._rev = { TEXT: TEXT, correctState: correctState, progressOf: progressOf };
   if (typeof module !== "undefined" && module.exports) module.exports = DCUI;
 })(typeof globalThis !== "undefined" ? globalThis : this);

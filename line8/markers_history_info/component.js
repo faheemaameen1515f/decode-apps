@@ -414,7 +414,17 @@
   }
 
   var DCUI = root.DCUI || (root.DCUI = {});
-  DCUI.markers_history_info = markersHistoryInfo;
+  function wrapShared(make) {
+    return function (host, options) {
+      var c = make(host, options);
+      function paint() { if (root.DCUI && root.DCUI.controls) root.DCUI.controls.adopt(host); }
+      var rawSet = c.set;
+      c.set = function (s) { var r = rawSet.call(c, s); paint(); return r; };
+      paint();
+      return c;
+    };
+  }
+  DCUI.markers_history_info = wrapShared(markersHistoryInfo);
   DCUI._mhi = { TEXT: TEXT, correctState: correctState, filterMarkers: filterMarkers, timecode: timecode };
   if (typeof module !== "undefined" && module.exports) module.exports = DCUI;
 })(typeof globalThis !== "undefined" ? globalThis : this);

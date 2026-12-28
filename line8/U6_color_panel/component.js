@@ -1280,6 +1280,21 @@
   factory.evalCurve = evalCurve;
   factory.defaultState = defaultState;
 
+  function wrapShared(make) {
+    return function (host, options) {
+      var c = make(host, options);
+      function paint() { if (root.DCUI && root.DCUI.controls) root.DCUI.controls.adopt(host); }
+      var rawSet = c.set;
+      c.set = function (s) { var r = rawSet.call(c, s); paint(); return r; };
+      paint();
+      return c;
+    };
+  }
+  var sharedColor = wrapShared(factory);
+  sharedColor.TEXT = factory.TEXT;
+  sharedColor.normalize = factory.normalize;
+  sharedColor.evalCurve = factory.evalCurve;
+  sharedColor.defaultState = factory.defaultState;
   root.DCUI = root.DCUI || {};
-  root.DCUI.color_panel = factory;
+  root.DCUI.color_panel = sharedColor;
 })(typeof globalThis !== "undefined" ? globalThis : this);

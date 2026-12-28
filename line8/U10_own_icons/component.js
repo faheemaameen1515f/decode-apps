@@ -87,6 +87,18 @@
 
   function factory(host, options) { return new Sheet(host, options); }
   factory.TEXT = TEXT;
+  function wrapShared(make) {
+    return function (host, options) {
+      var c = make(host, options);
+      function paint() { if (root.DCUI && root.DCUI.controls) root.DCUI.controls.adopt(host); }
+      var rawSet = c.set;
+      c.set = function (s) { var r = rawSet.call(c, s); paint(); return r; };
+      paint();
+      return c;
+    };
+  }
+  var sharedIcons = wrapShared(factory);
+  sharedIcons.TEXT = factory.TEXT;
   root.DCUI = root.DCUI || {};
-  root.DCUI.own_icons = factory;
+  root.DCUI.own_icons = sharedIcons;
 })(typeof globalThis !== "undefined" ? globalThis : this);
