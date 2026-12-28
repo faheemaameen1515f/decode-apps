@@ -281,10 +281,18 @@ static void sample_bilinear(const float *src, int stride, int w, int h, float sx
     float ty = fy - (float)y0;
     float p00[4], p10[4], p01[4], p11[4];
     int c;
-    load_px(src, stride, w, h, x0, y0, p00);
-    load_px(src, stride, w, h, x0 + 1, y0, p10);
-    load_px(src, stride, w, h, x0, y0 + 1, p01);
-    load_px(src, stride, w, h, x0 + 1, y0 + 1, p11);
+    if (x0 >= 0 && y0 >= 0 && x0 + 1 < w && y0 + 1 < h) {
+        const float *a = src + (size_t)y0 * (size_t)stride + x0 * 4;
+        const float *b = a + stride;
+        for (c = 0; c < 4; c++) {
+            p00[c] = a[c]; p10[c] = a[4 + c]; p01[c] = b[c]; p11[c] = b[4 + c];
+        }
+    } else {
+        load_px(src, stride, w, h, x0, y0, p00);
+        load_px(src, stride, w, h, x0 + 1, y0, p10);
+        load_px(src, stride, w, h, x0, y0 + 1, p01);
+        load_px(src, stride, w, h, x0 + 1, y0 + 1, p11);
+    }
     for (c = 0; c < 4; c++) {
         float a = p00[c] + (p10[c] - p00[c]) * tx;
         float b = p01[c] + (p11[c] - p01[c]) * tx;
@@ -421,7 +429,11 @@ static void warp_rows(void *v, int y0, int y1)
             float j00, j01, j10, j11;
             float *dp = c->dst + (size_t)y * (size_t)c->dst_stride + x * 4;
             map_point(c->inv, (float)x + 0.5f, (float)y + 0.5f, &sx, &sy);
-            jacobian_inv(c->inv, (float)x + 0.5f, (float)y + 0.5f, &j00, &j01, &j10, &j11);
+            if (c->filter == FILTER_AREA) {
+                jacobian_inv(c->inv, (float)x + 0.5f, (float)y + 0.5f, &j00, &j01, &j10, &j11);
+            } else {
+                j00 = 1.0f; j01 = 0.0f; j10 = 0.0f; j11 = 1.0f;
+            }
             sample(c->filter, c->src, c->src_stride, c->src_w, c->src_h, sx, sy, j00, j01, j10, j11, o);
             dp[0] = o[0]; dp[1] = o[1]; dp[2] = o[2]; dp[3] = o[3];
         }

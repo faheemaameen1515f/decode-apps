@@ -46,12 +46,14 @@ Same VM as S1 (Xeon 8488C, 4 cores), not the i5-8250U. 1920x1080, small affine, 
 
 | filter | 1 thread | 2 threads | 4 threads |
 | --- | ---: | ---: | ---: |
-| nearest | 42.160 | 34.498 | 20.269 |
-| bilinear | 65.702 | 45.971 | 25.992 |
-| bicubic | 147.896 | 95.142 | 46.949 |
-| area | 105.287 | 59.689 | 36.116 |
+| nearest | 39.320 | 25.606 | 19.595 |
+| bilinear | 45.645 | 29.498 | 21.108 |
+| bicubic | 147.548 | 80.162 | 47.692 |
+| area | 104.599 | 58.990 | 36.029 |
 
-`cv2.warpAffine` on the same picture: bilinear 5.906 ms, nearest 5.365 ms.
+`cv2.warpAffine` on the same picture: bilinear 6.038 ms, nearest 5.316 ms.
+
+The inverse Jacobian is computed only for the area filter. Bilinear reads the four source pixels directly when they all lie inside the picture.
 
 Tests: identity, translation, half pixel, 200 random sizes, remap, motion, threads, area shrink. All passed. `test_hostile.py` runs 100 hostile inputs. Each case returns a finite result or a clean error.
 
