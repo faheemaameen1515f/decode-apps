@@ -466,14 +466,24 @@
     var s = sampleAt(this.state.image, sx, sy) || { x: sx, y: sy, ire: ire };
     s.scope = kind;
     s.ire = ire;
-    if (kind === "waveform" && this.bins && this.bins.waveY) {
+    if ((kind === "waveform" || kind === "parade") && this.bins) {
       var wx = img.w <= 1 ? 0 : clamp(Math.round(sx / (img.w - 1) * (WAVE_W - 1)), 0, WAVE_W - 1);
-      var best = 0, by = 0, yy, cnt;
-      for (yy = 0; yy < WAVE_H; yy++) {
-        cnt = this.bins.waveY[yy * WAVE_W + wx];
-        if (cnt > best) { best = cnt; by = yy; }
+      var plane = this.bins.waveY;
+      if (kind === "parade") {
+        var third = px / paneW;
+        plane = third < 1 / 3 ? this.bins.waveR : third < 2 / 3 ? this.bins.waveG : this.bins.waveB;
+        var local = third < 1 / 3 ? third * 3 : third < 2 / 3 ? (third - 1 / 3) * 3 : (third - 2 / 3) * 3;
+        var ix = img.w <= 1 ? 0 : clamp(Math.floor(local * img.w), 0, img.w - 1);
+        wx = img.w <= 1 ? 0 : clamp(Math.round(ix / (img.w - 1) * (WAVE_W - 1)), 0, WAVE_W - 1);
       }
-      if (best) s.traceIre = (1 - by / Math.max(1, WAVE_H - 1)) * 100;
+      var best = 0, by = 0, yy, cnt;
+      if (plane) {
+        for (yy = 0; yy < WAVE_H; yy++) {
+          cnt = plane[yy * WAVE_W + wx];
+          if (cnt > best) { best = cnt; by = yy; }
+        }
+        if (best) s.traceIre = (1 - by / Math.max(1, WAVE_H - 1)) * 100;
+      }
     }
     this.state.hover = s;
     this.draw();

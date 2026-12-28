@@ -167,6 +167,11 @@ function test_hover_reads_scope() {
   assert(h && h.scope === "waveform", "hover names the scope");
   assert(h.ire >= 0 && h.ire <= 100, "hover IRE from the plot");
   assert(h.traceIre > 40 && h.traceIre < 60, "waveform hover reads the lit trace near 50 IRE");
+  c.set({ layout: ["parade"], image: solid(4, 4, 0.5, 0.5, 0.5, false) });
+  c.canvas.dispatchEvent({ type: "pointermove", target: c.canvas, clientX: 80, clientY: 40 });
+  h = c.get().hover;
+  assert(h && h.scope === "parade", "hover names parade");
+  assert(h.traceIre > 40 && h.traceIre < 60, "parade hover reads the lit channel trace");
   c.destroy();
 }
 
