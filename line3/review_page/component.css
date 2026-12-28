@@ -1,0 +1,20 @@
+.dc-rev { display: flex; flex-direction: column; height: 100%; min-height: 360px; background: var(--panel); color: var(--t2); font: var(--fs) "Source Sans 3", "Segoe UI", sans-serif; outline: none; }
+.dc-rev * { box-sizing: border-box; }
+.dc-rev-head { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-bottom: 1px solid var(--line); color: var(--t1); }
+.dc-rev-prog { color: var(--blue); }
+.dc-rev-main { display: flex; flex: 1; min-height: 0; }
+.dc-rev-list { width: 280px; flex: none; overflow: auto; border-right: 1px solid var(--line); }
+.dc-rev-item { min-height: var(--h-row); padding: 6px 8px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.dc-rev-item.on { background: var(--on); color: var(--t1); }
+.dc-rev-item.done { color: var(--ok); }
+.dc-rev-item .why { color: var(--t3); }
+.dc-rev-work { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.dc-rev-video { flex: 1; min-height: 160px; background: var(--field); border-bottom: 1px solid var(--line); position: relative; }
+.dc-rev-video .ph { position: absolute; left: 8px; bottom: 8px; color: var(--blue); }
+.dc-rev-takes { display: flex; gap: 6px; padding: 8px; overflow: auto; }
+.dc-rev-take { flex: 1; min-width: 120px; background: var(--field); border: 1px solid var(--line); padding: 6px; }
+.dc-rev-take.on { border-color: var(--blue); }
+.dc-rev-take .thumb { height: 72px; background: var(--clip); margin-bottom: 6px; }
+.dc-rev-take .k { color: var(--blue); }
+.dc-rev-foot { padding: 6px 8px; border-top: 1px solid var(--line); color: var(--t3); }
+.dc-rev:focus { outline: 1px solid var(--blue); outline-offset: -1px; }
