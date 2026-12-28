@@ -1,0 +1,76 @@
+{
+  "chapters": [
+    {
+      "a": 0.0,
+      "b": 1.3,
+      "title": "aaj hum kyun dar lagta",
+      "score": 0.82,
+      "why": "spoken words from 0.00 s"
+    },
+    {
+      "a": 4.0,
+      "b": 5.9,
+      "title": "dar tab aata hai jab",
+      "score": 0.82,
+      "why": "spoken words from 4.00 s"
+    }
+  ],
+  "description": "aaj hum kyun dar lagta hai dar tab aata hai jab khatra dikhta",
+  "search_words": [
+    "dar",
+    "aata",
+    "dikhta",
+    "khatra",
+    "kyun",
+    "lagta"
+  ],
+  "pinned_question": "aaj hum kyun dar lagta hai?",
+  "subtitles_roman": "1\n00:00:00,000 --> 00:00:00,200\naaj\n\n2\n00:00:00,200 --> 00:00:00,400\nhum\n\n3\n00:00:00,400 --> 00:00:00,600\nkyun\n\n4\n00:00:00,600 --> 00:00:00,800\ndar\n\n5\n00:00:00,800 --> 00:00:01,100\nlagta\n\n6\n00:00:01,100 --> 00:00:01,300\nhai\n\n7\n00:00:04,000 --> 00:00:04,200\ndar\n\n8\n00:00:04,200 --> 00:00:04,400\ntab\n\n9\n00:00:04,400 --> 00:00:04,700\naata\n\n10\n00:00:04,700 --> 00:00:04,900\nhai\n\n11\n00:00:04,900 --> 00:00:05,100\njab\n\n12\n00:00:05,100 --> 00:00:05,500\nkhatra\n\n13\n00:00:05,500 --> 00:00:05,900\ndikhta\n",
+  "shorts_subtitles": {
+    "hook": "1\n00:00:00,000 --> 00:00:00,200\naaj\n\n2\n00:00:00,200 --> 00:00:00,400\nhum\n\n3\n00:00:00,400 --> 00:00:00,600\nkyun\n\n4\n00:00:00,600 --> 00:00:00,800\ndar\n\n5\n00:00:00,800 --> 00:00:01,100\nlagta\n\n6\n00:00:01,100 --> 00:00:01,300\nhai\n"
+  },
+  "checklist": [
+    {
+      "item": "title",
+      "ok": true,
+      "why": "title is set",
+      "score": 0.9
+    },
+    {
+      "item": "words",
+      "ok": true,
+      "why": "spoken words present",
+      "score": 0.9
+    },
+    {
+      "item": "chapters",
+      "ok": true,
+      "why": "chapters built from speech",
+      "score": 0.9
+    },
+    {
+      "item": "subtitles",
+      "ok": true,
+      "why": "roman subtitles built",
+      "score": 0.9
+    },
+    {
+      "item": "description",
+      "ok": true,
+      "why": "description uses spoken words",
+      "score": 0.9
+    },
+    {
+      "item": "question",
+      "ok": true,
+      "why": "pinned question taken from speech",
+      "score": 0.9
+    },
+    {
+      "item": "shorts",
+      "ok": true,
+      "why": "short subtitle shifts: 1",
+      "score": 0.9
+    }
+  ]
+}
