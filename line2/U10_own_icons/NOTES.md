@@ -36,14 +36,14 @@ Transport, edit tools, compositor tools, project, mixer, colour, scopes, audio e
 
 Machine: this Windows VM, Edge headless, not the i5-8250U.
 
-331 icons × four scales drawn in 9.20 ms on first paint of `demo.html`.
+331 icons × four scales drawn in 7.90 ms on first paint of `demo.html`.
 
-`node test.js`: 6339 checks, all passed (count, unique names, 0..20 bounds, required names, unknown name, at least 280 distinct paths).
+`node test.js`: 6351 checks, all passed (count, unique names, 0..20 bounds, required names, unknown name, at least 280 distinct paths).
 `node hostile.js`: 100 hostile inputs, 0 failed.
 
 ## WHAT DOES NOT WORK
 
-- Each name has its own path. A few pairs still look close at 20 px, such as `save` and `disk`, or `preview` and `reveal`.
+- Each name has its own path. `save` now has a down arrow and `reveal` has a corner mark, so those pairs read apart from `disk` and `preview`.
 - Paths are stroke-first. A few closed shapes also fill if the host sets fill.
 - There is no icon font and no PNG set.
 - `component.js` builds a contact sheet. It is not a button widget.

@@ -72,6 +72,8 @@ function test_paths_mostly_distinct() {
     if (!seen[d]) { seen[d] = 1; n++; }
   });
   assert(n >= 280, "at least 280 distinct paths, got " + n);
+  assert(DCUI.icons.save !== DCUI.icons.disk, "save and disk paths differ");
+  assert(DCUI.icons.preview !== DCUI.icons.reveal, "preview and reveal paths differ");
 }
 
 function test_hostile_names() {
