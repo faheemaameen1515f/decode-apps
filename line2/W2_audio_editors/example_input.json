@@ -1,0 +1,7 @@
+{
+  "effect": "eq",
+  "bypass": { "eq": false },
+  "eq": { "bands": [{ "freq": 120, "gain": -2, "q": 0.7, "type": "lowshelf" }, { "freq": 3000, "gain": 2.5, "q": 1.1, "type": "peak" }] },
+  "compressor": { "threshold": -18, "ratio": 4, "knee": 6, "attack": 10, "release": 80, "makeup": 1, "gr": 3 },
+  "spectrum": [0.1, 0.3, 0.5, 0.2]
+}

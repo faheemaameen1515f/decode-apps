@@ -1,5 +1,5 @@
 # Progress
 
-Finished packs: U6_color_panel, U7_audio_mixer, U8_project_browser, U9_monitor_overlay, U10_own_icons, W1_scopes
-Current pack: W2_audio_editors
-Next pack: W3_multicam_viewer
+Finished packs: U6_color_panel, U7_audio_mixer, U8_project_browser, U9_monitor_overlay, U10_own_icons, W1_scopes, W2_audio_editors
+Current pack: W3_multicam_viewer
+Next pack: hostile inputs / improve weakest

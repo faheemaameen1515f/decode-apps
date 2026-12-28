@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Audio editors demo</title>
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="component.css">
+  <style>#host { height: 100%; } #speed { position: fixed; right: 8px; bottom: 8px; color: var(--blue); }</style>
+</head>
+<body>
+  <div id="host"></div>
+  <div id="speed">—</div>
+  <script src="component.js"></script>
+  <script>
+    var spec = [];
+    var i;
+    for (i = 0; i < 64; i++) spec.push(0.15 + 0.7 * Math.abs(Math.sin(i * 0.2)) * Math.exp(-i / 80));
+    var ed = DCUI.audio_editors(document.getElementById("host"));
+    ed.set({
+      effect: "eq",
+      spectrum: spec,
+      compressor: { threshold: -18, ratio: 4, knee: 6, attack: 10, release: 80, makeup: 1, gr: 4.5 }
+    });
+    ed.on("change", function (ev) { ed.set(ev.after); });
+    var times = [];
+    for (i = 0; i < 40; i++) times.push(ed.measureDraw());
+    times.sort(function (a, b) { return a - b; });
+    document.getElementById("speed").textContent = "Draw min/median/max: " +
+      times[0].toFixed(2) + " / " + times[20].toFixed(2) + " / " + times[39].toFixed(2) + " ms";
+  </script>
+</body>
+</html>
