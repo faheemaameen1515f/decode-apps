@@ -1,0 +1,6 @@
+{
+  "layout": ["waveform", "histogram"],
+  "mode": "luma",
+  "brightness": 1,
+  "image": { "width": 2, "height": 1, "bytes": false, "data": [0.2, 0.2, 0.2, 0.8, 0.8, 0.8] }
+}
