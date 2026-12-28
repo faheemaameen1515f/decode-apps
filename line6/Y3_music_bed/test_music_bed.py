@@ -93,6 +93,22 @@ def test_shorten_to_length_and_ending():
         _fail("end not faded or ended: mid %s end %s" % (mid, end))
 
 
+def test_near_end_keeps_quiet_ending():
+    sr = 16000
+    music = _tone_bed(sr, 2.0)
+    # Quiet real ending on the last 0.25 s.
+    for i in range(int(1.75 * sr), len(music)):
+        music[i] *= 0.05
+    r = music_bed.fit(music, sr, 1.90)
+    y = [float(v) for v in r["audio"]]
+    if abs(len(y) / float(sr) - 1.90) > 0.001:
+        _fail("near-end length wrong")
+    end = _rms(y, int(1.80 * sr), int(1.88 * sr))
+    mid = _rms(y, int(0.40 * sr), int(0.80 * sr))
+    if end > 0.40 * mid:
+        _fail("quiet source ending was not kept: mid %s end %s" % (mid, end))
+
+
 def test_same_length_no_join():
     sr = 16000
     music = _tone_bed(sr, 1.0)
@@ -183,6 +199,7 @@ def _run():
     tests = [
         test_extend_to_length,
         test_shorten_to_length_and_ending,
+        test_near_end_keeps_quiet_ending,
         test_same_length_no_join,
         test_duck_under_speech,
         test_lift_at_section,

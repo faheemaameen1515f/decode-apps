@@ -183,8 +183,18 @@ def _extend(x, sr, target_n, params):
 
 def _shorten(x, sr, target_n, params):
     fade = max(2, int(params["end_fade_ms"] * 0.001 * sr))
+    # If the target sits near the source end and that end is already quiet, keep the real ending.
+    near = x.size - target_n <= int(0.45 * sr)
+    tail_n = max(8, int(0.18 * sr))
+    if near and x.size > tail_n * 2:
+        mid = float(np.sqrt(np.mean(x[x.size // 3 : x.size // 3 + tail_n] ** 2)))
+        tail = float(np.sqrt(np.mean(x[-tail_n:] ** 2)))
+        if mid > 1e-6 and tail < 0.35 * mid:
+            y = np.zeros(target_n, dtype=np.float64)
+            take = min(target_n, x.size)
+            y[:take] = x[:take]
+            return y
     y = x[:target_n].copy()
-    # If the source has a real ending and the target is near the full length, keep it.
     # Otherwise fade the cut so a hit is not chopped.
     if fade < y.size:
         w = np.linspace(1.0, 0.0, fade)

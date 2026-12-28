@@ -22,11 +22,11 @@ print(result["proposals"])
 
 ## Measured numbers
 
-Run on this VM, 28 Dec 2026. `python test_music_bed.py`: all 7 tests passed.
+Run on this VM, 28 Dec 2026. `python test_music_bed.py`: all 8 tests passed.
 
 | check | value |
 | --- | ---: |
-| extend 4.0 s bed to 8.0 s at 48 kHz, with speech | 236.8 ms |
+| extend 4.0 s bed to 8.0 s at 48 kHz, with speech | 179.5 ms |
 | output length vs target | within 1 ms on the tests |
 
 ## Example
@@ -37,7 +37,7 @@ Run on this VM, 28 Dec 2026. `python test_music_bed.py`: all 7 tests passed.
 
 - Join choice uses a coarse 16-band spectrum and a beat grid from onset autocorrelation. It does not know verse from chorus. A join can land on a similar timbre that is still the wrong bar.
 - There is no key or chord check. Two frames can match in spectrum and still clash in harmony.
-- The real ending of the source is not searched when the target is shorter. The cut is faded, which is safer than a chop, but it is not the song's own ending.
+- A quiet source ending is kept only when the target is within 0.45 s of the full length and the tail is under 35% of the middle level. A shorter cut is still faded, not moved to an earlier musical ending.
 - Ducking follows word and line times. If those times are late, the duck is late.
 - Lift is a short gain bump, not a new arrangement.
 - Beat tracking on a bed with no clear pulse falls back to a default lag; joins then sit on that grid even if the music has no beat.
