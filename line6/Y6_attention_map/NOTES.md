@@ -16,7 +16,7 @@ The JSON page has `minutes`, `questions`, `promises`, `stretches_without_news`, 
 
 ## Measured numbers
 
-Run on this VM, 28 Dec 2026. `python test_attention.py`: all 8 tests passed.
+Run on this VM, 28 Dec 2026. `python test_attention.py`: all 9 tests passed.
 
 | check | value |
 | --- | ---: |
@@ -33,7 +33,7 @@ Run on this VM, 28 Dec 2026. `python test_attention.py`: all 8 tests passed.
 - An answer is later word overlap. A true answer that uses new words is left open.
 - A promise is a hook phrase such as "aaj hum" or "samjhenge". A quiet promise with none of those words is missed.
 - News is new content words, a cut, or a picture change. A new feeling said with old words looks like no news.
-- Picture change assumes 0–255 frames. Frames stored as 0–1 floats barely move the score.
+- Picture change treats a frame peak of 1.5 or less as 0–1 float, and a higher peak as 0–255. A mixed range in one video can still score wrong.
 - Repeated ideas are repeated content pairs. A paraphrase is not caught.
 - Stretch detection uses 10 s windows. A 30 s pause inside a lively minute can be missed if the minute still has new words.
 - Python 3.12 was used here. The line asks for 3.13.

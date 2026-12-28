@@ -189,7 +189,11 @@ def _read_frames(frames, fps):
         g = _gray(pic)
         change = 0.0
         if prev is not None and g is not None and prev.shape == g.shape:
-            change = float(np.mean(np.abs(g - prev))) / 255.0
+            scale = 255.0
+            peak = max(float(np.max(np.abs(g))), float(np.max(np.abs(prev))))
+            if peak <= 1.5:
+                scale = 1.0
+            change = float(np.mean(np.abs(g - prev))) / scale
             if change > 1.0:
                 change = 1.0
         rows.append({"t": t, "change": change})

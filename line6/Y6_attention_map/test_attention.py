@@ -146,6 +146,22 @@ def test_cut_and_picture_count_as_news():
         _fail("cut/picture news too low: %s" % r["minutes"])
 
 
+def test_float_frames_count_as_news():
+    words = []
+    t = 0.2
+    for i in range(8):
+        words.append({"w": "dar", "a": t, "b": t + 0.3, "line": 0, "conf": 0.9})
+        t += 4.0
+    lines = [{"i": 0, "text": "dar", "a": 0.2, "b": t, "section": "body"}]
+    dark = [[[0.05, 0.05, 0.05] for _ in range(6)] for _ in range(6)]
+    bright = [[[0.90, 0.90, 0.90] for _ in range(6)] for _ in range(6)]
+    frames = [dark, dark, bright, bright]
+    r = attention.map_video(words, lines, None, 16000, cuts=[], frames=iter(frames), fps=0.1)
+    news = [m["picture_change"] for m in r["minutes"]]
+    if not news or max(news) < 0.12:
+        _fail("0-1 frames did not count as picture change: %s" % r["minutes"])
+
+
 def test_chart_page_and_minutes():
     words = _words([("aaj", 0.0, 0.3, 0), ("hum", 0.3, 0.5, 0), ("baat", 70.0, 70.4, 1)])
     lines = [
@@ -232,6 +248,7 @@ def _run():
         test_hook_promise_kept_and_open,
         test_stretch_without_news_and_repeat,
         test_cut_and_picture_count_as_news,
+        test_float_frames_count_as_news,
         test_chart_page_and_minutes,
         test_edges_and_determinism,
         test_precision_recall,
