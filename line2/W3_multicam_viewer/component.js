@@ -76,6 +76,7 @@
     this.host = host;
     this.state = defaultState();
     this.pending = null;
+    this.preview = null;
     this.listeners = { change: [] };
     this.alive = true;
     this._bound = {};
@@ -84,7 +85,7 @@
     this.draw();
   }
 
-  Viewer.prototype.view = function () { return this.pending || this.state; };
+  Viewer.prototype.view = function () { return this.preview || this.pending || this.state; };
 
   Viewer.prototype._build = function () {
     this.host.innerHTML = "";
@@ -108,14 +109,28 @@
     var self = this;
     this._bound.down = function (e) { self._onDown(e); };
     this._bound.key = function (e) { self._onKey(e); };
+    this._bound.move = function (e) { self._onMove(e); };
+    this._bound.up = function (e) { self._onUp(e); };
     this.rootEl.addEventListener("pointerdown", this._bound.down);
     this.rootEl.addEventListener("mousedown", this._bound.down);
     this.rootEl.addEventListener("keydown", this._bound.key);
+    this.rootEl.addEventListener("pointermove", this._bound.move);
+    this.rootEl.addEventListener("pointerup", this._bound.up);
+    if (root.addEventListener) {
+      root.addEventListener("pointermove", this._bound.move);
+      root.addEventListener("pointerup", this._bound.up);
+    }
   };
   Viewer.prototype._unbind = function () {
     this.rootEl.removeEventListener("pointerdown", this._bound.down);
     this.rootEl.removeEventListener("mousedown", this._bound.down);
     this.rootEl.removeEventListener("keydown", this._bound.key);
+    this.rootEl.removeEventListener("pointermove", this._bound.move);
+    this.rootEl.removeEventListener("pointerup", this._bound.up);
+    if (root.removeEventListener) {
+      root.removeEventListener("pointermove", this._bound.move);
+      root.removeEventListener("pointerup", this._bound.up);
+    }
   };
 
   Viewer.prototype.set = function (state) {
@@ -272,15 +287,53 @@
         return;
       }
       if (t.getAttribute && t.getAttribute("data-cut") != null) {
-        this.command("selectCut", { index: t.getAttribute("data-cut") | 0 });
+        var ix = t.getAttribute("data-cut") | 0;
+        this.command("selectCut", { index: ix });
+        var cut = this.state.cuts[ix];
+        if (cut) this._cutDrag = { index: ix, startX: e.clientX, time: cut.time, camera: cut.camera, moved: false };
         return;
       }
       t = t.parentNode;
     }
   };
 
+  Viewer.prototype._onMove = function (e) {
+    if (!this._cutDrag) return;
+    var dx = e.clientX - this._cutDrag.startX;
+    if (Math.abs(dx) < 3 && !this._cutDrag.moved) return;
+    this._cutDrag.moved = true;
+    var next = clone(this.state);
+    var t = Math.max(0, this._cutDrag.time + dx * 0.05);
+    this._cutDrag.nextTime = t;
+    if (next.cuts[this._cutDrag.index]) next.cuts[this._cutDrag.index].time = t;
+    this.preview = next;
+    this.draw();
+  };
+
+  Viewer.prototype._onUp = function () {
+    if (!this._cutDrag) return;
+    var drag = this._cutDrag;
+    this._cutDrag = null;
+    this._fromPointer = false;
+    if (!drag.moved || !this.preview) {
+      this.preview = null;
+      return;
+    }
+    var after = clone(this.state);
+    var t = drag.nextTime == null ? drag.time : drag.nextTime;
+    if (after.cuts[drag.index]) after.cuts[drag.index].time = t;
+    this.preview = null;
+    this._commit("changeCut", { index: drag.index, time: t, camera: drag.camera }, after);
+  };
+
   Viewer.prototype._onKey = function (e) {
     var k = e.key;
+    if (k === "Escape" && this._cutDrag) {
+      this._cutDrag = null;
+      this.preview = null;
+      this.draw();
+      return;
+    }
     var n = k | 0;
     if (n >= 1 && n <= 9) {
       this.command("switchCamera", { camera: n - 1 });

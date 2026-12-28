@@ -132,6 +132,22 @@ function test_no_cut_when_paused() {
   p.c.destroy();
 }
 
+function test_cut_drag() {
+  var p = panel();
+  p.c.set({ cameras: cams(2), cuts: [{ time: 1, camera: 0 }] });
+  var row = p.c.cutsEl.children[0];
+  assert(!!row, "cut row");
+  var ev;
+  p.c.on("change", function (e) { ev = e; });
+  row.dispatchEvent({ type: "pointerdown", target: row, clientX: 10, clientY: 4, bubbles: true });
+  p.c.set(ev.after);
+  p.c.rootEl.dispatchEvent({ type: "pointermove", target: p.c.rootEl, clientX: 50, clientY: 4, bubbles: true });
+  p.c.rootEl.dispatchEvent({ type: "pointerup", target: p.c.rootEl, clientX: 50, clientY: 4, bubbles: true });
+  assert(ev && ev.type === "changeCut", "cut drag emits changeCut");
+  assert(ev.after.cuts[0].time > 1, "cut drag moves time later");
+  p.c.destroy();
+}
+
 function test_keys() {
   var p = panel();
   p.c.set({ cameras: cams(4), recording: true, time: 1 });
@@ -171,7 +187,7 @@ function test_wrong_types() {
 }
 
 [
-  test_empty_and_cap, test_switch_and_record, test_audio_independent, test_change_cut, test_no_cut_when_paused,
+  test_empty_and_cap, test_switch_and_record, test_audio_independent, test_change_cut, test_cut_drag, test_no_cut_when_paused,
   test_no_record_when_off, test_keys, test_input_copy_destroy, test_wrong_types
 ].forEach(function (fn) {
   try { fn(); }
