@@ -178,6 +178,8 @@
     this.alive = true;
     this._bound = {};
     this.rowPool = [];
+    this.colW = {};
+    COLS.forEach(function (c) { this.colW[c.id] = c.w; }.bind(this));
     this._build();
     this._bind();
     this.draw();
@@ -225,7 +227,7 @@
     this.head = el("div", "dc-pb-head");
     COLS.forEach(function (c) {
       var h = el("div", "dc-pb-col", { text: TEXT[c.id] });
-      h.style.width = c.w + "px";
+      h.style.width = this._colW(c.id) + "px";
       h.setAttribute("data-col", c.id);
       this.head.appendChild(h);
     }.bind(this));
@@ -246,6 +248,10 @@
     this.host.appendChild(rootEl);
   };
 
+  Browser.prototype._colW = function (id) {
+    return this.colW && this.colW[id] ? this.colW[id] : 70;
+  };
+
   Browser.prototype._bind = function () {
     var self = this;
     this._bound.down = function (e) { self._onDown(e); };
@@ -264,7 +270,7 @@
     this.typeSel.addEventListener("change", this._bound.change);
     this.labelSel.addEventListener("change", this._bound.change);
     this.rootEl.addEventListener("pointermove", this._bound.move);
-    this._bound.up = function () { self._dragIds = null; self._dragStart = null; self._fromPointer = false; };
+    this._bound.up = function () { self._dragIds = null; self._dragStart = null; self._resize = null; self._fromPointer = false; };
     if (root.addEventListener) root.addEventListener("pointerup", this._bound.up);
   };
 
@@ -377,6 +383,7 @@
     COLS.forEach(function (c, i) {
       var h = this.head.children[i];
       if (!h) return;
+      h.style.width = this._colW(c.id) + "px";
       h.setAttribute("aria-sort", v.sort.column === c.id ? (v.sort.dir === "asc" ? "ascending" : "descending") : "none");
     }.bind(this));
     if (v.view === "list") this._drawList(v, vis);
@@ -431,7 +438,7 @@
       row.setAttribute("data-item", it.id);
       for (c = 0; c < COLS.length; c++) {
         cell = el("div", "dc-pb-cell" + (COLS[c].id === "name" ? " name" : ""));
-        cell.style.width = COLS[c].w + "px";
+        cell.style.width = this._colW(COLS[c].id) + "px";
         if (COLS[c].id === "name") {
           if (this.renameId === it.id) {
             var inp = el("input", "dc-pb-rename");
@@ -528,7 +535,19 @@
     if (hit.kind === "view") { this.command("setView", { view: hit.id }); return; }
     if (hit.kind === "missing") { this.command("setFilter", { missing: !this.state.filters.missing }); return; }
     if (hit.kind === "bin") { this.command("setBin", { id: hit.id }); return; }
-    if (hit.kind === "col") { this.command("setSort", { column: hit.id }); return; }
+    if (hit.kind === "col") {
+      var head = null, hi;
+      for (hi = 0; hi < this.head.children.length; hi++) {
+        if (this.head.children[hi].getAttribute("data-col") === hit.id) head = this.head.children[hi];
+      }
+      var hr = head && head.getBoundingClientRect ? head.getBoundingClientRect() : null;
+      if (hr && e.clientX >= hr.left + hr.width - 6) {
+        this._resize = { id: hit.id, startX: e.clientX, startW: this._colW(hit.id) };
+        return;
+      }
+      this.command("setSort", { column: hit.id });
+      return;
+    }
     if (hit.kind === "item") {
       var vis = this._vis || [];
       var ids = vis.map(function (it) { return it.id; });
@@ -555,6 +574,12 @@
   };
 
   Browser.prototype._onMove = function (e) {
+    if (this._resize) {
+      var nw = Math.max(36, this._resize.startW + (e.clientX - this._resize.startX));
+      this.colW[this._resize.id] = nw;
+      this.draw();
+      return;
+    }
     if (this._dragIds && this._dragStart) {
       var dx = e.clientX - this._dragStart.x;
       var dy = e.clientY - this._dragStart.y;
@@ -608,6 +633,10 @@
     var k = e.key;
     if (k === "Escape") {
       this.renameId = null;
+      if (this._resize) {
+        this.colW[this._resize.id] = this._resize.startW;
+        this._resize = null;
+      }
       this.draw();
       return;
     }

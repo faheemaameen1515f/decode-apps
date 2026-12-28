@@ -320,6 +320,31 @@ function test_root_hides_bin_items() {
   p.c.destroy();
 }
 
+function test_column_resize() {
+  var p = panel();
+  p.c.set({ items: makeItems(4) });
+  var head = null, i;
+  for (i = 0; i < p.c.head.children.length; i++) {
+    if (p.c.head.children[i].getAttribute("data-col") === "name") head = p.c.head.children[i];
+  }
+  assert(!!head, "name header");
+  var before = p.c._colW("name");
+  head._w = before;
+  fire(head, "pointerdown", { x: before - 1, y: 8 });
+  p.c.rootEl.dispatchEvent({ type: "pointermove", target: p.c.rootEl, clientX: before + 40, clientY: 8, bubbles: true });
+  assert(p.c._colW("name") > before, "drag header edge widens the column");
+  assert(head.style.width === p.c._colW("name") + "px", "header width follows the drag");
+  p.c.rootEl.dispatchEvent({ type: "keydown", target: p.c.rootEl, key: "Escape", bubbles: true, preventDefault: function () {} });
+  assert(p.c._colW("name") === before, "escape restores the column width");
+  fire(head, "pointerdown", { x: before - 1, y: 8 });
+  p.c.rootEl.dispatchEvent({ type: "pointermove", target: p.c.rootEl, clientX: before + 40, clientY: 8, bubbles: true });
+  p.c._bound.up();
+  var wide = p.c._colW("name");
+  p.c.rootEl.dispatchEvent({ type: "pointermove", target: p.c.rootEl, clientX: before + 80, clientY: 8, bubbles: true });
+  assert(p.c._colW("name") === wide, "release ends the resize");
+  p.c.destroy();
+}
+
 function test_same_state() {
   var p = panel();
   var s = { items: makeItems(8), search: "Clip 1" };
@@ -335,7 +360,7 @@ function test_same_state() {
   test_empty, test_nan_and_mutate, test_bin_and_search, test_sort_filter, test_rename,
   test_select_and_drag, test_virtual_5000, test_icon_view, test_keys_and_commands,
   test_unicode_emoji, test_destroy_copy, test_wrong_types, test_click_bin_and_item,
-  test_root_hides_bin_items, test_same_state
+  test_root_hides_bin_items, test_column_resize, test_same_state
 ].forEach(function (fn) {
   try { fn(); }
   catch (err) { failed++; console.log("FAIL: " + fn.name + " threw " + err.stack); }
