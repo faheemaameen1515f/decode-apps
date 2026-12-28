@@ -86,6 +86,7 @@
       grid: 0.1,
       show: { rulers: true, grid: false, safe169: true, safeShorts: false, snap: true },
       trim: { enabled: false, cut: 0.5, outPicture: null, inPicture: null },
+      picture: null,
       shuttle: { rate: 0 }
     };
   }
@@ -143,6 +144,7 @@
       outPicture: cleanPicture(tr.outPicture),
       inPicture: cleanPicture(tr.inPicture)
     };
+    d.picture = cleanPicture(s.picture);
     var st = s.shuttle && typeof s.shuttle === "object" ? s.shuttle : {};
     d.shuttle = { rate: clamp(num(st.rate, 0), -8, 8) };
     return d;
@@ -381,6 +383,7 @@
     if (!ctx) return;
     if (ctx.setTransform) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, m.sz.w, m.sz.h);
+    if (v.picture) this._paintPicture(ctx, v.picture, m.ox, m.oy, m.dw, m.dh);
     this._drawPictureFrame(ctx, m, v);
     if (v.show.grid) this._drawGrid(ctx, m, v);
     if (v.show.safe169) this._drawSafe169(ctx, m);

@@ -329,6 +329,8 @@ function test_trim_pictures() {
   assert(g.trim.inPicture && g.trim.inPicture.height === 2, "in picture kept");
   p.c.set({ trim: { enabled: true, cut: 0.5, outPicture: { width: 2, height: 2, data: [1] } } });
   assert(p.c.get().trim.outPicture == null, "short picture dropped");
+  p.c.set({ picture: pic });
+  assert(p.c.get().picture && p.c.get().picture.width === 2, "program picture kept");
   p.c.destroy();
 }
 
