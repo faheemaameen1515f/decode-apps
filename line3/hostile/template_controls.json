@@ -1,0 +1,8250 @@
+[
+  {
+    "name": "empty controls",
+    "state": {
+      "controls": []
+    }
+  },
+  {
+    "name": "one text",
+    "state": {
+      "controls": [
+        {
+          "id": "t",
+          "type": "text",
+          "value": "A"
+        }
+      ]
+    }
+  },
+  {
+    "name": "hindi emoji",
+    "state": {
+      "controls": [
+        {
+          "id": "t",
+          "type": "text",
+          "value": "नमस्ते दुनिया😀🎬🔥",
+          "label": "नमस्ते दुनिया"
+        }
+      ]
+    }
+  },
+  {
+    "name": "nan number",
+    "state": {
+      "controls": [
+        {
+          "id": "n",
+          "type": "number",
+          "value": null,
+          "min": 0,
+          "max": 4
+        }
+      ]
+    }
+  },
+  {
+    "name": "slider out",
+    "state": {
+      "controls": [
+        {
+          "id": "s",
+          "type": "slider",
+          "value": 999,
+          "min": 0,
+          "max": 5
+        }
+      ]
+    }
+  },
+  {
+    "name": "bad colour",
+    "state": {
+      "controls": [
+        {
+          "id": "c",
+          "type": "colour",
+          "value": "red"
+        }
+      ]
+    }
+  },
+  {
+    "name": "missing dropdown",
+    "state": {
+      "controls": [
+        {
+          "id": "d",
+          "type": "dropdown",
+          "value": "x",
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "empty group",
+    "state": {
+      "controls": [
+        {
+          "id": "g",
+          "type": "group",
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "nested group",
+    "state": {
+      "controls": [
+        {
+          "id": "g",
+          "type": "group",
+          "children": [
+            {
+              "id": "g2",
+              "type": "group",
+              "children": [
+                {
+                  "id": "t",
+                  "type": "text",
+                  "value": "😀🎬🔥"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "edit mode",
+    "state": {
+      "mode": "edit",
+      "controls": [
+        {
+          "id": "t",
+          "type": "text",
+          "value": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "mix 0",
+    "state": {
+      "mode": "edit",
+      "controls": [],
+      "playhead": 0,
+      "keys": {
+        "c0": [
+          0,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 1",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 1,
+      "keys": {
+        "c0": [
+          1,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 2",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 2,
+      "keys": {
+        "c0": [
+          2,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 3",
+    "state": {
+      "mode": "edit",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 3,
+      "keys": {
+        "c0": [
+          3,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 4",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": -4,
+      "keys": {
+        "c0": [
+          4,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 5",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 5,
+      "keys": {
+        "c0": [
+          5,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 6",
+    "state": {
+      "mode": "edit",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 6,
+      "keys": {
+        "c0": [
+          6,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 7",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 7,
+      "keys": {
+        "c0": [
+          7,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 8",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": -8,
+      "keys": {
+        "c0": [
+          8,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 9",
+    "state": {
+      "mode": "edit",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "type": "number",
+          "label": "C8",
+          "value": 8,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 9,
+      "keys": {
+        "c0": [
+          9,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 10",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "type": "number",
+          "label": "C8",
+          "value": 8,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c9",
+          "type": "slider",
+          "label": "नमस्ते दुनिया",
+          "value": 9,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 10,
+      "keys": {
+        "c0": [
+          10,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 11",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "type": "number",
+          "label": "C8",
+          "value": 8,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c9",
+          "type": "slider",
+          "label": "नमस्ते दुनिया",
+          "value": 9,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c10",
+          "type": "colour",
+          "label": "C10",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 11,
+      "keys": {
+        "c0": [
+          11,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 12",
+    "state": {
+      "mode": "edit",
+      "controls": [],
+      "playhead": -12,
+      "keys": {
+        "c0": [
+          12,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 13",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 13,
+      "keys": {
+        "c0": [
+          13,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 14",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 14,
+      "keys": {
+        "c0": [
+          14,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 15",
+    "state": {
+      "mode": "edit",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 15,
+      "keys": {
+        "c0": [
+          15,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 16",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": -16,
+      "keys": {
+        "c0": [
+          16,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 17",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 17,
+      "keys": {
+        "c0": [
+          17,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 18",
+    "state": {
+      "mode": "edit",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 18,
+      "keys": {
+        "c0": [
+          18,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 19",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 19,
+      "keys": {
+        "c0": [
+          19,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 20",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": -20,
+      "keys": {
+        "c0": [
+          20,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 21",
+    "state": {
+      "mode": "edit",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "type": "number",
+          "label": "C8",
+          "value": 8,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 21,
+      "keys": {
+        "c0": [
+          21,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 22",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "type": "number",
+          "label": "C8",
+          "value": 8,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c9",
+          "type": "slider",
+          "label": "नमस्ते दुनिया",
+          "value": 9,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 22,
+      "keys": {
+        "c0": [
+          22,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 23",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "type": "number",
+          "label": "C8",
+          "value": 8,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c9",
+          "type": "slider",
+          "label": "नमस्ते दुनिया",
+          "value": 9,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c10",
+          "type": "colour",
+          "label": "C10",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 23,
+      "keys": {
+        "c0": [
+          23,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 24",
+    "state": {
+      "mode": "edit",
+      "controls": [],
+      "playhead": -24,
+      "keys": {
+        "c0": [
+          24,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 25",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 25,
+      "keys": {
+        "c0": [
+          25,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 26",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 26,
+      "keys": {
+        "c0": [
+          26,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 27",
+    "state": {
+      "mode": "edit",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 27,
+      "keys": {
+        "c0": [
+          27,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 28",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": -28,
+      "keys": {
+        "c0": [
+          28,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 29",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 29,
+      "keys": {
+        "c0": [
+          29,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 30",
+    "state": {
+      "mode": "edit",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 30,
+      "keys": {
+        "c0": [
+          30,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 31",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 31,
+      "keys": {
+        "c0": [
+          31,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 32",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": -32,
+      "keys": {
+        "c0": [
+          32,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 33",
+    "state": {
+      "mode": "edit",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "type": "number",
+          "label": "C8",
+          "value": 8,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 33,
+      "keys": {
+        "c0": [
+          33,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 34",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "type": "number",
+          "label": "C8",
+          "value": 8,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c9",
+          "type": "slider",
+          "label": "नमस्ते दुनिया",
+          "value": 9,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 34,
+      "keys": {
+        "c0": [
+          34,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 35",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "type": "number",
+          "label": "C8",
+          "value": 8,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c9",
+          "type": "slider",
+          "label": "नमस्ते दुनिया",
+          "value": 9,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c10",
+          "type": "colour",
+          "label": "C10",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 35,
+      "keys": {
+        "c0": [
+          35,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 36",
+    "state": {
+      "mode": "edit",
+      "controls": [],
+      "playhead": -36,
+      "keys": {
+        "c0": [
+          36,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 37",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 37,
+      "keys": {
+        "c0": [
+          37,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 38",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 38,
+      "keys": {
+        "c0": [
+          38,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 39",
+    "state": {
+      "mode": "edit",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 39,
+      "keys": {
+        "c0": [
+          39,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 40",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": -40,
+      "keys": {
+        "c0": [
+          40,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 41",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 41,
+      "keys": {
+        "c0": [
+          41,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 42",
+    "state": {
+      "mode": "edit",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 42,
+      "keys": {
+        "c0": [
+          42,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 43",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 43,
+      "keys": {
+        "c0": [
+          43,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 44",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": -44,
+      "keys": {
+        "c0": [
+          44,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 45",
+    "state": {
+      "mode": "edit",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "type": "number",
+          "label": "C8",
+          "value": 8,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 45,
+      "keys": {
+        "c0": [
+          45,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 46",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "type": "number",
+          "label": "C8",
+          "value": 8,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c9",
+          "type": "slider",
+          "label": "नमस्ते दुनिया",
+          "value": 9,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 46,
+      "keys": {
+        "c0": [
+          46,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 47",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "type": "number",
+          "label": "C8",
+          "value": 8,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c9",
+          "type": "slider",
+          "label": "नमस्ते दुनिया",
+          "value": 9,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c10",
+          "type": "colour",
+          "label": "C10",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 47,
+      "keys": {
+        "c0": [
+          47,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 48",
+    "state": {
+      "mode": "edit",
+      "controls": [],
+      "playhead": -48,
+      "keys": {
+        "c0": [
+          48,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 49",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 49,
+      "keys": {
+        "c0": [
+          49,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 50",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 50,
+      "keys": {
+        "c0": [
+          50,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 51",
+    "state": {
+      "mode": "edit",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 51,
+      "keys": {
+        "c0": [
+          51,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 52",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": -52,
+      "keys": {
+        "c0": [
+          52,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 53",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 53,
+      "keys": {
+        "c0": [
+          53,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 54",
+    "state": {
+      "mode": "edit",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 54,
+      "keys": {
+        "c0": [
+          54,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 55",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 55,
+      "keys": {
+        "c0": [
+          55,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 56",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": -56,
+      "keys": {
+        "c0": [
+          56,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 57",
+    "state": {
+      "mode": "edit",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "type": "number",
+          "label": "C8",
+          "value": 8,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 57,
+      "keys": {
+        "c0": [
+          57,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 58",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "type": "number",
+          "label": "C8",
+          "value": 8,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c9",
+          "type": "slider",
+          "label": "नमस्ते दुनिया",
+          "value": 9,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 58,
+      "keys": {
+        "c0": [
+          58,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 59",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "type": "number",
+          "label": "C8",
+          "value": 8,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c9",
+          "type": "slider",
+          "label": "नमस्ते दुनिया",
+          "value": 9,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c10",
+          "type": "colour",
+          "label": "C10",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 59,
+      "keys": {
+        "c0": [
+          59,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 60",
+    "state": {
+      "mode": "edit",
+      "controls": [],
+      "playhead": -60,
+      "keys": {
+        "c0": [
+          60,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 61",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 61,
+      "keys": {
+        "c0": [
+          61,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 62",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 62,
+      "keys": {
+        "c0": [
+          62,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 63",
+    "state": {
+      "mode": "edit",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 63,
+      "keys": {
+        "c0": [
+          63,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 64",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": -64,
+      "keys": {
+        "c0": [
+          64,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 65",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 65,
+      "keys": {
+        "c0": [
+          65,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 66",
+    "state": {
+      "mode": "edit",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 66,
+      "keys": {
+        "c0": [
+          66,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 67",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 67,
+      "keys": {
+        "c0": [
+          67,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 68",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": -68,
+      "keys": {
+        "c0": [
+          68,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 69",
+    "state": {
+      "mode": "edit",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "type": "number",
+          "label": "C8",
+          "value": 8,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 69,
+      "keys": {
+        "c0": [
+          69,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 70",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "type": "number",
+          "label": "C8",
+          "value": 8,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c9",
+          "type": "slider",
+          "label": "नमस्ते दुनिया",
+          "value": 9,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 70,
+      "keys": {
+        "c0": [
+          70,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 71",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "type": "number",
+          "label": "C8",
+          "value": 8,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c9",
+          "type": "slider",
+          "label": "नमस्ते दुनिया",
+          "value": 9,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c10",
+          "type": "colour",
+          "label": "C10",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 71,
+      "keys": {
+        "c0": [
+          71,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 72",
+    "state": {
+      "mode": "edit",
+      "controls": [],
+      "playhead": -72,
+      "keys": {
+        "c0": [
+          72,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 73",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 73,
+      "keys": {
+        "c0": [
+          73,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 74",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 74,
+      "keys": {
+        "c0": [
+          74,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 75",
+    "state": {
+      "mode": "edit",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 75,
+      "keys": {
+        "c0": [
+          75,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 76",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": -76,
+      "keys": {
+        "c0": [
+          76,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 77",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 77,
+      "keys": {
+        "c0": [
+          77,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 78",
+    "state": {
+      "mode": "edit",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 78,
+      "keys": {
+        "c0": [
+          78,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 79",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 79,
+      "keys": {
+        "c0": [
+          79,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 80",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": -80,
+      "keys": {
+        "c0": [
+          80,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 81",
+    "state": {
+      "mode": "edit",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "type": "number",
+          "label": "C8",
+          "value": 8,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 81,
+      "keys": {
+        "c0": [
+          81,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 82",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "type": "number",
+          "label": "C8",
+          "value": 8,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c9",
+          "type": "slider",
+          "label": "नमस्ते दुनिया",
+          "value": 9,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 82,
+      "keys": {
+        "c0": [
+          82,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 83",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "type": "media",
+          "label": "नमस्ते दुनिया",
+          "value": 5,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "dropdown",
+          "label": "C6",
+          "value": 6,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "text",
+          "label": "नमस्ते दुनिया",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "type": "number",
+          "label": "C8",
+          "value": 8,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c9",
+          "type": "slider",
+          "label": "नमस्ते दुनिया",
+          "value": 9,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c10",
+          "type": "colour",
+          "label": "C10",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 83,
+      "keys": {
+        "c0": [
+          83,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 84",
+    "state": {
+      "mode": "edit",
+      "controls": [],
+      "playhead": -84,
+      "keys": {
+        "c0": [
+          84,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 85",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 85,
+      "keys": {
+        "c0": [
+          85,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 86",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 86,
+      "keys": {
+        "c0": [
+          86,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 87",
+    "state": {
+      "mode": "edit",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 87,
+      "keys": {
+        "c0": [
+          87,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 88",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": -88,
+      "keys": {
+        "c0": [
+          88,
+          -1,
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 89",
+    "state": {
+      "mode": "user",
+      "controls": [
+        {
+          "id": "c0",
+          "type": "text",
+          "label": "C0",
+          "value": "😀🎬🔥",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "number",
+          "label": "नमस्ते दुनिया",
+          "value": 1,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "slider",
+          "label": "C2",
+          "value": 2,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "colour",
+          "label": "नमस्ते दुनिया",
+          "value": "#112233",
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "checkbox",
+          "label": "C4",
+          "value": true,
+          "min": 0,
+          "max": 10,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            }
+          ]
+        }
+      ],
+      "playhead": 89,
+      "keys": {
+        "c0": [
+          89,
+          -1,
+          "x"
+        ]
+      }
+    }
+  }
+]

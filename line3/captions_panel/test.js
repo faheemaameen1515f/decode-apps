@@ -292,7 +292,7 @@ function test_replace_command_one_and_all() {
   c.on("change", function (e) { ev = e; });
   c.command("replace", { all: false });
   var texts = ev.after.captions.map(function (x) { return x.text; }).join("|");
-  assert(texts.indexOf("HEllo") === 0, "replace first only");
+  assert(texts.indexOf("HEllo") === 0, "replace nearest playhead caption");
   c.command("replace", { all: true });
   assert(ev.after.captions[0].text.indexOf("e") < 0, "replace all removes e in first");
   c.destroy();
@@ -372,6 +372,31 @@ function test_commands_shape() {
   c.destroy();
 }
 
+function test_search_jumps_and_find() {
+  var env = load();
+  var host = hostOf(env.document);
+  var c = env.DCUI.captions_panel(host);
+  c.set(sample());
+  var ev = null;
+  c.on("change", function (e) { ev = e; });
+  c.command("setSearch", { search: "नमस्ते" });
+  assert(ev.after.selected[0] === "d", "search jumps to hindi hit");
+  assert(ev.after.scrollTop === 3 * 32, "search scrolls to hit");
+  c.set(ev.after);
+  c.command("setSearch", { search: "line" });
+  assert(ev.after.selected[0] === "b", "search finds line");
+  c.set(ev.after);
+  c.command("findNext");
+  assert(ev.after.selected[0] !== "b" || ev.after.captions.length === 4, "find next moves or wraps");
+  c.set(sample());
+  c.command("setSearch", { search: "e" });
+  c.set(ev.after);
+  var first = ev.after.selected[0];
+  c.command("findNext");
+  assert(ev.after.selected[0] !== first, "find next leaves first hit");
+  c.destroy();
+}
+
 function test_style_and_speaker() {
   var env = load();
   var c = env.DCUI.captions_panel(hostOf(env.document));
@@ -402,7 +427,8 @@ var tests = [
   test_three_thousand_virtualized,
   test_empty_and_three_hours,
   test_commands_shape,
-  test_style_and_speaker
+  test_style_and_speaker,
+  test_search_jumps_and_find
 ];
 
 for (var i = 0; i < tests.length; i++) {

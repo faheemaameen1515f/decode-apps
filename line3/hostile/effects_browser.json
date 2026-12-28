@@ -1,0 +1,7924 @@
+[
+  {
+    "name": "empty tree",
+    "state": {
+      "tree": []
+    }
+  },
+  {
+    "name": "one effect",
+    "state": {
+      "tree": [
+        {
+          "id": "fx.a",
+          "name": "A",
+          "type": "effect"
+        }
+      ]
+    }
+  },
+  {
+    "name": "typo search",
+    "state": {
+      "query": "gausian"
+    }
+  },
+  {
+    "name": "hindi search",
+    "state": {
+      "query": "नमस्ते दुनिया"
+    }
+  },
+  {
+    "name": "emoji",
+    "state": {
+      "query": "😀🎬🔥"
+    }
+  },
+  {
+    "name": "missing fav",
+    "state": {
+      "favourites": [
+        "nope"
+      ]
+    }
+  },
+  {
+    "name": "mix 0",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.6",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.7",
+              "name": "Blur 7",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.8",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.9",
+              "name": "Blur 9",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.10",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.11",
+              "name": "Blur 11",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.12",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.13",
+              "name": "Blur 13",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.14",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.15",
+              "name": "Blur 15",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.16",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.17",
+              "name": "Blur 17",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.18",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.19",
+              "name": "Blur 19",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.20",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.21",
+              "name": "Blur 21",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.22",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.23",
+              "name": "Blur 23",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.24",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.25",
+              "name": "Blur 25",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.26",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.27",
+              "name": "Blur 27",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.28",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.29",
+              "name": "Blur 29",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.30",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.31",
+              "name": "Blur 31",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.32",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.33",
+              "name": "Blur 33",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.34",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.35",
+              "name": "Blur 35",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.36",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.37",
+              "name": "Blur 37",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.38",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.39",
+              "name": "Blur 39",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.40",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.41",
+              "name": "Blur 41",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.42",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.43",
+              "name": "Blur 43",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.44",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.45",
+              "name": "Blur 45",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.46",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.47",
+              "name": "Blur 47",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.48",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.49",
+              "name": "Blur 49",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.50",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.51",
+              "name": "Blur 51",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.52",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.53",
+              "name": "Blur 53",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.54",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.55",
+              "name": "Blur 55",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.56",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.57",
+              "name": "Blur 57",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.58",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.59",
+              "name": "Blur 59",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "😀🎬🔥",
+      "favourites": [],
+      "frameIndex": 0
+    }
+  },
+  {
+    "name": "mix 1",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 1
+    }
+  },
+  {
+    "name": "mix 2",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 2
+    }
+  },
+  {
+    "name": "mix 3",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 3
+    }
+  },
+  {
+    "name": "mix 4",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 4
+    }
+  },
+  {
+    "name": "mix 5",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 5
+    }
+  },
+  {
+    "name": "mix 6",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "😀🎬🔥",
+      "favourites": [],
+      "frameIndex": 6
+    }
+  },
+  {
+    "name": "mix 7",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.6",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 7
+    }
+  },
+  {
+    "name": "mix 8",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": []
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 8
+    }
+  },
+  {
+    "name": "mix 9",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 9
+    }
+  },
+  {
+    "name": "mix 10",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 10
+    }
+  },
+  {
+    "name": "mix 11",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.6",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.7",
+              "name": "Blur 7",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.8",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.9",
+              "name": "Blur 9",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.10",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.11",
+              "name": "Blur 11",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.12",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.13",
+              "name": "Blur 13",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.14",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.15",
+              "name": "Blur 15",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.16",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.17",
+              "name": "Blur 17",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.18",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.19",
+              "name": "Blur 19",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.20",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.21",
+              "name": "Blur 21",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.22",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.23",
+              "name": "Blur 23",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.24",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.25",
+              "name": "Blur 25",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.26",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.27",
+              "name": "Blur 27",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.28",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.29",
+              "name": "Blur 29",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.30",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.31",
+              "name": "Blur 31",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.32",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.33",
+              "name": "Blur 33",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.34",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.35",
+              "name": "Blur 35",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.36",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.37",
+              "name": "Blur 37",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.38",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.39",
+              "name": "Blur 39",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.40",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.41",
+              "name": "Blur 41",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.42",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.43",
+              "name": "Blur 43",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.44",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.45",
+              "name": "Blur 45",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.46",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.47",
+              "name": "Blur 47",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.48",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.49",
+              "name": "Blur 49",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.50",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.51",
+              "name": "Blur 51",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.52",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.53",
+              "name": "Blur 53",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.54",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.55",
+              "name": "Blur 55",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.56",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.57",
+              "name": "Blur 57",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.58",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.59",
+              "name": "Blur 59",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 11
+    }
+  },
+  {
+    "name": "mix 12",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "😀🎬🔥",
+      "favourites": [],
+      "frameIndex": 12
+    }
+  },
+  {
+    "name": "mix 13",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 13
+    }
+  },
+  {
+    "name": "mix 14",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 14
+    }
+  },
+  {
+    "name": "mix 15",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.6",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 15
+    }
+  },
+  {
+    "name": "mix 16",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": []
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 16
+    }
+  },
+  {
+    "name": "mix 17",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 17
+    }
+  },
+  {
+    "name": "mix 18",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "😀🎬🔥",
+      "favourites": [],
+      "frameIndex": 18
+    }
+  },
+  {
+    "name": "mix 19",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 19
+    }
+  },
+  {
+    "name": "mix 20",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 20
+    }
+  },
+  {
+    "name": "mix 21",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 21
+    }
+  },
+  {
+    "name": "mix 22",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.6",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.7",
+              "name": "Blur 7",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.8",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.9",
+              "name": "Blur 9",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.10",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.11",
+              "name": "Blur 11",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.12",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.13",
+              "name": "Blur 13",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.14",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.15",
+              "name": "Blur 15",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.16",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.17",
+              "name": "Blur 17",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.18",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.19",
+              "name": "Blur 19",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.20",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.21",
+              "name": "Blur 21",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.22",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.23",
+              "name": "Blur 23",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.24",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.25",
+              "name": "Blur 25",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.26",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.27",
+              "name": "Blur 27",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.28",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.29",
+              "name": "Blur 29",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.30",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.31",
+              "name": "Blur 31",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.32",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.33",
+              "name": "Blur 33",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.34",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.35",
+              "name": "Blur 35",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.36",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.37",
+              "name": "Blur 37",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.38",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.39",
+              "name": "Blur 39",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.40",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.41",
+              "name": "Blur 41",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.42",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.43",
+              "name": "Blur 43",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.44",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.45",
+              "name": "Blur 45",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.46",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.47",
+              "name": "Blur 47",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.48",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.49",
+              "name": "Blur 49",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.50",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.51",
+              "name": "Blur 51",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.52",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.53",
+              "name": "Blur 53",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.54",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.55",
+              "name": "Blur 55",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.56",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.57",
+              "name": "Blur 57",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.58",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.59",
+              "name": "Blur 59",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 22
+    }
+  },
+  {
+    "name": "mix 23",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.6",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 23
+    }
+  },
+  {
+    "name": "mix 24",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": []
+        }
+      ],
+      "query": "😀🎬🔥",
+      "favourites": [],
+      "frameIndex": 24
+    }
+  },
+  {
+    "name": "mix 25",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 25
+    }
+  },
+  {
+    "name": "mix 26",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 26
+    }
+  },
+  {
+    "name": "mix 27",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 27
+    }
+  },
+  {
+    "name": "mix 28",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 28
+    }
+  },
+  {
+    "name": "mix 29",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 29
+    }
+  },
+  {
+    "name": "mix 30",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "😀🎬🔥",
+      "favourites": [],
+      "frameIndex": 30
+    }
+  },
+  {
+    "name": "mix 31",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.6",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 31
+    }
+  },
+  {
+    "name": "mix 32",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": []
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 32
+    }
+  },
+  {
+    "name": "mix 33",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.6",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.7",
+              "name": "Blur 7",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.8",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.9",
+              "name": "Blur 9",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.10",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.11",
+              "name": "Blur 11",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.12",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.13",
+              "name": "Blur 13",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.14",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.15",
+              "name": "Blur 15",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.16",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.17",
+              "name": "Blur 17",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.18",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.19",
+              "name": "Blur 19",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.20",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.21",
+              "name": "Blur 21",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.22",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.23",
+              "name": "Blur 23",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.24",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.25",
+              "name": "Blur 25",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.26",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.27",
+              "name": "Blur 27",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.28",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.29",
+              "name": "Blur 29",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.30",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.31",
+              "name": "Blur 31",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.32",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.33",
+              "name": "Blur 33",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.34",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.35",
+              "name": "Blur 35",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.36",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.37",
+              "name": "Blur 37",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.38",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.39",
+              "name": "Blur 39",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.40",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.41",
+              "name": "Blur 41",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.42",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.43",
+              "name": "Blur 43",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.44",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.45",
+              "name": "Blur 45",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.46",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.47",
+              "name": "Blur 47",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.48",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.49",
+              "name": "Blur 49",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.50",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.51",
+              "name": "Blur 51",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.52",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.53",
+              "name": "Blur 53",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.54",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.55",
+              "name": "Blur 55",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.56",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.57",
+              "name": "Blur 57",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.58",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.59",
+              "name": "Blur 59",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 33
+    }
+  },
+  {
+    "name": "mix 34",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 34
+    }
+  },
+  {
+    "name": "mix 35",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 35
+    }
+  },
+  {
+    "name": "mix 36",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "😀🎬🔥",
+      "favourites": [],
+      "frameIndex": 36
+    }
+  },
+  {
+    "name": "mix 37",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 37
+    }
+  },
+  {
+    "name": "mix 38",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 38
+    }
+  },
+  {
+    "name": "mix 39",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.6",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 39
+    }
+  },
+  {
+    "name": "mix 40",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": []
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 40
+    }
+  },
+  {
+    "name": "mix 41",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 41
+    }
+  },
+  {
+    "name": "mix 42",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "😀🎬🔥",
+      "favourites": [],
+      "frameIndex": 42
+    }
+  },
+  {
+    "name": "mix 43",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 43
+    }
+  },
+  {
+    "name": "mix 44",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.6",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.7",
+              "name": "Blur 7",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.8",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.9",
+              "name": "Blur 9",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.10",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.11",
+              "name": "Blur 11",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.12",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.13",
+              "name": "Blur 13",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.14",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.15",
+              "name": "Blur 15",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.16",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.17",
+              "name": "Blur 17",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.18",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.19",
+              "name": "Blur 19",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.20",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.21",
+              "name": "Blur 21",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.22",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.23",
+              "name": "Blur 23",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.24",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.25",
+              "name": "Blur 25",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.26",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.27",
+              "name": "Blur 27",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.28",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.29",
+              "name": "Blur 29",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.30",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.31",
+              "name": "Blur 31",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.32",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.33",
+              "name": "Blur 33",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.34",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.35",
+              "name": "Blur 35",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.36",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.37",
+              "name": "Blur 37",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.38",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.39",
+              "name": "Blur 39",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.40",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.41",
+              "name": "Blur 41",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.42",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.43",
+              "name": "Blur 43",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.44",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.45",
+              "name": "Blur 45",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.46",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.47",
+              "name": "Blur 47",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.48",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.49",
+              "name": "Blur 49",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.50",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.51",
+              "name": "Blur 51",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.52",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.53",
+              "name": "Blur 53",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.54",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.55",
+              "name": "Blur 55",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.56",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.57",
+              "name": "Blur 57",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.58",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.59",
+              "name": "Blur 59",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 44
+    }
+  },
+  {
+    "name": "mix 45",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 45
+    }
+  },
+  {
+    "name": "mix 46",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 46
+    }
+  },
+  {
+    "name": "mix 47",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.6",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 47
+    }
+  },
+  {
+    "name": "mix 48",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": []
+        }
+      ],
+      "query": "😀🎬🔥",
+      "favourites": [],
+      "frameIndex": 48
+    }
+  },
+  {
+    "name": "mix 49",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 49
+    }
+  },
+  {
+    "name": "mix 50",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 50
+    }
+  },
+  {
+    "name": "mix 51",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 51
+    }
+  },
+  {
+    "name": "mix 52",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 52
+    }
+  },
+  {
+    "name": "mix 53",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 53
+    }
+  },
+  {
+    "name": "mix 54",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "😀🎬🔥",
+      "favourites": [],
+      "frameIndex": 54
+    }
+  },
+  {
+    "name": "mix 55",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.6",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.7",
+              "name": "Blur 7",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.8",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.9",
+              "name": "Blur 9",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.10",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.11",
+              "name": "Blur 11",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.12",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.13",
+              "name": "Blur 13",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.14",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.15",
+              "name": "Blur 15",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.16",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.17",
+              "name": "Blur 17",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.18",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.19",
+              "name": "Blur 19",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.20",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.21",
+              "name": "Blur 21",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.22",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.23",
+              "name": "Blur 23",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.24",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.25",
+              "name": "Blur 25",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.26",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.27",
+              "name": "Blur 27",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.28",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.29",
+              "name": "Blur 29",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.30",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.31",
+              "name": "Blur 31",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.32",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.33",
+              "name": "Blur 33",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.34",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.35",
+              "name": "Blur 35",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.36",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.37",
+              "name": "Blur 37",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.38",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.39",
+              "name": "Blur 39",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.40",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.41",
+              "name": "Blur 41",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.42",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.43",
+              "name": "Blur 43",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.44",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.45",
+              "name": "Blur 45",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.46",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.47",
+              "name": "Blur 47",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.48",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.49",
+              "name": "Blur 49",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.50",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.51",
+              "name": "Blur 51",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.52",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.53",
+              "name": "Blur 53",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.54",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.55",
+              "name": "Blur 55",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.56",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.57",
+              "name": "Blur 57",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.58",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.59",
+              "name": "Blur 59",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 55
+    }
+  },
+  {
+    "name": "mix 56",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": []
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 56
+    }
+  },
+  {
+    "name": "mix 57",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 57
+    }
+  },
+  {
+    "name": "mix 58",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 58
+    }
+  },
+  {
+    "name": "mix 59",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 59
+    }
+  },
+  {
+    "name": "mix 60",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "😀🎬🔥",
+      "favourites": [],
+      "frameIndex": 60
+    }
+  },
+  {
+    "name": "mix 61",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 61
+    }
+  },
+  {
+    "name": "mix 62",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 62
+    }
+  },
+  {
+    "name": "mix 63",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.6",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 63
+    }
+  },
+  {
+    "name": "mix 64",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": []
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 64
+    }
+  },
+  {
+    "name": "mix 65",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 65
+    }
+  },
+  {
+    "name": "mix 66",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.6",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.7",
+              "name": "Blur 7",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.8",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.9",
+              "name": "Blur 9",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.10",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.11",
+              "name": "Blur 11",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.12",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.13",
+              "name": "Blur 13",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.14",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.15",
+              "name": "Blur 15",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.16",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.17",
+              "name": "Blur 17",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.18",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.19",
+              "name": "Blur 19",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.20",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.21",
+              "name": "Blur 21",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.22",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.23",
+              "name": "Blur 23",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.24",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.25",
+              "name": "Blur 25",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.26",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.27",
+              "name": "Blur 27",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.28",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.29",
+              "name": "Blur 29",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.30",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.31",
+              "name": "Blur 31",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.32",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.33",
+              "name": "Blur 33",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.34",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.35",
+              "name": "Blur 35",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.36",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.37",
+              "name": "Blur 37",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.38",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.39",
+              "name": "Blur 39",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.40",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.41",
+              "name": "Blur 41",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.42",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.43",
+              "name": "Blur 43",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.44",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.45",
+              "name": "Blur 45",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.46",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.47",
+              "name": "Blur 47",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.48",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.49",
+              "name": "Blur 49",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.50",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.51",
+              "name": "Blur 51",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.52",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.53",
+              "name": "Blur 53",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.54",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.55",
+              "name": "Blur 55",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.56",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.57",
+              "name": "Blur 57",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.58",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.59",
+              "name": "Blur 59",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "😀🎬🔥",
+      "favourites": [],
+      "frameIndex": 66
+    }
+  },
+  {
+    "name": "mix 67",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 67
+    }
+  },
+  {
+    "name": "mix 68",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 68
+    }
+  },
+  {
+    "name": "mix 69",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 69
+    }
+  },
+  {
+    "name": "mix 70",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 70
+    }
+  },
+  {
+    "name": "mix 71",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.6",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 71
+    }
+  },
+  {
+    "name": "mix 72",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": []
+        }
+      ],
+      "query": "😀🎬🔥",
+      "favourites": [],
+      "frameIndex": 72
+    }
+  },
+  {
+    "name": "mix 73",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 73
+    }
+  },
+  {
+    "name": "mix 74",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 74
+    }
+  },
+  {
+    "name": "mix 75",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 75
+    }
+  },
+  {
+    "name": "mix 76",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 76
+    }
+  },
+  {
+    "name": "mix 77",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.6",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.7",
+              "name": "Blur 7",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.8",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.9",
+              "name": "Blur 9",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.10",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.11",
+              "name": "Blur 11",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.12",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.13",
+              "name": "Blur 13",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.14",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.15",
+              "name": "Blur 15",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.16",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.17",
+              "name": "Blur 17",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.18",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.19",
+              "name": "Blur 19",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.20",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.21",
+              "name": "Blur 21",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.22",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.23",
+              "name": "Blur 23",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.24",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.25",
+              "name": "Blur 25",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.26",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.27",
+              "name": "Blur 27",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.28",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.29",
+              "name": "Blur 29",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.30",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.31",
+              "name": "Blur 31",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.32",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.33",
+              "name": "Blur 33",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.34",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.35",
+              "name": "Blur 35",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.36",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.37",
+              "name": "Blur 37",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.38",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.39",
+              "name": "Blur 39",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.40",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.41",
+              "name": "Blur 41",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.42",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.43",
+              "name": "Blur 43",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.44",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.45",
+              "name": "Blur 45",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.46",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.47",
+              "name": "Blur 47",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.48",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.49",
+              "name": "Blur 49",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.50",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.51",
+              "name": "Blur 51",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.52",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.53",
+              "name": "Blur 53",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.54",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.55",
+              "name": "Blur 55",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.56",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.57",
+              "name": "Blur 57",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.58",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.59",
+              "name": "Blur 59",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 77
+    }
+  },
+  {
+    "name": "mix 78",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "😀🎬🔥",
+      "favourites": [],
+      "frameIndex": 78
+    }
+  },
+  {
+    "name": "mix 79",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.6",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 79
+    }
+  },
+  {
+    "name": "mix 80",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": []
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 80
+    }
+  },
+  {
+    "name": "mix 81",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 81
+    }
+  },
+  {
+    "name": "mix 82",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 82
+    }
+  },
+  {
+    "name": "mix 83",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 83
+    }
+  },
+  {
+    "name": "mix 84",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "😀🎬🔥",
+      "favourites": [],
+      "frameIndex": 84
+    }
+  },
+  {
+    "name": "mix 85",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 85
+    }
+  },
+  {
+    "name": "mix 86",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 86
+    }
+  },
+  {
+    "name": "mix 87",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.6",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 87
+    }
+  },
+  {
+    "name": "mix 88",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.5",
+              "name": "Blur 5",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.6",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.7",
+              "name": "Blur 7",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.8",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.9",
+              "name": "Blur 9",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.10",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.11",
+              "name": "Blur 11",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.12",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.13",
+              "name": "Blur 13",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.14",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.15",
+              "name": "Blur 15",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.16",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.17",
+              "name": "Blur 17",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.18",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.19",
+              "name": "Blur 19",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.20",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.21",
+              "name": "Blur 21",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.22",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.23",
+              "name": "Blur 23",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.24",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.25",
+              "name": "Blur 25",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.26",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.27",
+              "name": "Blur 27",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.28",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.29",
+              "name": "Blur 29",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.30",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.31",
+              "name": "Blur 31",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.32",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.33",
+              "name": "Blur 33",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.34",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.35",
+              "name": "Blur 35",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.36",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.37",
+              "name": "Blur 37",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.38",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.39",
+              "name": "Blur 39",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.40",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.41",
+              "name": "Blur 41",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.42",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.43",
+              "name": "Blur 43",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.44",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.45",
+              "name": "Blur 45",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.46",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.47",
+              "name": "Blur 47",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.48",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.49",
+              "name": "Blur 49",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.50",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.51",
+              "name": "Blur 51",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.52",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.53",
+              "name": "Blur 53",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.54",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.55",
+              "name": "Blur 55",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.56",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.57",
+              "name": "Blur 57",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.58",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.59",
+              "name": "Blur 59",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 88
+    }
+  },
+  {
+    "name": "mix 89",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 89
+    }
+  },
+  {
+    "name": "mix 90",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "😀🎬🔥",
+      "favourites": [],
+      "frameIndex": 90
+    }
+  },
+  {
+    "name": "mix 91",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 91
+    }
+  },
+  {
+    "name": "mix 92",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": true,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": [
+                "#004b67"
+              ]
+            }
+          ]
+        }
+      ],
+      "query": "gausian",
+      "favourites": [],
+      "frameIndex": 92
+    }
+  },
+  {
+    "name": "mix 93",
+    "state": {
+      "tree": [
+        {
+          "id": "folder",
+          "name": "Video",
+          "type": "folder",
+          "open": false,
+          "children": [
+            {
+              "id": "fx.0",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.1",
+              "name": "Blur 1",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.2",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.3",
+              "name": "Blur 3",
+              "type": "effect",
+              "frames": []
+            },
+            {
+              "id": "fx.4",
+              "name": "नमस्ते दुनिया",
+              "type": "effect",
+              "frames": []
+            }
+          ]
+        }
+      ],
+      "query": "blu",
+      "favourites": [
+        "fx.0"
+      ],
+      "frameIndex": 93
+    }
+  }
+]

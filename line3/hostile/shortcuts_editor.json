@@ -1,0 +1,973 @@
+[
+  {
+    "name": "empty",
+    "state": {}
+  },
+  {
+    "name": "own empty",
+    "state": {
+      "setId": "own",
+      "bindings": {}
+    }
+  },
+  {
+    "name": "bad set",
+    "state": {
+      "setId": "nope"
+    }
+  },
+  {
+    "name": "hindi search",
+    "state": {
+      "query": "नमस्ते दुनिया"
+    }
+  },
+  {
+    "name": "emoji search",
+    "state": {
+      "query": "😀🎬🔥"
+    }
+  },
+  {
+    "name": "import junk",
+    "state": {
+      "importText": "{not json"
+    }
+  },
+  {
+    "name": "import empty",
+    "state": {
+      "importText": "{}"
+    }
+  },
+  {
+    "name": "mix 0",
+    "state": {
+      "setId": "premiere",
+      "query": "😀🎬🔥",
+      "panel": "all",
+      "selectedId": "missing",
+      "importText": "{\"bindings\":{}}"
+    }
+  },
+  {
+    "name": "mix 1",
+    "state": {
+      "setId": "ae",
+      "query": "exp",
+      "panel": "timeline",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 2",
+    "state": {
+      "setId": "own",
+      "query": "नमस्ते दुनिया",
+      "panel": "global",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 3",
+    "state": {
+      "setId": "x",
+      "query": "exp",
+      "panel": "nope",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 4",
+    "state": {
+      "setId": "premiere",
+      "query": "नमस्ते दुनिया",
+      "panel": "all",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 5",
+    "state": {
+      "setId": "ae",
+      "query": "exp",
+      "panel": "timeline",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 6",
+    "state": {
+      "setId": "own",
+      "query": "😀🎬🔥",
+      "panel": "global",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 7",
+    "state": {
+      "setId": "x",
+      "query": "exp",
+      "panel": "nope",
+      "selectedId": "file.export",
+      "importText": "{\"bindings\":{}}"
+    }
+  },
+  {
+    "name": "mix 8",
+    "state": {
+      "setId": "premiere",
+      "query": "नमस्ते दुनिया",
+      "panel": "all",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 9",
+    "state": {
+      "setId": "ae",
+      "query": "exp",
+      "panel": "timeline",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 10",
+    "state": {
+      "setId": "own",
+      "query": "नमस्ते दुनिया",
+      "panel": "global",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 11",
+    "state": {
+      "setId": "x",
+      "query": "exp",
+      "panel": "nope",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 12",
+    "state": {
+      "setId": "premiere",
+      "query": "😀🎬🔥",
+      "panel": "all",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 13",
+    "state": {
+      "setId": "ae",
+      "query": "exp",
+      "panel": "timeline",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 14",
+    "state": {
+      "setId": "own",
+      "query": "नमस्ते दुनिया",
+      "panel": "global",
+      "selectedId": "missing",
+      "importText": "{\"bindings\":{}}"
+    }
+  },
+  {
+    "name": "mix 15",
+    "state": {
+      "setId": "x",
+      "query": "exp",
+      "panel": "nope",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 16",
+    "state": {
+      "setId": "premiere",
+      "query": "नमस्ते दुनिया",
+      "panel": "all",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 17",
+    "state": {
+      "setId": "ae",
+      "query": "exp",
+      "panel": "timeline",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 18",
+    "state": {
+      "setId": "own",
+      "query": "😀🎬🔥",
+      "panel": "global",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 19",
+    "state": {
+      "setId": "x",
+      "query": "exp",
+      "panel": "nope",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 20",
+    "state": {
+      "setId": "premiere",
+      "query": "नमस्ते दुनिया",
+      "panel": "all",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 21",
+    "state": {
+      "setId": "ae",
+      "query": "exp",
+      "panel": "timeline",
+      "selectedId": "file.export",
+      "importText": "{\"bindings\":{}}"
+    }
+  },
+  {
+    "name": "mix 22",
+    "state": {
+      "setId": "own",
+      "query": "नमस्ते दुनिया",
+      "panel": "global",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 23",
+    "state": {
+      "setId": "x",
+      "query": "exp",
+      "panel": "nope",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 24",
+    "state": {
+      "setId": "premiere",
+      "query": "😀🎬🔥",
+      "panel": "all",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 25",
+    "state": {
+      "setId": "ae",
+      "query": "exp",
+      "panel": "timeline",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 26",
+    "state": {
+      "setId": "own",
+      "query": "नमस्ते दुनिया",
+      "panel": "global",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 27",
+    "state": {
+      "setId": "x",
+      "query": "exp",
+      "panel": "nope",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 28",
+    "state": {
+      "setId": "premiere",
+      "query": "नमस्ते दुनिया",
+      "panel": "all",
+      "selectedId": "missing",
+      "importText": "{\"bindings\":{}}"
+    }
+  },
+  {
+    "name": "mix 29",
+    "state": {
+      "setId": "ae",
+      "query": "exp",
+      "panel": "timeline",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 30",
+    "state": {
+      "setId": "own",
+      "query": "😀🎬🔥",
+      "panel": "global",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 31",
+    "state": {
+      "setId": "x",
+      "query": "exp",
+      "panel": "nope",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 32",
+    "state": {
+      "setId": "premiere",
+      "query": "नमस्ते दुनिया",
+      "panel": "all",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 33",
+    "state": {
+      "setId": "ae",
+      "query": "exp",
+      "panel": "timeline",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 34",
+    "state": {
+      "setId": "own",
+      "query": "नमस्ते दुनिया",
+      "panel": "global",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 35",
+    "state": {
+      "setId": "x",
+      "query": "exp",
+      "panel": "nope",
+      "selectedId": "file.export",
+      "importText": "{\"bindings\":{}}"
+    }
+  },
+  {
+    "name": "mix 36",
+    "state": {
+      "setId": "premiere",
+      "query": "😀🎬🔥",
+      "panel": "all",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 37",
+    "state": {
+      "setId": "ae",
+      "query": "exp",
+      "panel": "timeline",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 38",
+    "state": {
+      "setId": "own",
+      "query": "नमस्ते दुनिया",
+      "panel": "global",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 39",
+    "state": {
+      "setId": "x",
+      "query": "exp",
+      "panel": "nope",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 40",
+    "state": {
+      "setId": "premiere",
+      "query": "नमस्ते दुनिया",
+      "panel": "all",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 41",
+    "state": {
+      "setId": "ae",
+      "query": "exp",
+      "panel": "timeline",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 42",
+    "state": {
+      "setId": "own",
+      "query": "😀🎬🔥",
+      "panel": "global",
+      "selectedId": "missing",
+      "importText": "{\"bindings\":{}}"
+    }
+  },
+  {
+    "name": "mix 43",
+    "state": {
+      "setId": "x",
+      "query": "exp",
+      "panel": "nope",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 44",
+    "state": {
+      "setId": "premiere",
+      "query": "नमस्ते दुनिया",
+      "panel": "all",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 45",
+    "state": {
+      "setId": "ae",
+      "query": "exp",
+      "panel": "timeline",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 46",
+    "state": {
+      "setId": "own",
+      "query": "नमस्ते दुनिया",
+      "panel": "global",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 47",
+    "state": {
+      "setId": "x",
+      "query": "exp",
+      "panel": "nope",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 48",
+    "state": {
+      "setId": "premiere",
+      "query": "😀🎬🔥",
+      "panel": "all",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 49",
+    "state": {
+      "setId": "ae",
+      "query": "exp",
+      "panel": "timeline",
+      "selectedId": "file.export",
+      "importText": "{\"bindings\":{}}"
+    }
+  },
+  {
+    "name": "mix 50",
+    "state": {
+      "setId": "own",
+      "query": "नमस्ते दुनिया",
+      "panel": "global",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 51",
+    "state": {
+      "setId": "x",
+      "query": "exp",
+      "panel": "nope",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 52",
+    "state": {
+      "setId": "premiere",
+      "query": "नमस्ते दुनिया",
+      "panel": "all",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 53",
+    "state": {
+      "setId": "ae",
+      "query": "exp",
+      "panel": "timeline",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 54",
+    "state": {
+      "setId": "own",
+      "query": "😀🎬🔥",
+      "panel": "global",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 55",
+    "state": {
+      "setId": "x",
+      "query": "exp",
+      "panel": "nope",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 56",
+    "state": {
+      "setId": "premiere",
+      "query": "नमस्ते दुनिया",
+      "panel": "all",
+      "selectedId": "missing",
+      "importText": "{\"bindings\":{}}"
+    }
+  },
+  {
+    "name": "mix 57",
+    "state": {
+      "setId": "ae",
+      "query": "exp",
+      "panel": "timeline",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 58",
+    "state": {
+      "setId": "own",
+      "query": "नमस्ते दुनिया",
+      "panel": "global",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 59",
+    "state": {
+      "setId": "x",
+      "query": "exp",
+      "panel": "nope",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 60",
+    "state": {
+      "setId": "premiere",
+      "query": "😀🎬🔥",
+      "panel": "all",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 61",
+    "state": {
+      "setId": "ae",
+      "query": "exp",
+      "panel": "timeline",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 62",
+    "state": {
+      "setId": "own",
+      "query": "नमस्ते दुनिया",
+      "panel": "global",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 63",
+    "state": {
+      "setId": "x",
+      "query": "exp",
+      "panel": "nope",
+      "selectedId": "file.export",
+      "importText": "{\"bindings\":{}}"
+    }
+  },
+  {
+    "name": "mix 64",
+    "state": {
+      "setId": "premiere",
+      "query": "नमस्ते दुनिया",
+      "panel": "all",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 65",
+    "state": {
+      "setId": "ae",
+      "query": "exp",
+      "panel": "timeline",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 66",
+    "state": {
+      "setId": "own",
+      "query": "😀🎬🔥",
+      "panel": "global",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 67",
+    "state": {
+      "setId": "x",
+      "query": "exp",
+      "panel": "nope",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 68",
+    "state": {
+      "setId": "premiere",
+      "query": "नमस्ते दुनिया",
+      "panel": "all",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 69",
+    "state": {
+      "setId": "ae",
+      "query": "exp",
+      "panel": "timeline",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 70",
+    "state": {
+      "setId": "own",
+      "query": "नमस्ते दुनिया",
+      "panel": "global",
+      "selectedId": "missing",
+      "importText": "{\"bindings\":{}}"
+    }
+  },
+  {
+    "name": "mix 71",
+    "state": {
+      "setId": "x",
+      "query": "exp",
+      "panel": "nope",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 72",
+    "state": {
+      "setId": "premiere",
+      "query": "😀🎬🔥",
+      "panel": "all",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 73",
+    "state": {
+      "setId": "ae",
+      "query": "exp",
+      "panel": "timeline",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 74",
+    "state": {
+      "setId": "own",
+      "query": "नमस्ते दुनिया",
+      "panel": "global",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 75",
+    "state": {
+      "setId": "x",
+      "query": "exp",
+      "panel": "nope",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 76",
+    "state": {
+      "setId": "premiere",
+      "query": "नमस्ते दुनिया",
+      "panel": "all",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 77",
+    "state": {
+      "setId": "ae",
+      "query": "exp",
+      "panel": "timeline",
+      "selectedId": "file.export",
+      "importText": "{\"bindings\":{}}"
+    }
+  },
+  {
+    "name": "mix 78",
+    "state": {
+      "setId": "own",
+      "query": "😀🎬🔥",
+      "panel": "global",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 79",
+    "state": {
+      "setId": "x",
+      "query": "exp",
+      "panel": "nope",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 80",
+    "state": {
+      "setId": "premiere",
+      "query": "नमस्ते दुनिया",
+      "panel": "all",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 81",
+    "state": {
+      "setId": "ae",
+      "query": "exp",
+      "panel": "timeline",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 82",
+    "state": {
+      "setId": "own",
+      "query": "नमस्ते दुनिया",
+      "panel": "global",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 83",
+    "state": {
+      "setId": "x",
+      "query": "exp",
+      "panel": "nope",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 84",
+    "state": {
+      "setId": "premiere",
+      "query": "😀🎬🔥",
+      "panel": "all",
+      "selectedId": "missing",
+      "importText": "{\"bindings\":{}}"
+    }
+  },
+  {
+    "name": "mix 85",
+    "state": {
+      "setId": "ae",
+      "query": "exp",
+      "panel": "timeline",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 86",
+    "state": {
+      "setId": "own",
+      "query": "नमस्ते दुनिया",
+      "panel": "global",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 87",
+    "state": {
+      "setId": "x",
+      "query": "exp",
+      "panel": "nope",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 88",
+    "state": {
+      "setId": "premiere",
+      "query": "नमस्ते दुनिया",
+      "panel": "all",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 89",
+    "state": {
+      "setId": "ae",
+      "query": "exp",
+      "panel": "timeline",
+      "selectedId": "file.export",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 90",
+    "state": {
+      "setId": "own",
+      "query": "😀🎬🔥",
+      "panel": "global",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  },
+  {
+    "name": "mix 91",
+    "state": {
+      "setId": "x",
+      "query": "exp",
+      "panel": "nope",
+      "selectedId": "file.export",
+      "importText": "{\"bindings\":{}}"
+    }
+  },
+  {
+    "name": "mix 92",
+    "state": {
+      "setId": "premiere",
+      "query": "नमस्ते दुनिया",
+      "panel": "all",
+      "selectedId": "missing",
+      "importText": ""
+    }
+  }
+]

@@ -1,0 +1,4733 @@
+[
+  {
+    "name": "empty",
+    "state": {
+      "recents": []
+    }
+  },
+  {
+    "name": "one recent",
+    "state": {
+      "recents": [
+        {
+          "id": "p1",
+          "name": "A"
+        }
+      ]
+    }
+  },
+  {
+    "name": "hindi name",
+    "state": {
+      "recents": [
+        {
+          "name": "नमस्ते दुनिया"
+        }
+      ]
+    }
+  },
+  {
+    "name": "emoji",
+    "state": {
+      "recents": [
+        {
+          "name": "😀🎬🔥"
+        }
+      ]
+    }
+  },
+  {
+    "name": "palette empty query",
+    "state": {
+      "paletteOpen": true,
+      "query": ""
+    }
+  },
+  {
+    "name": "fuzzy",
+    "state": {
+      "paletteOpen": true,
+      "query": "expt"
+    }
+  },
+  {
+    "name": "no match",
+    "state": {
+      "paletteOpen": true,
+      "query": "zzzzzz"
+    }
+  },
+  {
+    "name": "tour empty",
+    "state": {
+      "tour": {
+        "active": true,
+        "steps": []
+      }
+    }
+  },
+  {
+    "name": "crash",
+    "state": {
+      "crash": {
+        "name": "नमस्ते दुनिया"
+      }
+    }
+  },
+  {
+    "name": "mix 0",
+    "state": {
+      "recents": [],
+      "templates": [],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": true,
+      "query": "",
+      "tour": {
+        "active": true,
+        "index": 0,
+        "steps": []
+      }
+    }
+  },
+  {
+    "name": "mix 1",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 1,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 2",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        }
+      ],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": false,
+        "index": 2,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 3",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 3,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 4",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        }
+      ],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": false,
+        "index": 4,
+        "steps": []
+      }
+    }
+  },
+  {
+    "name": "mix 5",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": true,
+        "index": 5,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 6",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        },
+        {
+          "id": "p5",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/5",
+          "thumb": "#004b67",
+          "modified": "Day 5"
+        }
+      ],
+      "templates": [],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": true,
+      "query": "",
+      "tour": {
+        "active": false,
+        "index": 6,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 7",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        },
+        {
+          "id": "p5",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/5",
+          "thumb": "#004b67",
+          "modified": "Day 5"
+        },
+        {
+          "id": "p6",
+          "name": "😀🎬🔥",
+          "path": "D:/6",
+          "thumb": "",
+          "modified": "Day 6"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 7,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 8",
+    "state": {
+      "recents": [],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": false,
+        "index": 8,
+        "steps": []
+      }
+    }
+  },
+  {
+    "name": "mix 9",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 9,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 10",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        }
+      ],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": true,
+        "index": 10,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 11",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 11,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 12",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        }
+      ],
+      "templates": [],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": true,
+      "query": "",
+      "tour": {
+        "active": false,
+        "index": 12,
+        "steps": []
+      }
+    }
+  },
+  {
+    "name": "mix 13",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 13,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 14",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        },
+        {
+          "id": "p5",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/5",
+          "thumb": "#004b67",
+          "modified": "Day 5"
+        }
+      ],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": false,
+        "index": 14,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 15",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        },
+        {
+          "id": "p5",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/5",
+          "thumb": "#004b67",
+          "modified": "Day 5"
+        },
+        {
+          "id": "p6",
+          "name": "😀🎬🔥",
+          "path": "D:/6",
+          "thumb": "",
+          "modified": "Day 6"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": true,
+        "index": 15,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 16",
+    "state": {
+      "recents": [],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": false,
+        "index": 16,
+        "steps": []
+      }
+    }
+  },
+  {
+    "name": "mix 17",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 17,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 18",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        }
+      ],
+      "templates": [],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": true,
+      "query": "",
+      "tour": {
+        "active": false,
+        "index": 18,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 19",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 19,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 20",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        }
+      ],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": true,
+        "index": 20,
+        "steps": []
+      }
+    }
+  },
+  {
+    "name": "mix 21",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 21,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 22",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        },
+        {
+          "id": "p5",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/5",
+          "thumb": "#004b67",
+          "modified": "Day 5"
+        }
+      ],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": false,
+        "index": 22,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 23",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        },
+        {
+          "id": "p5",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/5",
+          "thumb": "#004b67",
+          "modified": "Day 5"
+        },
+        {
+          "id": "p6",
+          "name": "😀🎬🔥",
+          "path": "D:/6",
+          "thumb": "",
+          "modified": "Day 6"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 23,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 24",
+    "state": {
+      "recents": [],
+      "templates": [],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": true,
+      "query": "",
+      "tour": {
+        "active": false,
+        "index": 24,
+        "steps": []
+      }
+    }
+  },
+  {
+    "name": "mix 25",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": true,
+        "index": 25,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 26",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        }
+      ],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": false,
+        "index": 26,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 27",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 27,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 28",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        }
+      ],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": false,
+        "index": 28,
+        "steps": []
+      }
+    }
+  },
+  {
+    "name": "mix 29",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 29,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 30",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        },
+        {
+          "id": "p5",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/5",
+          "thumb": "#004b67",
+          "modified": "Day 5"
+        }
+      ],
+      "templates": [],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": true,
+      "query": "",
+      "tour": {
+        "active": true,
+        "index": 30,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 31",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        },
+        {
+          "id": "p5",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/5",
+          "thumb": "#004b67",
+          "modified": "Day 5"
+        },
+        {
+          "id": "p6",
+          "name": "😀🎬🔥",
+          "path": "D:/6",
+          "thumb": "",
+          "modified": "Day 6"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 31,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 32",
+    "state": {
+      "recents": [],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": false,
+        "index": 32,
+        "steps": []
+      }
+    }
+  },
+  {
+    "name": "mix 33",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 33,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 34",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        }
+      ],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": false,
+        "index": 34,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 35",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": true,
+        "index": 35,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 36",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        }
+      ],
+      "templates": [],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": true,
+      "query": "",
+      "tour": {
+        "active": false,
+        "index": 36,
+        "steps": []
+      }
+    }
+  },
+  {
+    "name": "mix 37",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 37,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 38",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        },
+        {
+          "id": "p5",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/5",
+          "thumb": "#004b67",
+          "modified": "Day 5"
+        }
+      ],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": false,
+        "index": 38,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 39",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        },
+        {
+          "id": "p5",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/5",
+          "thumb": "#004b67",
+          "modified": "Day 5"
+        },
+        {
+          "id": "p6",
+          "name": "😀🎬🔥",
+          "path": "D:/6",
+          "thumb": "",
+          "modified": "Day 6"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 39,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 40",
+    "state": {
+      "recents": [],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": true,
+        "index": 40,
+        "steps": []
+      }
+    }
+  },
+  {
+    "name": "mix 41",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 41,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 42",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        }
+      ],
+      "templates": [],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": true,
+      "query": "",
+      "tour": {
+        "active": false,
+        "index": 42,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 43",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 43,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 44",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        }
+      ],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": false,
+        "index": 44,
+        "steps": []
+      }
+    }
+  },
+  {
+    "name": "mix 45",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": true,
+        "index": 45,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 46",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        },
+        {
+          "id": "p5",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/5",
+          "thumb": "#004b67",
+          "modified": "Day 5"
+        }
+      ],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": false,
+        "index": 46,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 47",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        },
+        {
+          "id": "p5",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/5",
+          "thumb": "#004b67",
+          "modified": "Day 5"
+        },
+        {
+          "id": "p6",
+          "name": "😀🎬🔥",
+          "path": "D:/6",
+          "thumb": "",
+          "modified": "Day 6"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 47,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 48",
+    "state": {
+      "recents": [],
+      "templates": [],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": true,
+      "query": "",
+      "tour": {
+        "active": false,
+        "index": 48,
+        "steps": []
+      }
+    }
+  },
+  {
+    "name": "mix 49",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 49,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 50",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        }
+      ],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": true,
+        "index": 50,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 51",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 51,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 52",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        }
+      ],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": false,
+        "index": 52,
+        "steps": []
+      }
+    }
+  },
+  {
+    "name": "mix 53",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 53,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 54",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        },
+        {
+          "id": "p5",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/5",
+          "thumb": "#004b67",
+          "modified": "Day 5"
+        }
+      ],
+      "templates": [],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": true,
+      "query": "",
+      "tour": {
+        "active": false,
+        "index": 54,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 55",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        },
+        {
+          "id": "p5",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/5",
+          "thumb": "#004b67",
+          "modified": "Day 5"
+        },
+        {
+          "id": "p6",
+          "name": "😀🎬🔥",
+          "path": "D:/6",
+          "thumb": "",
+          "modified": "Day 6"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": true,
+        "index": 55,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 56",
+    "state": {
+      "recents": [],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": false,
+        "index": 56,
+        "steps": []
+      }
+    }
+  },
+  {
+    "name": "mix 57",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 57,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 58",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        }
+      ],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": false,
+        "index": 58,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 59",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 59,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 60",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        }
+      ],
+      "templates": [],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": true,
+      "query": "",
+      "tour": {
+        "active": true,
+        "index": 60,
+        "steps": []
+      }
+    }
+  },
+  {
+    "name": "mix 61",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 61,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 62",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        },
+        {
+          "id": "p5",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/5",
+          "thumb": "#004b67",
+          "modified": "Day 5"
+        }
+      ],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": false,
+        "index": 62,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 63",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        },
+        {
+          "id": "p5",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/5",
+          "thumb": "#004b67",
+          "modified": "Day 5"
+        },
+        {
+          "id": "p6",
+          "name": "😀🎬🔥",
+          "path": "D:/6",
+          "thumb": "",
+          "modified": "Day 6"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 63,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 64",
+    "state": {
+      "recents": [],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": false,
+        "index": 64,
+        "steps": []
+      }
+    }
+  },
+  {
+    "name": "mix 65",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": true,
+        "index": 65,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 66",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        }
+      ],
+      "templates": [],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": true,
+      "query": "",
+      "tour": {
+        "active": false,
+        "index": 66,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 67",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 67,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 68",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        }
+      ],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": false,
+        "index": 68,
+        "steps": []
+      }
+    }
+  },
+  {
+    "name": "mix 69",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 69,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 70",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        },
+        {
+          "id": "p5",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/5",
+          "thumb": "#004b67",
+          "modified": "Day 5"
+        }
+      ],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": true,
+        "index": 70,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 71",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        },
+        {
+          "id": "p5",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/5",
+          "thumb": "#004b67",
+          "modified": "Day 5"
+        },
+        {
+          "id": "p6",
+          "name": "😀🎬🔥",
+          "path": "D:/6",
+          "thumb": "",
+          "modified": "Day 6"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 71,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 72",
+    "state": {
+      "recents": [],
+      "templates": [],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": true,
+      "query": "",
+      "tour": {
+        "active": false,
+        "index": 72,
+        "steps": []
+      }
+    }
+  },
+  {
+    "name": "mix 73",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 73,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 74",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        }
+      ],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": false,
+        "index": 74,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 75",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": true,
+        "index": 75,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 76",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        }
+      ],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": false,
+        "index": 76,
+        "steps": []
+      }
+    }
+  },
+  {
+    "name": "mix 77",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 77,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 78",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        },
+        {
+          "id": "p5",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/5",
+          "thumb": "#004b67",
+          "modified": "Day 5"
+        }
+      ],
+      "templates": [],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": true,
+      "query": "",
+      "tour": {
+        "active": false,
+        "index": 78,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 79",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        },
+        {
+          "id": "p5",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/5",
+          "thumb": "#004b67",
+          "modified": "Day 5"
+        },
+        {
+          "id": "p6",
+          "name": "😀🎬🔥",
+          "path": "D:/6",
+          "thumb": "",
+          "modified": "Day 6"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 79,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 80",
+    "state": {
+      "recents": [],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": true,
+        "index": 80,
+        "steps": []
+      }
+    }
+  },
+  {
+    "name": "mix 81",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 81,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 82",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        }
+      ],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": false,
+        "index": 82,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 83",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 83,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 84",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        }
+      ],
+      "templates": [],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": true,
+      "query": "",
+      "tour": {
+        "active": false,
+        "index": 84,
+        "steps": []
+      }
+    }
+  },
+  {
+    "name": "mix 85",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": true,
+        "index": 85,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 86",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        },
+        {
+          "id": "p5",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/5",
+          "thumb": "#004b67",
+          "modified": "Day 5"
+        }
+      ],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": false,
+        "index": 86,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 87",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        },
+        {
+          "id": "p2",
+          "name": "😀🎬🔥",
+          "path": "D:/2",
+          "thumb": "",
+          "modified": "Day 2"
+        },
+        {
+          "id": "p3",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/3",
+          "thumb": "#004b67",
+          "modified": "Day 3"
+        },
+        {
+          "id": "p4",
+          "name": "😀🎬🔥",
+          "path": "D:/4",
+          "thumb": "",
+          "modified": "Day 4"
+        },
+        {
+          "id": "p5",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/5",
+          "thumb": "#004b67",
+          "modified": "Day 5"
+        },
+        {
+          "id": "p6",
+          "name": "😀🎬🔥",
+          "path": "D:/6",
+          "thumb": "",
+          "modified": "Day 6"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 87,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 88",
+    "state": {
+      "recents": [],
+      "templates": [],
+      "crash": null,
+      "paletteOpen": true,
+      "query": "नमस्ते दुनिया",
+      "tour": {
+        "active": false,
+        "index": 88,
+        "steps": []
+      }
+    }
+  },
+  {
+    "name": "mix 89",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        }
+      ],
+      "templates": [
+        {
+          "id": "t1",
+          "name": "Interview"
+        }
+      ],
+      "crash": null,
+      "paletteOpen": false,
+      "query": "ex",
+      "tour": {
+        "active": false,
+        "index": 89,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mix 90",
+    "state": {
+      "recents": [
+        {
+          "id": "p0",
+          "name": "😀🎬🔥",
+          "path": "D:/0",
+          "thumb": "",
+          "modified": "Day 0"
+        },
+        {
+          "id": "p1",
+          "name": "नमस्ते दुनिया",
+          "path": "D:/1",
+          "thumb": "#004b67",
+          "modified": "Day 1"
+        }
+      ],
+      "templates": [],
+      "crash": {
+        "name": "X"
+      },
+      "paletteOpen": true,
+      "query": "",
+      "tour": {
+        "active": true,
+        "index": 90,
+        "steps": [
+          {
+            "title": "A",
+            "text": "😀🎬🔥",
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 1,
+              "h": 1
+            }
+          }
+        ]
+      }
+    }
+  }
+]

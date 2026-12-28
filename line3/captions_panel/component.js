@@ -33,7 +33,10 @@
     none: "None",
     fade: "Fade",
     pop: "Pop",
-    karaoke: "Karaoke"
+    karaoke: "Karaoke",
+    findNext: "Find Next",
+    findPrev: "Find Previous",
+    moreWarn: "more warnings"
   };
 
   var ROW = 32;
@@ -280,6 +283,22 @@
     return { text: out, count: count };
   }
 
+  function findHit(captions, search, fromId, dir, includeCurrent) {
+    var q = String(search == null ? "" : search);
+    if (!q || !captions.length) return null;
+    var start = 0;
+    for (var i = 0; i < captions.length; i++) if (captions[i].id === fromId) start = i;
+    var n = captions.length;
+    var step = dir < 0 ? -1 : 1;
+    var first = includeCurrent ? start : start + step;
+    for (var k = 0; k < n; k++) {
+      var ix = (first + k * step) % n;
+      if (ix < 0) ix += n;
+      if (String(captions[ix].text).indexOf(q) >= 0) return { id: captions[ix].id, index: ix };
+    }
+    return null;
+  }
+
   function pad(n, w) {
     var s = String(Math.floor(Math.abs(n)));
     while (s.length < w) s = "0" + s;
@@ -328,6 +347,7 @@
     var state = defaultState();
     var listeners = { change: [] };
     var destroyed = false;
+    var pendingScroll = null;
     var editCursor = 0;
     var lastAnchor = null;
     var lastWindow = "";
@@ -433,6 +453,7 @@
       var keepScroll = 0;
       var oldList = rootEl.querySelector(".dc-caps-list");
       if (oldList) keepScroll = oldList.scrollTop || 0;
+      if (pendingScroll != null) { keepScroll = pendingScroll; pendingScroll = null; }
       lastWindow = "";
       clear(rootEl);
 
@@ -445,6 +466,8 @@
 
       var tools = el(doc, "div", { className: "dc-caps-tools" }, [
         search, repl,
+        btn(TEXT.findPrev, function () { api.command("findPrev"); }),
+        btn(TEXT.findNext, function () { api.command("findNext"); }),
         btn(TEXT.replaceOne, function () { api.command("replace", { all: false }); }),
         btn(TEXT.replaceAll, function () { api.command("replace", { all: true }); }),
         btn(TEXT.split, function () { api.command("split", { cursor: editCursor }); }),
@@ -482,6 +505,7 @@
       warns.slice(0, 40).forEach(function (w) {
         warnBox.appendChild(el(doc, "div", { text: w.id + ": " + w.text }));
       });
+      if (warns.length > 40) warnBox.appendChild(el(doc, "div", { text: (warns.length - 40) + " " + TEXT.moreWarn }));
 
       rootEl.appendChild(el(doc, "div", { className: "dc-caps-head" }, [
         el(doc, "strong", { text: TEXT.title }),
@@ -572,6 +596,9 @@
       } else if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) {
         var box = rootEl.querySelector("#cap-search");
         if (box && box.focus) box.focus();
+        ev.preventDefault();
+      } else if (ev.key === "F3") {
+        api.command(ev.shiftKey ? "findPrev" : "findNext");
         ev.preventDefault();
       } else if ((ev.ctrlKey || ev.metaKey) && (ev.key === "a" || ev.key === "A")) {
         api.command("selectAll");
@@ -688,8 +715,23 @@
           var r = args.replace != null ? String(args.replace) : v.replace;
           var all = !!args.all;
           var changed = 0;
+          var targetId = null;
+          if (!all) {
+            var pool = v.selected.length ? v.captions.filter(function (c) { return v.selected.indexOf(c.id) >= 0; }) : v.captions;
+            var best = null;
+            var bestDist = Infinity;
+            pool.forEach(function (c) {
+              if (String(c.text).indexOf(String(q)) < 0) return;
+              var dist = 0;
+              if (v.playhead < c.start) dist = c.start - v.playhead;
+              else if (v.playhead > c.end) dist = v.playhead - c.end;
+              if (dist < bestDist) { bestDist = dist; best = c; }
+            });
+            if (best) targetId = best.id;
+          }
           next.captions = v.captions.map(function (c) {
-            if (!all && v.selected.length && v.selected.indexOf(c.id) < 0) return c;
+            if (!all && targetId && c.id !== targetId) return c;
+            if (!all && !targetId) return c;
             if (!all && changed) return c;
             var res = replaceInText(c.text, q, r, all);
             if (res.count) {
@@ -703,7 +745,21 @@
           commit("replace", args, next);
         } else if (name === "setSearch") {
           next.search = String(args.search == null ? "" : args.search);
+          var hit = findHit(v.captions, next.search, v.selected[0], 1, true);
+          if (hit) {
+            next.selected = [hit.id];
+            next.scrollTop = hit.index * ROW;
+            pendingScroll = next.scrollTop;
+          }
           commit("setSearch", args, next);
+        } else if (name === "findNext" || name === "findPrev") {
+          var dir = name === "findNext" ? 1 : -1;
+          var found = findHit(v.captions, v.search, v.selected[0], dir, false);
+          if (!found) return api;
+          next.selected = [found.id];
+          next.scrollTop = found.index * ROW;
+          pendingScroll = next.scrollTop;
+          commit(name, args, next);
         } else if (name === "setReplace") {
           next.replace = String(args.replace == null ? "" : args.replace);
           commit("setReplace", args, next);
@@ -763,6 +819,9 @@
           { name: "merge", label: TEXT.merge, keys: [], args: {} },
           { name: "breakLines", label: TEXT.breakLines, keys: [], args: {} },
           { name: "replace", label: TEXT.replaceAll, keys: ["Ctrl+H"], args: { all: "boolean" } },
+          { name: "findNext", label: TEXT.findNext, keys: ["F3"], args: {} },
+          { name: "findPrev", label: TEXT.findPrev, keys: ["Shift+F3"], args: {} },
+          { name: "setSearch", label: TEXT.search, keys: ["Ctrl+F"], args: { search: "string" } },
           { name: "nudge", label: "Nudge", keys: ["Alt+Left", "Alt+Right"], args: { frames: "number" } },
           { name: "delete", label: TEXT.deleteCap, keys: ["Delete"], args: {} },
           { name: "setStyle", label: TEXT.styles, keys: [], args: {} },

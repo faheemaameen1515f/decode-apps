@@ -32,7 +32,8 @@ The list is virtualized. Only the rows near the scroll window exist in the DOM, 
 - Merge needs two or more neighbouring captions.
 - Break Lines wraps at `maxChars` (default 42) and keeps at most two lines.
 - Nudge moves selected captions by frames and clamps to 0…duration.
-- Search / Replace / Replace All work on caption text. Replace (one) changes the first hit.
+- Search jumps to the first hit and scrolls that row into view. Find Next / Find Previous (F3 / Shift+F3) walk the hits and wrap.
+- Replace / Replace All work on caption text. Replace (one) changes the hit nearest the playhead.
 
 ## Styles
 
@@ -53,21 +54,20 @@ Font, size, colour, outline, shadow, box, 3×3 position, highlight of the spoken
 
 Machine: this Windows VM, Edge headless, `demo.html`.
 
-- `set` of 3000 captions: 15.1 ms and 20.1 ms on two runs
-- scroll of that list, 30 steps: median 0.7–0.8 ms, max 1.3–1.6 ms
+- `set` of 3000 captions: 16.2 ms
+- scroll of that list, 30 steps: median 0.8 ms, max 1.3 ms
 - visible rows after the measure restore: 15
 
-Node mock `set` of 3000: 22 ms, 14 visible rows.
+Node mock `set` of 3000: 25–28 ms, 14 visible rows.
 
-`node test.js`: 48 passed, 0 failed.
+`node test.js`: 53 passed, 0 failed.
 
 ## WHAT DOES NOT WORK
 
 - The panel does not draw captions over video. Highlight and word animation are flags only.
-- Search does not jump the list to the next hit.
-- Replace one changes the first match in list order, not the match nearest the playhead.
+- Search is a plain substring match. It does not ignore case.
 - Times are not dragged on a timeline; nudge and `setTimes` are the time edits.
 - Timecode is non-drop.
-- Warnings for 3000 captions are all computed, but only the first 40 are shown.
+- Warnings for 3000 captions are all computed. The panel lists the first 40 and then a count of the rest.
 - There is no private undo stack. If the host ignores `before`, undo cannot work.
 - Overlap between captions is allowed; the panel does not push neighbours apart.

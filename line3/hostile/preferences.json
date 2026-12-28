@@ -1,0 +1,1170 @@
+[
+  {
+    "name": "empty pages",
+    "state": {
+      "schema": {
+        "pages": []
+      }
+    }
+  },
+  {
+    "name": "no schema",
+    "state": {}
+  },
+  {
+    "name": "bad colour",
+    "state": {
+      "values": {
+        "uiColour": "red"
+      }
+    }
+  },
+  {
+    "name": "hindi search",
+    "state": {
+      "query": "नमस्ते दुनिया"
+    }
+  },
+  {
+    "name": "emoji",
+    "state": {
+      "query": "😀🎬🔥"
+    }
+  },
+  {
+    "name": "nan number",
+    "state": {
+      "values": {
+        "autosave": null
+      }
+    }
+  },
+  {
+    "name": "mix 0",
+    "state": {
+      "query": "😀🎬🔥",
+      "pageId": "missing",
+      "values": {
+        "autosave": 0,
+        "scale": 0,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 1",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 1,
+        "scale": 101,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 2",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": 2,
+        "scale": 102,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 3",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 3,
+        "scale": 103,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 4",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": -4,
+        "scale": 104,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 5",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 5,
+        "scale": 0,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 6",
+    "state": {
+      "query": "😀🎬🔥",
+      "pageId": "missing",
+      "values": {
+        "autosave": 6,
+        "scale": 106,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 7",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 7,
+        "scale": 107,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 8",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": -8,
+        "scale": 108,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 9",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 9,
+        "scale": 109,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 10",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": 10,
+        "scale": 0,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 11",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 11,
+        "scale": 111,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 12",
+    "state": {
+      "query": "😀🎬🔥",
+      "pageId": "missing",
+      "values": {
+        "autosave": -12,
+        "scale": 112,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 13",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 13,
+        "scale": 113,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 14",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": 14,
+        "scale": 114,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 15",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 15,
+        "scale": 0,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 16",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": -16,
+        "scale": 116,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 17",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 17,
+        "scale": 117,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 18",
+    "state": {
+      "query": "😀🎬🔥",
+      "pageId": "missing",
+      "values": {
+        "autosave": 18,
+        "scale": 118,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 19",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 19,
+        "scale": 119,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 20",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": -20,
+        "scale": 0,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 21",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 21,
+        "scale": 121,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 22",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": 22,
+        "scale": 122,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 23",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 23,
+        "scale": 123,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 24",
+    "state": {
+      "query": "😀🎬🔥",
+      "pageId": "missing",
+      "values": {
+        "autosave": -24,
+        "scale": 124,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 25",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 25,
+        "scale": 0,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 26",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": 26,
+        "scale": 126,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 27",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 27,
+        "scale": 127,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 28",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": -28,
+        "scale": 128,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 29",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 29,
+        "scale": 129,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 30",
+    "state": {
+      "query": "😀🎬🔥",
+      "pageId": "missing",
+      "values": {
+        "autosave": 30,
+        "scale": 0,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 31",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 31,
+        "scale": 131,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 32",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": -32,
+        "scale": 132,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 33",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 33,
+        "scale": 133,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 34",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": 34,
+        "scale": 134,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 35",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 35,
+        "scale": 0,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 36",
+    "state": {
+      "query": "😀🎬🔥",
+      "pageId": "missing",
+      "values": {
+        "autosave": -36,
+        "scale": 136,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 37",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 37,
+        "scale": 137,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 38",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": 38,
+        "scale": 138,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 39",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 39,
+        "scale": 139,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 40",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": -40,
+        "scale": 0,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 41",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 41,
+        "scale": 141,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 42",
+    "state": {
+      "query": "😀🎬🔥",
+      "pageId": "missing",
+      "values": {
+        "autosave": 42,
+        "scale": 142,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 43",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 43,
+        "scale": 143,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 44",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": -44,
+        "scale": 144,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 45",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 45,
+        "scale": 0,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 46",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": 46,
+        "scale": 146,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 47",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 47,
+        "scale": 147,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 48",
+    "state": {
+      "query": "😀🎬🔥",
+      "pageId": "missing",
+      "values": {
+        "autosave": -48,
+        "scale": 148,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 49",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 49,
+        "scale": 149,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 50",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": 50,
+        "scale": 0,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 51",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 51,
+        "scale": 151,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 52",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": -52,
+        "scale": 152,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 53",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 53,
+        "scale": 153,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 54",
+    "state": {
+      "query": "😀🎬🔥",
+      "pageId": "missing",
+      "values": {
+        "autosave": 54,
+        "scale": 154,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 55",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 55,
+        "scale": 0,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 56",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": -56,
+        "scale": 156,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 57",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 57,
+        "scale": 157,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 58",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": 58,
+        "scale": 158,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 59",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 59,
+        "scale": 159,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 60",
+    "state": {
+      "query": "😀🎬🔥",
+      "pageId": "missing",
+      "values": {
+        "autosave": -60,
+        "scale": 0,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 61",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 61,
+        "scale": 161,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 62",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": 62,
+        "scale": 162,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 63",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 63,
+        "scale": 163,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 64",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": -64,
+        "scale": 164,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 65",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 65,
+        "scale": 0,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 66",
+    "state": {
+      "query": "😀🎬🔥",
+      "pageId": "missing",
+      "values": {
+        "autosave": 66,
+        "scale": 166,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 67",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 67,
+        "scale": 167,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 68",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": -68,
+        "scale": 168,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 69",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 69,
+        "scale": 169,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 70",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": 70,
+        "scale": 0,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 71",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 71,
+        "scale": 171,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 72",
+    "state": {
+      "query": "😀🎬🔥",
+      "pageId": "missing",
+      "values": {
+        "autosave": -72,
+        "scale": 172,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 73",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 73,
+        "scale": 173,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 74",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": 74,
+        "scale": 174,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 75",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 75,
+        "scale": 0,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 76",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": -76,
+        "scale": 176,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 77",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 77,
+        "scale": 177,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 78",
+    "state": {
+      "query": "😀🎬🔥",
+      "pageId": "missing",
+      "values": {
+        "autosave": 78,
+        "scale": 178,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 79",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 79,
+        "scale": 179,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 80",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": -80,
+        "scale": 0,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 81",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 81,
+        "scale": 181,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 82",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": 82,
+        "scale": 182,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 83",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 83,
+        "scale": 183,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 84",
+    "state": {
+      "query": "😀🎬🔥",
+      "pageId": "missing",
+      "values": {
+        "autosave": -84,
+        "scale": 184,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 85",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 85,
+        "scale": 0,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 86",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": 86,
+        "scale": 186,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 87",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 87,
+        "scale": 187,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 88",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": -88,
+        "scale": 188,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 89",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 89,
+        "scale": 189,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 90",
+    "state": {
+      "query": "😀🎬🔥",
+      "pageId": "missing",
+      "values": {
+        "autosave": 90,
+        "scale": 0,
+        "uiColour": "nope"
+      }
+    }
+  },
+  {
+    "name": "mix 91",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 91,
+        "scale": 191,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 92",
+    "state": {
+      "query": "नमस्ते दुनिया",
+      "pageId": "missing",
+      "values": {
+        "autosave": -92,
+        "scale": 192,
+        "uiColour": "#4096f3"
+      }
+    }
+  },
+  {
+    "name": "mix 93",
+    "state": {
+      "query": "auto",
+      "pageId": "general",
+      "values": {
+        "autosave": 93,
+        "scale": 193,
+        "uiColour": "nope"
+      }
+    }
+  }
+]
