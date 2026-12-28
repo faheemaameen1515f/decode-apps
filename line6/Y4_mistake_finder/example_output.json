@@ -1,0 +1,33 @@
+{
+  "spans": [
+    {
+      "class": "false_start",
+      "a": 0.0,
+      "b": 0.4,
+      "confidence": 0.8,
+      "why": "prefix 'aaj hum' starts again at 0.55 s",
+      "score": 0.8
+    }
+  ],
+  "proposals": [
+    {
+      "kind": "false_start",
+      "a": 0.0,
+      "b": 0.4,
+      "score": 0.8,
+      "why": "prefix 'aaj hum' starts again at 0.55 s"
+    }
+  ],
+  "params": {
+    "min_conf": 0.45,
+    "again_score": 0.86,
+    "repeat_score": 0.8,
+    "cough_rms": 0.08,
+    "breath_rms": 0.018,
+    "smack_peak": 0.35,
+    "breath_min_ms": 80.0,
+    "cough_min_ms": 40.0,
+    "cough_max_ms": 220.0
+  },
+  "sr": 16000
+}
