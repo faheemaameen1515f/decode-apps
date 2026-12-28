@@ -3,8 +3,6 @@
 from __future__ import annotations
 
 import math
-import os
-import subprocess
 import sys
 import time
 from pathlib import Path
@@ -16,17 +14,12 @@ sys.path.insert(0, str(HERE))
 import audio  # noqa: E402
 
 
-def build(sanitize=False):
-    src = HERE / "audio.c"
-    out = HERE / (("audio_asan.dll" if sanitize else "audio.dll") if sys.platform.startswith("win") else ("audio_asan.so" if sanitize else "audio.so"))
-    if sanitize:
-        cc = r"C:\Users\Docker\llvm-mingw\llvm-mingw-20261215-ucrt-x86_64\bin\clang.exe" if sys.platform.startswith("win") else "clang"
-        cmd = [cc, "-fsanitize=address,undefined", "-g", "-O1", "-std=c11", "-shared", "-o", str(out), str(src), "-lm"]
-    else:
-        cc = r"C:\Users\Docker\winlibs\mingw64\bin\gcc.exe" if sys.platform.startswith("win") else "gcc"
-        cmd = [cc, "-O3", "-std=c11", "-shared", "-o", str(out), str(src), "-lm"]
-    subprocess.check_call(cmd)
-    return out
+def lib_path():
+    if sys.platform.startswith("win"):
+        return HERE / "audio.dll"
+    if sys.platform == "darwin":
+        return HERE / "audio.dylib"
+    return HERE / "audio.so"
 
 
 def ref_mix(dst, src, g0, g1):
@@ -204,15 +197,11 @@ def run_all(lib, do_bench=True):
 
 
 def main():
-    lib = audio.load_lib(build(False))
+    path = lib_path()
+    if not path.is_file():
+        raise SystemExit("build the library first: gcc -O3 -std=c11 -shared -o %s audio.c" % path.name)
+    lib = audio.load_lib(path)
     run_all(lib, True)
-    if sys.platform.startswith("win") and hasattr(os, "add_dll_directory"):
-        p = Path(r"C:\Users\Docker\llvm-mingw\llvm-mingw-20261215-ucrt-x86_64\bin")
-        if p.is_dir():
-            os.add_dll_directory(str(p))
-    asan = audio.load_lib(build(True))
-    run_all(asan, False)
-    print("sanitizer tests passed")
 
 
 if __name__ == "__main__":

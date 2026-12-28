@@ -45,14 +45,14 @@ Same VM. 1 second stereo 48 kHz:
 
 | call | time |
 | --- | ---: |
-| mix, 1 thread | 0.031 ms |
-| mix, 2 threads | 0.044 ms |
-| mix, 4 threads | 0.041 ms |
-| resample 48 kHz to 44.1 kHz, 1 thread | 70.021 ms |
-| resample 48 kHz to 44.1 kHz, 2 threads | 34.101 ms |
-| resample 48 kHz to 44.1 kHz, 4 threads | 17.989 ms |
-| loudness | 1.298 ms |
-| numpy multiply by 0.8 | 0.155 ms |
+| mix, 1 thread | 0.066 ms |
+| mix, 2 threads | 0.121 ms |
+| mix, 4 threads | 0.103 ms |
+| resample 48 kHz to 44.1 kHz, 1 thread | 67.486 ms |
+| resample 48 kHz to 44.1 kHz, 2 threads | 33.921 ms |
+| resample 48 kHz to 44.1 kHz, 4 threads | 30.128 ms |
+| loudness | 1.454 ms |
+| numpy multiply by 0.8 | 0.135 ms |
 
 Jobs shorter than 256 frames run on one thread.
 
@@ -66,3 +66,6 @@ Jobs shorter than 256 frames run on one thread.
 - Loudness treats every channel with weight 1. Surround weights for LFE and rear channels are not applied.
 - Mix AVX2 still writes one stereo frame at a time.
 - Clips shorter than 400 ms skip the R128 gates and use the ungated mean square.
+- Empty clips are refused. A clip or a resampled result longer than 3 hours at 48 kHz is refused.
+- NaN and Inf samples become 0. Gains, rates and times must be finite.
+- `test_hostile.py` runs 100 hostile inputs. Each case returns a finite result or a clean error.
