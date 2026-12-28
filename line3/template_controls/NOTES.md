@@ -35,13 +35,13 @@ Machine: this Windows VM, Edge headless, `demo.html`.
 
 - playhead `set`, 30 times: median 0.20 ms, max 0.70 ms
 
-Node mock 40 redraws of 40 sliders: 16 ms.
+Node mock 40 redraws of 40 sliders: 12 ms.
 
-`node test.js`: 29 passed, 0 failed.
+`node test.js`: 30 passed, 0 failed.
 
 ## WHAT DOES NOT WORK
 
-- Colour is a hex text field. There is no colour wheel.
+- Colour has a native picker and a hex field. There is no eyedropper.
 - Media slot only emits `pickMedia`. There is no file dialog or thumbnail.
 - `select` updates the local selected id so K and arrows work. The host is not asked to store that selection.
 - Preview of a slider does not redraw the panel, so other linked readouts would stay still until release.

@@ -207,9 +207,15 @@
         return ch;
       }
       if (c.type === "colour") {
+        var wrap = el(doc, "div", { className: "dc-colour" });
+        var pick = el(doc, "input", { type: "color", value: c.value, title: c.label });
         var col = el(doc, "input", { type: "text", value: c.value });
+        pick.addEventListener("input", function () { api.command("previewValue", { id: c.id, value: pick.value }); });
+        pick.addEventListener("change", function () { api.command("setValue", { id: c.id, value: pick.value }); });
         col.addEventListener("change", function () { api.command("setValue", { id: c.id, value: col.value }); });
-        return col;
+        wrap.appendChild(pick);
+        wrap.appendChild(col);
+        return wrap;
       }
       if (c.type === "dropdown") {
         var sel = el(doc, "select");

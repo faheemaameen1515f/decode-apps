@@ -1,7 +1,7 @@
 # Progress
 
 Finished packs: export_window, captions_panel, text_panels, shortcuts_editor, effects_browser, markers_history_info, preferences, start_and_palette, template_controls, review_page
-Current pack: improve export_window
-Next pack: improve next weakest NOTES
+Current pack: done
+Next pack: none
 Hostile inputs: 100 per pack, all passed
-Improved: captions_panel search jump, shortcuts_editor shared keys, review_page take keys, export_window empty location
+Improved: captions_panel, shortcuts_editor, review_page, export_window, template_controls

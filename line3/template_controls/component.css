@@ -15,6 +15,8 @@
 .dc-kf { width: 18px; height: 18px; padding: 0; border-radius: 50%; }
 .dc-kf.on { background: var(--blue); }
 .dc-media { min-width: 80px; height: 24px; background: var(--clip); color: var(--t1); padding: 0 6px; display: flex; align-items: center; }
+.dc-colour { display: flex; gap: 6px; align-items: center; }
+.dc-colour input[type="color"] { width: 28px; height: var(--h-ctl); padding: 0; background: var(--field); border: 1px solid var(--line); }
 .dc-edit-row { display: flex; gap: 4px; align-items: center; min-height: var(--h-row); }
 .dc-edit-row.depth-1 { padding-left: 12px; }
 .dc-edit-row.depth-2 { padding-left: 24px; }

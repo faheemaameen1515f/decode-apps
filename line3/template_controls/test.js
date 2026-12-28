@@ -186,6 +186,16 @@ function test_input_not_mutated() {
   assert(JSON.stringify(s) === snap, "no mutate");
 }
 
+function test_colour_picker() {
+  var env = load();
+  var host = hostOf(env.document);
+  var c = env.DCUI.template_controls(host);
+  c.set({ controls: [{ id: "fill", type: "colour", label: "Fill", value: "#112233" }] });
+  var pick = host.querySelector("input");
+  assert(pick && pick.getAttribute("type") === "color", "colour picker");
+  c.destroy();
+}
+
 function test_commands() {
   var env = load();
   var c = env.DCUI.template_controls(hostOf(env.document));
@@ -207,7 +217,7 @@ function test_measure() {
   c.destroy();
 }
 
-var tests = [test_correct, test_empty_and_same, test_values_and_keys, test_editor, test_input_not_mutated, test_commands, test_measure];
+var tests = [test_correct, test_empty_and_same, test_values_and_keys, test_editor, test_input_not_mutated, test_colour_picker, test_commands, test_measure];
 for (var i = 0; i < tests.length; i++) {
   try { tests[i](); }
   catch (err) { failed += 1; console.log("FAIL " + tests[i].name + " threw " + (err && err.stack ? err.stack : err)); }
