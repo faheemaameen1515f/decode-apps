@@ -1,0 +1,8 @@
+{
+  "t": 0.0,
+  "pins": [
+    {"type": "position", "rest": [40, 60], "pos": [40, 60]},
+    {"type": "position", "rest": [120, 60], "pos": [132, 48]},
+    {"type": "bend", "rest": [80, 60], "angle": 12}
+  ]
+}
