@@ -1,0 +1,50 @@
+# W3 multicam_viewer
+
+## What it does
+
+Up to 9 camera pictures given by the program. Switch with click or keys 1-9. Yellow frame is preview, red frame is program. Record a cut list. Change a cut later. Audio follows video or stays on one camera.
+
+```js
+const c = DCUI.multicam_viewer(hostElement);
+c.set(state);
+c.get();
+c.on("change", fn);
+c.command(name, args);
+c.commands();
+c.destroy();
+```
+
+## State
+
+- `cameras[]`: `{id, name, picture}` picture is a URL or data URL. Max 9.
+- `program`, `preview`, `audio`: camera indexes
+- `followAudio`: when true, audio = program
+- `playing`, `recording`, `time`
+- `cuts[]`: `{time, camera}` kept sorted by time
+- `selectedCut`
+
+A switch while `recording` is true appends `{time, camera}`. The program owns playback and should keep `time` current.
+
+Keys: 1-9 switch, R record, A follow audio, Space play, arrows change the selected cut camera, Delete removes the selected cut.
+
+## Example
+
+`example_input.json` is a three-camera session. `example_output.json` is a recorded switch.
+
+## Measured speed
+
+Machine: this Windows VM, Edge headless, not the i5-8250U.
+
+30 draws of a 6-camera grid: min 0.00 ms, median 0.00 ms, max 0.20 ms.
+
+`node test.js`: 21 checks, all passed.
+
+## WHAT DOES NOT WORK
+
+- Pictures are whatever URL the program gives. This pack does not decode video or keep cameras in sync.
+- Draw rebuilds the tile DOM every time. Fine for 9 stills; wasteful if `set` is called every video frame with new data URLs.
+- Yellow and red are CSS borders. If preview equals program, the tile shows red only.
+- Cut time edit is a command. The list does not drag cuts on a timeline.
+- Audio follow is a flag and an index. This pack plays no sound.
+- Switching does not check `playing`. A switch while paused still changes program and can record a cut.
+- Tests stub the DOM and do not load pictures.

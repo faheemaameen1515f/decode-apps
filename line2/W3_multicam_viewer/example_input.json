@@ -1,0 +1,15 @@
+{
+  "cameras": [
+    { "id": "c1", "name": "Wide", "picture": "" },
+    { "id": "c2", "name": "Close", "picture": "" },
+    { "id": "c3", "name": "Side", "picture": "" }
+  ],
+  "program": 0,
+  "preview": 1,
+  "audio": 0,
+  "followAudio": true,
+  "playing": true,
+  "recording": true,
+  "time": 4.2,
+  "cuts": [{ "time": 1.0, "camera": 0 }]
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Multicam demo</title>
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="component.css">
+  <style>#host { height: 100%; } #speed { position: fixed; right: 8px; bottom: 80px; color: var(--blue); }</style>
+</head>
+<body>
+  <div id="host"></div>
+  <div id="speed">—</div>
+  <script src="component.js"></script>
+  <script>
+    function pic(h, label) {
+      var c = document.createElement("canvas");
+      c.width = 320; c.height = 180;
+      var g = c.getContext("2d");
+      g.fillStyle = "hsl(" + h + ",40%,30%)";
+      g.fillRect(0, 0, 320, 180);
+      g.fillStyle = "#d0d0d0";
+      g.font = "20px Segoe UI";
+      g.fillText(label, 16, 36);
+      return c.toDataURL("image/png");
+    }
+    var cameras = [];
+    var i;
+    for (i = 0; i < 6; i++) cameras.push({ id: "c" + i, name: "Cam " + (i + 1), picture: pic(i * 40, "Cam " + (i + 1)) });
+    var view = DCUI.multicam_viewer(document.getElementById("host"));
+    var state = { cameras: cameras, program: 0, preview: 1, playing: true, recording: true, time: 0, followAudio: true, cuts: [] };
+    view.set(state);
+    view.on("change", function (ev) { view.set(ev.after); });
+    setInterval(function () {
+      var s = view.get();
+      if (s.playing) { s.time += 1 / 30; view.set(s); }
+    }, 1000 / 30);
+    var times = [];
+    for (i = 0; i < 30; i++) times.push(view.measureDraw());
+    times.sort(function (a, b) { return a - b; });
+    document.getElementById("speed").textContent = "Draw min/median/max: " +
+      times[0].toFixed(2) + " / " + times[15].toFixed(2) + " / " + times[29].toFixed(2) + " ms. Keys 1-6 switch, R record.";
+  </script>
+</body>
+</html>
