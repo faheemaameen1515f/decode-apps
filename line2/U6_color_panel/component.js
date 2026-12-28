@@ -972,7 +972,17 @@
     var limit = v.looks.length;
     if (v.looks.length > 48) {
       var top = this.lookGrid.scrollTop || 0;
-      start = Math.max(0, Math.floor(top / 72) * 4 - 4);
+      var cardH = 72;
+      var cols = 4;
+      if (this.lookGrid.children.length && this.lookGrid.children[0].getBoundingClientRect) {
+        var cardBox = this.lookGrid.children[0].getBoundingClientRect();
+        if (cardBox && cardBox.height > 8) cardH = cardBox.height + 8;
+      }
+      if (this.lookGrid.getBoundingClientRect) {
+        var gridBox = this.lookGrid.getBoundingClientRect();
+        if (gridBox && gridBox.width > 40) cols = Math.max(1, Math.floor(gridBox.width / 96));
+      }
+      start = Math.max(0, Math.floor(top / cardH) * cols - cols);
       limit = Math.min(v.looks.length, start + 48);
     }
     var shown = v.looks.slice(start, limit);

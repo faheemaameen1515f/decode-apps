@@ -517,6 +517,10 @@ function test_two_hundred_looks() {
   var first = p.c.lookGrid.children[0];
   p.c.draw();
   assert(p.c.lookGrid.children[0] === first, "same looks reuse the grid cards");
+  p.c.lookGrid.scrollTop = 320;
+  p.c.lookGrid.children[0]._h = 40;
+  p.c.draw();
+  assert(p.c.lookGrid.children[0].getAttribute("data-look") === "L10", "look window uses the measured card height, got " + p.c.lookGrid.children[0].getAttribute("data-look"));
   p.c.destroy();
 }
 
