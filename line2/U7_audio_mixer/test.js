@@ -408,6 +408,12 @@ function test_meter_uses_box() {
   m._h = 180;
   p.c.draw();
   assert(m.width === 24 && m.height === 180, "meter canvas follows the laid-out box");
+  global.getComputedStyle = function () {
+    return { getPropertyValue: function (name) { return name === "--ok" ? "#112233" : ""; } };
+  };
+  p.c.draw();
+  assert(p.c._paint.ok === "#112233", "meter reads the ok colour from CSS");
+  global.getComputedStyle = undefined;
   p.c.destroy();
 }
 

@@ -170,6 +170,23 @@
     return isFinite(d) && d > 0 ? d : 1;
   }
 
+  function readPaint(node) {
+    var out = { ok: "#5cbf74", warn: "#e0a03a", bad: "#ff6b6b", t1: "#d0d0d0", wave: "#5fc2fe" };
+    if (!root.getComputedStyle || !node) return out;
+    var cs = root.getComputedStyle(node);
+    if (!cs || !cs.getPropertyValue) return out;
+    function take(name, key) {
+      var v = cs.getPropertyValue(name);
+      if (v && String(v).trim()) out[key] = String(v).trim();
+    }
+    take("--ok", "ok");
+    take("--warn", "warn");
+    take("--bad", "bad");
+    take("--t1", "t1");
+    take("--wave", "wave");
+    return out;
+  }
+
   function rectOf(node) {
     if (node && node.getBoundingClientRect) {
       var r = node.getBoundingClientRect();
@@ -470,6 +487,7 @@
     this._ensureStrips(v);
     this._anySolo = false;
     v.tracks.forEach(function (t) { if (t.solo) this._anySolo = true; }.bind(this));
+    this._paint = readPaint(this.rootEl);
     this._meterBox = { w: 18, h: 140 };
     var ids = Object.keys(this.stripUi);
     if (ids.length && this.stripUi[ids[0]].meter) {
@@ -531,7 +549,7 @@
     if (ctx.setTransform) ctx.setTransform(p, 0, 0, p, 0, 0);
     ctx.clearRect(0, 0, w, h);
     if (!ctx.beginPath || !ctx.moveTo || !ctx.lineTo || !ctx.stroke) return;
-    ctx.strokeStyle = "#5fc2fe";
+    ctx.strokeStyle = (this._paint && this._paint.wave) || "#5fc2fe";
     ctx.beginPath();
     var i, x, y, n = wave && wave.length ? wave.length : 0;
     if (!n) {
@@ -560,14 +578,15 @@
     if (!ctx) return;
     if (ctx.setTransform) ctx.setTransform(p, 0, 0, p, 0, 0);
     ctx.clearRect(0, 0, w, h);
+    var paint = this._paint || {};
     function bar(x, level, peak) {
       var lh = clamp(level, 0, 1) * (h - 2);
       var y = h - 1 - lh;
-      ctx.fillStyle = level >= 1 ? "#ff6b6b" : level > 0.8 ? "#e0a03a" : "#5cbf74";
+      ctx.fillStyle = level >= 1 ? (paint.bad || "#ff6b6b") : level > 0.8 ? (paint.warn || "#e0a03a") : (paint.ok || "#5cbf74");
       var bw = Math.max(2, (w - 6) / 2);
       ctx.fillRect(x, y, bw, lh);
       var py = h - 1 - clamp(peak, 0, 1) * (h - 2);
-      ctx.fillStyle = "#d0d0d0";
+      ctx.fillStyle = paint.t1 || "#d0d0d0";
       ctx.fillRect(x, py, bw, 1);
     }
     var gap = Math.max(2, w * 0.12);

@@ -43,9 +43,9 @@ Keys: `1` track mixer, `2` clip mixer, `M` mute, `S` solo, Up/Down fader, Left/R
 
 Machine: this Windows VM, Edge headless, not the i5-8250U. Demo has 8 tracks + master.
 
-120 full draws: min 0.90 ms, median 1.10 ms, max 7.50 ms. One `set` + draw: 1.60 ms.
+120 full draws: min 0.50 ms, median 0.70 ms, max 5.30 ms. One `set` + draw: 1.20 ms.
 
-`node test.js`: 77 checks, all passed. 32 tracks set+draw stayed under the test 250 ms guard on the stub DOM.
+`node test.js`: 78 checks, all passed. 32 tracks set+draw stayed under the test 250 ms guard on the stub DOM.
 `node hostile.js`: 100 hostile inputs, 0 failed.
 
 ## WHAT DOES NOT WORK
@@ -54,7 +54,7 @@ Machine: this Windows VM, Edge headless, not the i5-8250U. Demo has 8 tracks + m
 - In `read`, the fader and pan follow `keys` at `time`. In `touch`, release returns the control. Latch and write keep the moved value. Each finished gesture writes one key into `keys`. The panel does not thin keyframes.
 - When any track is soloed, other tracks dim. Their mute flags stay as the program set them. The panel does not mix audio.
 - Meter drawing uses the laid-out canvas box, measured once per draw, with 18×140 as the fallback when the box has no size. The meter fills the fader row height.
-- Meter bar colours are painted values, not CSS variables.
+- Meter bars read `--ok`, `--warn`, `--bad`, and `--t1`. The clip waveform reads `--wave`. If those variables are missing, the meter uses the same hex values as the demo sheet.
 - Clip mixer draws `wave[]` on each strip when the program supplies samples. With no samples it draws a flat line.
 - Tests use a stub DOM. They do not check meter pixels.
 - `-inf` is stored as -96, not IEEE -Infinity, so JSON stays finite.
