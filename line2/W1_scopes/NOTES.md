@@ -15,7 +15,7 @@ DCUI.scopes.sampleAt(image, x, y);
 
 Scale marks are 0, 50, 100. Layout holds 1 to 4 scopes. Keys `1-4` change layout, `M` toggles luma / RGB waveform.
 
-Clipping warning shows when any channel is 0 or 1. Mouse on the canvas maps to a pixel and shows IRE. The demo also samples the source picture.
+Clipping warning shows when any channel is 0 or 1. Mouse on a scope pane names that scope and reads IRE from the plot height. The demo also samples the source picture.
 
 ## Example
 
@@ -27,16 +27,16 @@ Machine: this Windows VM, not the i5-8250U.
 
 Node, 480×270 float RGB, 10 analyse calls after one warm-up: 3, 3, 3, 3, 4, 4, 4, 4, 4, 5 ms.
 
-Edge headless `demo.html`, analyse + draw of four scopes, after one warm-up, 20 runs: first run min 7.30 ms, median 8.20 ms, max 10.30 ms. Second run min 4.90 ms, median 6.70 ms, max 8.70 ms. Both maxima are under 12 ms.
+Edge headless `demo.html`, analyse + draw of four scopes, after one warm-up, 20 runs: min 7.20 ms, median 7.60 ms, max 9.30 ms. The maximum is under 12 ms.
 
-`node test.js`: 23 checks, all passed.
+`node test.js`: 25 checks, all passed.
 `node hostile.js`: 100 hostile inputs, 0 failed.
 
 ## WHAT DOES NOT WORK
 
 - RGB waveform composites R, G and B into one buffer. Overlap is brighter, still not a measured phosphor.
 - Vectorscope uses BT.601-style Cb/Cr. The skin line is a fixed 123° ray, not a measured skin cluster.
-- Mouse readout on the scope canvas maps canvas x/y onto the source image. It does not read the trace under the pointer.
+- Mouse readout uses the pane under the pointer. IRE comes from the plot height. The source sample is taken from the same pane fraction, not from a lit trace pixel.
 - Parade uses the same waveform columns for each channel, scaled into a third of the pane.
 - Tests stub the canvas. They check bins and speed of analyse, not scope pixels.
 - NaN pixels are skipped. Inf values clamp to 0 or 1.

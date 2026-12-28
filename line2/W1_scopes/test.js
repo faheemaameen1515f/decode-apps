@@ -40,6 +40,10 @@ MiniNode.prototype.addEventListener = function (type, fn) {
   this._listeners[type].push(fn);
 };
 MiniNode.prototype.removeEventListener = function () {};
+MiniNode.prototype.dispatchEvent = function (ev) {
+  ev.target = ev.target || this;
+  (this._listeners[ev.type] || []).slice().forEach(function (fn) { fn(ev); });
+};
 MiniNode.prototype.getBoundingClientRect = function () {
   return { left: 0, top: 0, width: this._w, height: this._h };
 };
@@ -154,6 +158,17 @@ function test_sample_clamp() {
   assert(s.x === 3 && s.y === 0, "sample clamps");
 }
 
+function test_hover_reads_scope() {
+  var host = new MiniNode("div");
+  var c = DCUI.scopes(host);
+  c.set({ layout: ["waveform"], image: solid(4, 4, 0.5, 0.5, 0.5, false) });
+  c.canvas.dispatchEvent({ type: "pointermove", target: c.canvas, clientX: 100, clientY: 40 });
+  var h = c.get().hover;
+  assert(h && h.scope === "waveform", "hover names the scope");
+  assert(h.ire >= 0 && h.ire <= 100, "hover IRE from the plot");
+  c.destroy();
+}
+
 function test_analyse_independent() {
   var a = DCUI.scopes.analyse(solid(2, 2, 0.2, 0.2, 0.2, false));
   var b = DCUI.scopes.analyse(solid(2, 2, 0.8, 0.8, 0.8, false));
@@ -178,7 +193,7 @@ function test_speed_480() {
 [
   test_empty, test_one_pixel, test_grey_vector_centre, test_bytes_and_float,
   test_nan_skipped, test_input_not_mutated, test_same_input, test_wrong_length,
-  test_clip_low, test_layout_and_commands, test_sample_clamp, test_analyse_independent, test_speed_480
+  test_clip_low, test_layout_and_commands, test_sample_clamp, test_hover_reads_scope, test_analyse_independent, test_speed_480
 ].forEach(function (fn) {
   try { fn(); }
   catch (err) { failed++; console.log("FAIL: " + fn.name + " threw " + err.stack); }
