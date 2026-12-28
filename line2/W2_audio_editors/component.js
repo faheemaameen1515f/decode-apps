@@ -121,7 +121,8 @@
       { freq: 250, gain: -1, q: 1, type: "peak" },
       { freq: 3000, gain: 2, q: 1.2, type: "peak" },
       { freq: 10000, gain: 1, q: 0.7, type: "highshelf" }
-    ] } },
+    ] }, compressor: { threshold: -18, ratio: 2.5, knee: 6, attack: 12, release: 80, makeup: 1, gr: 0 },
+      deesser: { freq: 6500, threshold: -22, range: -6 } },
     Punch: { effect: "compressor", compressor: { threshold: -16, ratio: 3, knee: 4, attack: 8, release: 60, makeup: 2, gr: 0 } }
   };
 
@@ -269,6 +270,7 @@
         if (p.effect) s.effect = p.effect;
         if (p.eq) s.eq = p.eq;
         if (p.compressor) s.compressor = Object.assign({}, s.compressor, p.compressor);
+        if (p.deesser) s.deesser = Object.assign({}, s.deesser, p.deesser);
       }
     } else return this.get();
     this._commit(name, clone(args), s);

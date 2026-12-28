@@ -140,6 +140,9 @@ function test_bypass_preset_param() {
   p.c.command("loadPreset", { name: "Punch" });
   assert(ev.after.effect === "compressor", "preset switches effect");
   assert(ev.after.compressor.ratio === 3, "preset ratio");
+  p.c.command("loadPreset", { name: "Voice" });
+  assert(ev.after.compressor.ratio === 2.5, "voice preset sets compressor");
+  assert(ev.after.deesser.range === -6, "voice preset sets de-esser");
   p.c.destroy();
 }
 
