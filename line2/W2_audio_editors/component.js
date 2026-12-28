@@ -89,16 +89,59 @@
     return Math.exp(a + clamp(x, 0, 1) * (b - a));
   }
 
-  function eqGainAt(bands, freq) {
-    var g = 0, i, b, x, q, t;
-    for (i = 0; i < bands.length; i++) {
-      b = bands[i];
-      x = Math.log(freq / b.freq);
-      q = b.q;
-      if (b.type === "peak") g += b.gain * Math.exp(-0.5 * (x * q * 1.4) * (x * q * 1.4));
-      else if (b.type === "lowshelf") g += b.gain * 0.5 * (1 - Math.tanh(x * q));
-      else g += b.gain * 0.5 * (1 + Math.tanh(x * q));
+  var EQ_FS = 48000;
+
+  function biquadDb(b, freq) {
+    var A = Math.pow(10, b.gain / 40);
+    var w0 = 2 * Math.PI * clamp(b.freq, 20, EQ_FS * 0.45) / EQ_FS;
+    var cos = Math.cos(w0);
+    var sin = Math.sin(w0);
+    var q = Math.max(0.1, b.q);
+    var alpha = sin / (2 * q);
+    var b0, b1, b2, a0, a1, a2, two, S;
+    if (b.type === "peak") {
+      b0 = 1 + alpha * A;
+      b1 = -2 * cos;
+      b2 = 1 - alpha * A;
+      a0 = 1 + alpha / A;
+      a1 = -2 * cos;
+      a2 = 1 - alpha / A;
+    } else if (b.type === "lowshelf") {
+      S = 1;
+      alpha = sin / 2 * Math.sqrt((A + 1 / A) * (1 / S - 1) + 2);
+      two = 2 * Math.sqrt(A) * alpha;
+      b0 = A * ((A + 1) - (A - 1) * cos + two);
+      b1 = 2 * A * ((A - 1) - (A + 1) * cos);
+      b2 = A * ((A + 1) - (A - 1) * cos - two);
+      a0 = (A + 1) + (A - 1) * cos + two;
+      a1 = -2 * ((A - 1) + (A + 1) * cos);
+      a2 = (A + 1) + (A - 1) * cos - two;
+    } else {
+      S = 1;
+      alpha = sin / 2 * Math.sqrt((A + 1 / A) * (1 / S - 1) + 2);
+      two = 2 * Math.sqrt(A) * alpha;
+      b0 = A * ((A + 1) + (A - 1) * cos + two);
+      b1 = -2 * A * ((A - 1) + (A + 1) * cos);
+      b2 = A * ((A + 1) + (A - 1) * cos - two);
+      a0 = (A + 1) - (A - 1) * cos + two;
+      a1 = 2 * ((A - 1) - (A + 1) * cos);
+      a2 = (A + 1) - (A - 1) * cos - two;
     }
+    var w = 2 * Math.PI * clamp(freq, 1, EQ_FS * 0.49) / EQ_FS;
+    var c1 = Math.cos(w), s1 = Math.sin(w);
+    var c2 = Math.cos(2 * w), s2 = Math.sin(2 * w);
+    var nr = b0 + b1 * c1 + b2 * c2;
+    var ni = -(b1 * s1 + b2 * s2);
+    var dr = a0 + a1 * c1 + a2 * c2;
+    var di = -(a1 * s1 + a2 * s2);
+    var mag = Math.sqrt((nr * nr + ni * ni) / Math.max(1e-20, dr * dr + di * di));
+    if (!(mag > 0)) return 0;
+    return 20 * Math.log(mag) / Math.LN10;
+  }
+
+  function eqGainAt(bands, freq) {
+    var g = 0, i;
+    for (i = 0; i < bands.length; i++) g += biquadDb(bands[i], freq);
     return g;
   }
 

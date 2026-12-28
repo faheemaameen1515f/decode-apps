@@ -100,8 +100,9 @@ function test_eq_curve() {
   var bands = [{ freq: 1000, gain: 6, q: 1, type: "peak" }];
   var at = DCUI.audio_editors.eqGainAt(bands, 1000);
   var off = DCUI.audio_editors.eqGainAt(bands, 80);
-  assert(at > 5, "peak near centre");
+  assert(Math.abs(at - 6) < 0.15, "peak centre is the band gain, got " + at);
   assert(Math.abs(off) < 1, "far from peak near 0");
+  assert(Math.abs(DCUI.audio_editors.eqGainAt([{ freq: 1000, gain: 0, q: 1, type: "peak" }], 400)) < 0.05, "flat band stays flat");
   var x = DCUI.audio_editors.freqToX(1000);
   var f = DCUI.audio_editors.xToFreq(x);
   assert(Math.abs(f - 1000) < 1, "freq map round trip");
