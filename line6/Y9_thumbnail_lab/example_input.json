@@ -1,0 +1,14 @@
+{
+  "text": "KYUN DAR",
+  "faces": [
+    [
+      {
+        "x": 8,
+        "y": 6,
+        "w": 20,
+        "h": 28
+      }
+    ]
+  ],
+  "frame_note": "80x45 frame with a left face, not stored here"
+}

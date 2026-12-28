@@ -1,0 +1,349 @@
+{
+  "best_frames": [
+    {
+      "index": 0,
+      "score": 0.8289803343670561,
+      "why": "sharp 17.5, bright 53, face 0.93",
+      "sharp": 17.462742564889396,
+      "bright": 53.05835555555554,
+      "faces": 1
+    }
+  ],
+  "cutouts": [
+    {
+      "x": 1.0,
+      "y": 0.0,
+      "w": 34.0,
+      "h": 45.0,
+      "score": 0.84,
+      "why": "crop around the face with a margin"
+    }
+  ],
+  "layouts": [
+    {
+      "name": "face_left_text_right",
+      "frame": 0,
+      "crop": {
+        "x": 1.0,
+        "y": 0.0,
+        "w": 34.0,
+        "h": 45.0,
+        "score": 0.84,
+        "why": "crop around the face with a margin"
+      },
+      "text": {
+        "x": 38.4,
+        "y": 12.600000000000001,
+        "w": 36.800000000000004,
+        "h": 16.2
+      },
+      "colour": [
+        255,
+        255,
+        255
+      ],
+      "contrast_ok": true,
+      "small_ok": true,
+      "score": 0.9657960668734112,
+      "why": "layout face_left_text_right, contrast 15.83, small height 34.0 px"
+    },
+    {
+      "name": "face_right_text_left",
+      "frame": 0,
+      "crop": {
+        "x": 1.0,
+        "y": 0.0,
+        "w": 34.0,
+        "h": 45.0,
+        "score": 0.84,
+        "why": "crop around the face with a margin"
+      },
+      "text": {
+        "x": 40.0,
+        "y": 9.9,
+        "w": 35.2,
+        "h": 15.3
+      },
+      "colour": [
+        255,
+        255,
+        255
+      ],
+      "contrast_ok": true,
+      "small_ok": true,
+      "score": 0.9657960668734112,
+      "why": "layout face_right_text_left, contrast 15.83, small height 32.1 px"
+    },
+    {
+      "name": "face_left_text_top",
+      "frame": 0,
+      "crop": {
+        "x": 1.0,
+        "y": 0.0,
+        "w": 34.0,
+        "h": 45.0,
+        "score": 0.84,
+        "why": "crop around the face with a margin"
+      },
+      "text": {
+        "x": 6.4,
+        "y": 2.6999999999999997,
+        "w": 67.2,
+        "h": 9.9
+      },
+      "colour": [
+        255,
+        255,
+        255
+      ],
+      "contrast_ok": true,
+      "small_ok": true,
+      "score": 0.9657960668734112,
+      "why": "layout face_left_text_top, contrast 11.72, small height 20.8 px"
+    },
+    {
+      "name": "face_right_text_top",
+      "frame": 0,
+      "crop": {
+        "x": 1.0,
+        "y": 0.0,
+        "w": 34.0,
+        "h": 45.0,
+        "score": 0.84,
+        "why": "crop around the face with a margin"
+      },
+      "text": {
+        "x": 6.4,
+        "y": 2.6999999999999997,
+        "w": 67.2,
+        "h": 9.9
+      },
+      "colour": [
+        255,
+        255,
+        255
+      ],
+      "contrast_ok": true,
+      "small_ok": true,
+      "score": 0.9657960668734112,
+      "why": "layout face_right_text_top, contrast 11.72, small height 20.8 px"
+    },
+    {
+      "name": "text_top_face_low",
+      "frame": 0,
+      "crop": {
+        "x": 1.0,
+        "y": 0.0,
+        "w": 34.0,
+        "h": 45.0,
+        "score": 0.84,
+        "why": "crop around the face with a margin"
+      },
+      "text": {
+        "x": 6.4,
+        "y": 2.6999999999999997,
+        "w": 67.2,
+        "h": 9.9
+      },
+      "colour": [
+        255,
+        255,
+        255
+      ],
+      "contrast_ok": true,
+      "small_ok": true,
+      "score": 0.9657960668734112,
+      "why": "layout text_top_face_low, contrast 11.72, small height 20.8 px"
+    },
+    {
+      "name": "text_bottom_face_high",
+      "frame": 0,
+      "crop": {
+        "x": 1.0,
+        "y": 0.0,
+        "w": 34.0,
+        "h": 45.0,
+        "score": 0.84,
+        "why": "crop around the face with a margin"
+      },
+      "text": {
+        "x": 6.4,
+        "y": 31.499999999999996,
+        "w": 49.6,
+        "h": 9.9
+      },
+      "colour": [
+        255,
+        255,
+        255
+      ],
+      "contrast_ok": true,
+      "small_ok": true,
+      "score": 0.9657960668734112,
+      "why": "layout text_bottom_face_high, contrast 13.04, small height 20.8 px"
+    },
+    {
+      "name": "split_left_text",
+      "frame": 0,
+      "crop": {
+        "x": 1.0,
+        "y": 0.0,
+        "w": 34.0,
+        "h": 45.0,
+        "score": 0.84,
+        "why": "crop around the face with a margin"
+      },
+      "text": {
+        "x": 40.0,
+        "y": 9.9,
+        "w": 35.2,
+        "h": 15.3
+      },
+      "colour": [
+        255,
+        255,
+        255
+      ],
+      "contrast_ok": true,
+      "small_ok": true,
+      "score": 0.9657960668734112,
+      "why": "layout split_left_text, contrast 15.83, small height 32.1 px"
+    },
+    {
+      "name": "split_right_text",
+      "frame": 0,
+      "crop": {
+        "x": 1.0,
+        "y": 0.0,
+        "w": 34.0,
+        "h": 45.0,
+        "score": 0.84,
+        "why": "crop around the face with a margin"
+      },
+      "text": {
+        "x": 44.0,
+        "y": 13.5,
+        "w": 32.0,
+        "h": 15.3
+      },
+      "colour": [
+        255,
+        255,
+        255
+      ],
+      "contrast_ok": true,
+      "small_ok": true,
+      "score": 0.9657960668734112,
+      "why": "layout split_right_text, contrast 15.83, small height 32.1 px"
+    },
+    {
+      "name": "banner_top",
+      "frame": 0,
+      "crop": {
+        "x": 1.0,
+        "y": 0.0,
+        "w": 34.0,
+        "h": 45.0,
+        "score": 0.84,
+        "why": "crop around the face with a margin"
+      },
+      "text": {
+        "x": 6.4,
+        "y": 2.6999999999999997,
+        "w": 67.2,
+        "h": 9.9
+      },
+      "colour": [
+        255,
+        255,
+        255
+      ],
+      "contrast_ok": true,
+      "small_ok": true,
+      "score": 0.9657960668734112,
+      "why": "layout banner_top, contrast 11.72, small height 20.8 px"
+    },
+    {
+      "name": "banner_bottom",
+      "frame": 0,
+      "crop": {
+        "x": 1.0,
+        "y": 0.0,
+        "w": 34.0,
+        "h": 45.0,
+        "score": 0.84,
+        "why": "crop around the face with a margin"
+      },
+      "text": {
+        "x": 6.4,
+        "y": 31.499999999999996,
+        "w": 49.6,
+        "h": 9.9
+      },
+      "colour": [
+        255,
+        255,
+        255
+      ],
+      "contrast_ok": true,
+      "small_ok": true,
+      "score": 0.9657960668734112,
+      "why": "layout banner_bottom, contrast 13.04, small height 20.8 px"
+    },
+    {
+      "name": "corner_text",
+      "frame": 0,
+      "crop": {
+        "x": 1.0,
+        "y": 0.0,
+        "w": 34.0,
+        "h": 45.0,
+        "score": 0.84,
+        "why": "crop around the face with a margin"
+      },
+      "text": {
+        "x": 38.4,
+        "y": 12.600000000000001,
+        "w": 36.800000000000004,
+        "h": 16.2
+      },
+      "colour": [
+        255,
+        255,
+        255
+      ],
+      "contrast_ok": true,
+      "small_ok": true,
+      "score": 0.9657960668734112,
+      "why": "layout corner_text, contrast 15.83, small height 34.0 px"
+    },
+    {
+      "name": "wide_title",
+      "frame": 0,
+      "crop": {
+        "x": 1.0,
+        "y": 0.0,
+        "w": 34.0,
+        "h": 45.0,
+        "score": 0.84,
+        "why": "crop around the face with a margin"
+      },
+      "text": {
+        "x": 8.0,
+        "y": 17.1,
+        "w": 64.0,
+        "h": 10.799999999999999
+      },
+      "colour": [
+        255,
+        255,
+        255
+      ],
+      "contrast_ok": true,
+      "small_ok": true,
+      "score": 0.9657960668734112,
+      "why": "layout wide_title, contrast 9.09, small height 22.7 px"
+    }
+  ],
+  "warnings": []
+}
