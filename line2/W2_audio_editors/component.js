@@ -373,7 +373,7 @@
   Editor.prototype._drawTime = function (ctx, v, w, h) {
     ctx.strokeStyle = "#4096f3";
     ctx.beginPath();
-    var i, y;
+    var i, x, y;
     if (v.effect === "reverb") {
       for (i = 0; i < w; i++) {
         y = h / 2 + Math.sin(i * 0.08) * (h * 0.3) * Math.exp(-i / (40 + v.reverb.decay * 40)) * v.reverb.mix * 2;
@@ -381,6 +381,18 @@
       }
     } else {
       var cx = freqToX(v.deesser.freq) * w;
+      if (v.spectrum.length) {
+        ctx.strokeStyle = "#5fc2fe";
+        ctx.beginPath();
+        for (i = 0; i < v.spectrum.length; i++) {
+          x = v.spectrum.length === 1 ? 0 : i / (v.spectrum.length - 1) * w;
+          y = h - 8 - v.spectrum[i] * (h - 16);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.strokeStyle = "#4096f3";
+      }
+      ctx.beginPath();
       ctx.moveTo(cx, 10);
       ctx.lineTo(cx, h - 10);
       ctx.stroke();

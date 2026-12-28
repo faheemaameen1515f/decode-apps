@@ -152,6 +152,7 @@ function test_all_effects() {
   });
   p.c.set({ effect: "deesser", deesser: { freq: 7000, threshold: -20, range: -6 }, spectrum: [0.1, 0.4, 0.2] });
   assert(p.c.get().deesser.freq === 7000, "deesser");
+  assert(p.c.get().spectrum.length === 3, "deesser keeps the spectrum");
   p.c.set({ effect: "limiter", limiter: { ceiling: -0.5, release: 40, gr: 3 } });
   assert(p.c.get().limiter.gr === 3, "limiter gr");
   p.c.destroy();
