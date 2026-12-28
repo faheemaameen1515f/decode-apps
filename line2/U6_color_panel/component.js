@@ -114,8 +114,37 @@
       looks: [],
       lookId: null,
       lookIntensity: 1,
-      sample: null
+      sample: null,
+      picture: null
     };
+  }
+
+  function cleanPicture(raw) {
+    if (!raw || typeof raw !== "object" || !raw.data) return null;
+    var sw = raw.width | 0, sh = raw.height | 0;
+    if (sw < 1 || sh < 1) return null;
+    var bytes = !!raw.bytes;
+    var ch = raw.channels === 4 ? 4 : 3;
+    var w = Math.min(sw, 160), h = Math.min(sh, 90);
+    var data = [];
+    var x, y, sx, sy, i, r, g, b, scale = bytes ? 1 / 255 : 1;
+    for (y = 0; y < h; y++) {
+      sy = Math.min(sh - 1, Math.floor(y * sh / h));
+      for (x = 0; x < w; x++) {
+        sx = Math.min(sw - 1, Math.floor(x * sw / w));
+        i = (sy * sw + sx) * ch;
+        r = num(raw.data[i], 0) * scale;
+        g = num(raw.data[i + 1], 0) * scale;
+        b = num(raw.data[i + 2], 0) * scale;
+        data.push(clamp(r, 0, 1), clamp(g, 0, 1), clamp(b, 0, 1));
+      }
+    }
+    return { width: w, height: h, data: data };
+  }
+
+  function inHslRange(u, r) {
+    if (r.lo > r.hi) return u >= r.loSoft || u <= r.hiSoft;
+    return u >= r.loSoft && u <= r.hiSoft;
   }
 
   function cleanPoints(raw, id) {
@@ -226,6 +255,7 @@
         b: clamp(num(s.sample.b, 0), 0, 1)
       };
     }
+    d.picture = cleanPicture(s.picture);
     return d;
   }
 
@@ -537,6 +567,10 @@
     bar.appendChild(this.invBtn);
     bar.appendChild(this.maskBtn);
     page.appendChild(bar);
+    this.maskView = el("canvas", "dc-cp-mask");
+    this.maskView._w = 160;
+    this.maskView._h = 90;
+    page.appendChild(this.maskView);
     this.hslCorr = {};
     [["temperature", -100, 100], ["tint", -100, 100], ["exposure", -5, 5], ["saturation", 0, 200]].forEach(function (k) {
       var row = el("div", "dc-cp-row");
@@ -955,12 +989,38 @@
       mark(r.hi, "#d0d0d0");
       mark(r.hiSoft, "#6a6a6a");
     });
+    this._drawMaskView(v);
     this.invBtn.setAttribute("aria-pressed", v.hsl.invert ? "true" : "false");
     this.maskBtn.setAttribute("aria-pressed", v.hsl.showMask ? "true" : "false");
     var self2 = this;
     Object.keys(this.hslCorr).forEach(function (k) {
       self2._paintTrack(self2.hslCorr[k], v.hsl.correction[k]);
     });
+  };
+
+  ColorPanel.prototype._drawMaskView = function (v) {
+    this._maskOn = 0;
+    if (!this.maskView) return;
+    var pic = v.picture;
+    var w = pic ? pic.width : 160;
+    var h = pic ? pic.height : 90;
+    var ctx = sizeCanvas(this.maskView, w, h);
+    if (!ctx) return;
+    ctx.fillStyle = "#0e0e0e";
+    ctx.fillRect(0, 0, w, h);
+    if (!v.hsl.showMask || !pic) return;
+    var x, y, i, hsl, on;
+    for (y = 0; y < h; y++) {
+      for (x = 0; x < w; x++) {
+        i = (y * w + x) * 3;
+        hsl = rgbToHsl(pic.data[i], pic.data[i + 1], pic.data[i + 2]);
+        on = inHslRange(hsl.h, v.hsl.hue) && inHslRange(hsl.s, v.hsl.sat) && inHslRange(hsl.l, v.hsl.luma);
+        if (v.hsl.invert) on = !on;
+        if (on) this._maskOn++;
+        ctx.fillStyle = on ? "#d0d0d0" : "#000000";
+        ctx.fillRect(x, y, 1, 1);
+      }
+    }
   };
 
   ColorPanel.prototype._drawLooks = function (v) {

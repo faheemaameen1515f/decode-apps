@@ -333,6 +333,12 @@ function test_hsl_wrap_and_order() {
   assert(ev.after.hsl.hue.lo === 0.9, "invert does not move handles");
   p.c.set({ section: "hsl", hsl: { showMask: true, hue: { lo: 0.2, hi: 0.6, loSoft: 0.1, hiSoft: 0.7 } } });
   assert(p.c.get().hsl.showMask === true, "show mask stays on");
+  p.c.set({
+    section: "hsl",
+    hsl: { showMask: true, hue: { lo: 0.95, hi: 0.05, loSoft: 0.9, hiSoft: 0.1 }, sat: { lo: 0, hi: 1, loSoft: 0, hiSoft: 1 }, luma: { lo: 0, hi: 1, loSoft: 0, hiSoft: 1 } },
+    picture: { width: 2, height: 1, data: [1, 0, 0, 0, 0, 1], bytes: false }
+  });
+  assert(p.c._maskOn === 1, "mask preview keeps the red pixel, got " + p.c._maskOn);
   p.c.destroy();
 }
 
