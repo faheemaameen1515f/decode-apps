@@ -78,7 +78,7 @@
 .dc-mx-ms button[aria-pressed="true"].r { background: var(--bad); color: #111; }
 .dc-mx-meter {
   width: 18px;
-  height: 140px;
+  height: 100%;
   background: var(--field);
   border: 1px solid var(--line);
   display: block;

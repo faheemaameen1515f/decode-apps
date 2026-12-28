@@ -43,18 +43,17 @@ Keys: `1` track mixer, `2` clip mixer, `M` mute, `S` solo, Up/Down fader, Left/R
 
 Machine: this Windows VM, Edge headless, not the i5-8250U. Demo has 8 tracks + master.
 
-120 full draws: min 0.00 ms, median 0.10 ms, max 4.10 ms. One `set` + draw: 0.20 ms.
+120 full draws: min 0.50 ms, median 1.10 ms, max 6.90 ms. One `set` + draw: 1.50 ms.
 
-`node test.js`: 66 checks, all passed. 32 tracks set+draw stayed under the test 250 ms guard on the stub DOM.
+`node test.js`: 68 checks, all passed. 32 tracks set+draw stayed under the test 250 ms guard on the stub DOM.
 `node hostile.js`: 100 hostile inputs, 0 failed.
 
 ## WHAT DOES NOT WORK
 
 - Drag a send row left or right to set its level. A click with no move still mutes the send. Insert click still bypasses.
 - Automation modes share one record path. The panel does not play back automation or thin keyframes.
-- Automation modes share one record path. The panel does not play back automation or thin keyframes.
 - Solo is a flag. The panel does not mute other tracks by itself.
-- Meter drawing uses fixed 18×140 CSS pixels, not the laid-out box.
+- Meter drawing uses the laid-out canvas box, measured once per draw, with 18×140 as the fallback when the box has no size. The meter fills the fader row height.
 - Meter bar colours are painted values, not CSS variables.
 - Clip mixer is the same strip UI with `kind: "clip"`. It does not show clip waveforms.
 - Tests use a stub DOM. They do not check meter pixels.

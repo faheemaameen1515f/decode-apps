@@ -74,7 +74,7 @@ MiniNode.prototype.getBoundingClientRect = function () {
   var h = this._h || 24;
   if (this.className === "dc-mx-fader") { w = 22; h = 140; }
   if (this.className === "dc-mx-pan") { w = 58; h = 10; }
-  if (this.className === "dc-mx-meter") { w = 18; h = 140; }
+  if (this.className === "dc-mx-meter") { w = this._w || 18; h = this._h || 140; }
   return { left: 0, top: 0, width: w, height: h };
 };
 MiniNode.prototype.getContext = function () {
@@ -391,12 +391,23 @@ function test_measure() {
   p.c.destroy();
 }
 
+function test_meter_uses_box() {
+  var p = panel(sample);
+  var m = findAttr(p.host, "data-meter", "A1");
+  assert(!!m, "meter exists");
+  m._w = 24;
+  m._h = 180;
+  p.c.draw();
+  assert(m.width === 24 && m.height === 180, "meter canvas follows the laid-out box");
+  p.c.destroy();
+}
+
 [
   test_empty, test_nan_clamp, test_inf_fader, test_fader_scale, test_same_state,
   test_peak_from_state, test_automation_keyframe, test_sends_inserts,
   test_click_send_and_insert, test_send_drag, test_solo_does_not_mute_others, test_unicode_names, test_thirty_two_tracks,
   test_escape_and_drag, test_touch_drag_keyframe, test_commands_and_keys,
-  test_destroy_copy_kind, test_wrong_types, test_measure
+  test_destroy_copy_kind, test_wrong_types, test_measure, test_meter_uses_box
 ].forEach(function (fn) {
   try { fn(); }
   catch (err) { failed++; console.log("FAIL: " + fn.name + " threw " + err.stack); }

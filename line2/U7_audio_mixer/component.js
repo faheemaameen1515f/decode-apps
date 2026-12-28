@@ -436,6 +436,12 @@
     this.btnTrack.setAttribute("aria-pressed", v.kind === "track" ? "true" : "false");
     this.btnClip.setAttribute("aria-pressed", v.kind === "clip" ? "true" : "false");
     this._ensureStrips(v);
+    this._meterBox = { w: 18, h: 140 };
+    var ids = Object.keys(this.stripUi);
+    if (ids.length && this.stripUi[ids[0]].meter) {
+      var box = rectOf(this.stripUi[ids[0]].meter);
+      this._meterBox = { w: box.width || 18, h: box.height || 140 };
+    }
     var self = this;
     v.tracks.forEach(function (t) { self._drawStrip(t, v); });
     this._drawStrip(v.master, v);
@@ -475,7 +481,9 @@
   };
 
   Mixer.prototype._drawMeter = function (cv, meter) {
-    var w = 18, h = 140;
+    var box = this._meterBox || { w: 18, h: 140 };
+    var w = box.w;
+    var h = box.h;
     var p = dpr();
     var pw = Math.round(w * p);
     var ph = Math.round(h * p);
@@ -489,13 +497,15 @@
       var lh = clamp(level, 0, 1) * (h - 2);
       var y = h - 1 - lh;
       ctx.fillStyle = level >= 1 ? "#ff6b6b" : level > 0.8 ? "#e0a03a" : "#5cbf74";
-      ctx.fillRect(x, y, 6, lh);
+      var bw = Math.max(2, (w - 6) / 2);
+      ctx.fillRect(x, y, bw, lh);
       var py = h - 1 - clamp(peak, 0, 1) * (h - 2);
       ctx.fillStyle = "#d0d0d0";
-      ctx.fillRect(x, py, 6, 1);
+      ctx.fillRect(x, py, bw, 1);
     }
-    bar(2, meter.l, meter.peakL);
-    bar(10, meter.r, meter.peakR);
+    var gap = Math.max(2, w * 0.12);
+    bar(gap / 2, meter.l, meter.peakL);
+    bar(w / 2 + gap / 4, meter.r, meter.peakR);
   };
 
   Mixer.prototype._hit = function (e) {
