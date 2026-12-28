@@ -100,6 +100,10 @@ def blend(base, src, mode, seed=0):
         raise ValueError("unknown mode %s" % mode)
     base = np.asarray(base, dtype=np.float64)
     src = np.asarray(src, dtype=np.float64)
+    if base.size and not np.isfinite(base).all():
+        raise ValueError("base has NaN or Inf")
+    if src.size and not np.isfinite(src).all():
+        raise ValueError("source has NaN or Inf")
     if base.shape != src.shape:
         raise ValueError("picture size mismatch")
     b = base[..., :3]

@@ -1,0 +1,2750 @@
+[
+  {
+    "why": "empty command",
+    "state": {
+      "tracks": {}
+    },
+    "command": {}
+  },
+  {
+    "why": "null state",
+    "state": null,
+    "command": {
+      "op": "insert",
+      "time": "0",
+      "clips": []
+    }
+  },
+  {
+    "why": "empty tracks insert",
+    "state": {
+      "tracks": {}
+    },
+    "command": {
+      "op": "insert",
+      "time": "0",
+      "clips": [
+        {
+          "id": "a",
+          "track": "V1",
+          "start": "0",
+          "in": "0",
+          "out": "1",
+          "speed": "1",
+          "link": null,
+          "media_length": "2",
+          "enabled": true
+        }
+      ]
+    }
+  },
+  {
+    "why": "nan time",
+    "state": {
+      "tracks": {}
+    },
+    "command": {
+      "op": "insert",
+      "time": "nan",
+      "clips": [
+        {
+          "id": "a",
+          "track": "V1",
+          "start": "0",
+          "in": "0",
+          "out": "1",
+          "speed": "1",
+          "link": null,
+          "media_length": "2",
+          "enabled": true
+        }
+      ]
+    }
+  },
+  {
+    "why": "negative time",
+    "state": {
+      "tracks": {}
+    },
+    "command": {
+      "op": "insert",
+      "time": "-1",
+      "clips": [
+        {
+          "id": "a",
+          "track": "V1",
+          "start": "0",
+          "in": "0",
+          "out": "1",
+          "speed": "1",
+          "link": null,
+          "media_length": "2",
+          "enabled": true
+        }
+      ]
+    }
+  },
+  {
+    "why": "hindi id",
+    "state": {
+      "tracks": {}
+    },
+    "command": {
+      "op": "insert",
+      "time": "0",
+      "clips": [
+        {
+          "id": "नाम",
+          "track": "V1",
+          "start": "0",
+          "in": "0",
+          "out": "1",
+          "speed": "1",
+          "link": null,
+          "media_length": "2",
+          "enabled": true
+        }
+      ]
+    }
+  },
+  {
+    "why": "emoji id",
+    "state": {
+      "tracks": {}
+    },
+    "command": {
+      "op": "insert",
+      "time": "0",
+      "clips": [
+        {
+          "id": "clip🎬",
+          "track": "V1",
+          "start": "0",
+          "in": "0",
+          "out": "1",
+          "speed": "1",
+          "link": null,
+          "media_length": "2",
+          "enabled": true
+        }
+      ]
+    }
+  },
+  {
+    "why": "3 hours",
+    "state": {
+      "tracks": {}
+    },
+    "command": {
+      "op": "insert",
+      "time": "10800",
+      "clips": [
+        {
+          "id": "a",
+          "track": "V1",
+          "start": "10800",
+          "in": "0",
+          "out": "1",
+          "speed": "1",
+          "link": null,
+          "media_length": "2",
+          "enabled": true
+        }
+      ]
+    }
+  },
+  {
+    "why": "huge media",
+    "state": {
+      "tracks": {}
+    },
+    "command": {
+      "op": "insert",
+      "time": "0",
+      "clips": [
+        {
+          "id": "a",
+          "track": "V1",
+          "start": "0",
+          "in": "0",
+          "out": "999999",
+          "speed": "1",
+          "link": null,
+          "media_length": "999999",
+          "enabled": true
+        }
+      ]
+    }
+  },
+  {
+    "why": "wrong track",
+    "state": {
+      "tracks": {}
+    },
+    "command": {
+      "op": "insert",
+      "time": "0",
+      "clips": [
+        {
+          "id": "a",
+          "track": "V9",
+          "start": "0",
+          "in": "0",
+          "out": "1",
+          "speed": "1",
+          "link": null,
+          "media_length": "2",
+          "enabled": true
+        }
+      ]
+    }
+  },
+  {
+    "why": "missing clip fields",
+    "state": {
+      "tracks": {}
+    },
+    "command": {
+      "op": "insert",
+      "time": "0",
+      "clips": [
+        {
+          "id": "x"
+        }
+      ]
+    }
+  },
+  {
+    "why": "unknown op",
+    "state": {
+      "tracks": {}
+    },
+    "command": {
+      "op": "explode"
+    }
+  },
+  {
+    "why": "float time",
+    "state": {
+      "tracks": {}
+    },
+    "command": {
+      "op": "nudge",
+      "ids": [
+        "a"
+      ],
+      "delta": 0.5
+    }
+  },
+  {
+    "why": "zero speed",
+    "state": {
+      "tracks": {}
+    },
+    "command": {
+      "op": "insert",
+      "time": "0",
+      "clips": [
+        {
+          "id": "a",
+          "track": "V1",
+          "start": "0",
+          "in": "0",
+          "out": "1",
+          "speed": "0",
+          "link": null,
+          "media_length": "2",
+          "enabled": true
+        }
+      ]
+    }
+  },
+  {
+    "why": "reverse tiny",
+    "state": {
+      "tracks": {}
+    },
+    "command": {
+      "op": "insert",
+      "time": "0",
+      "clips": [
+        {
+          "id": "a",
+          "track": "V1",
+          "start": "0",
+          "in": "0",
+          "out": "1",
+          "speed": "-1",
+          "link": null,
+          "media_length": "1",
+          "enabled": true
+        }
+      ]
+    }
+  },
+  {
+    "why": "wrong order args insert #0",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "insert",
+      "time": "0",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args overwrite #1",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "overwrite",
+      "time": "1",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args three_point #2",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "three_point",
+      "time": "2",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args four_point #3",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "four_point",
+      "time": "3",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args move_overwrite #4",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "move_overwrite",
+      "time": "4",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args move_insert #5",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "move_insert",
+      "time": "5",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args move_rearrange #6",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "move_rearrange",
+      "time": "6",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args copy #7",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "copy",
+      "time": "0",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args trim #8",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "trim",
+      "time": "1",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args ripple_trim #9",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "ripple_trim",
+      "time": "2",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args roll #10",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "roll",
+      "time": "3",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args slip #11",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "slip",
+      "time": "4",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args slide #12",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "slide",
+      "time": "5",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args rate_stretch #13",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "rate_stretch",
+      "time": "6",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args razor #14",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "razor",
+      "time": "0",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args razor_all #15",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "razor_all",
+      "time": "1",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args lift #16",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "lift",
+      "time": "2",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args extract #17",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "extract",
+      "time": "3",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args ripple_delete #18",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "ripple_delete",
+      "time": "4",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args close_gap #19",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "close_gap",
+      "time": "5",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args nudge #20",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "nudge",
+      "time": "6",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args link #21",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "link",
+      "time": "0",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args unlink #22",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "unlink",
+      "time": "1",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args nest #23",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "nest",
+      "time": "2",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args replace #24",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "replace",
+      "time": "3",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args paste #25",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "paste",
+      "time": "4",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args paste_insert #26",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "paste_insert",
+      "time": "5",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args add_transition #27",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "add_transition",
+      "time": "6",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args insert #28",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "insert",
+      "time": "0",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args overwrite #29",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "overwrite",
+      "time": "1",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args three_point #30",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "three_point",
+      "time": "2",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args four_point #31",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "four_point",
+      "time": "3",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args move_overwrite #32",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "move_overwrite",
+      "time": "4",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args move_insert #33",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "move_insert",
+      "time": "5",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args move_rearrange #34",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "move_rearrange",
+      "time": "6",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args copy #35",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "copy",
+      "time": "0",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args trim #36",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "trim",
+      "time": "1",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args ripple_trim #37",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "ripple_trim",
+      "time": "2",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args roll #38",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "roll",
+      "time": "3",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args slip #39",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "slip",
+      "time": "4",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args slide #40",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "slide",
+      "time": "5",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args rate_stretch #41",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "rate_stretch",
+      "time": "6",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args razor #42",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "razor",
+      "time": "0",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args razor_all #43",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "razor_all",
+      "time": "1",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args lift #44",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "lift",
+      "time": "2",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args extract #45",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "extract",
+      "time": "3",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args ripple_delete #46",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "ripple_delete",
+      "time": "4",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args close_gap #47",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "close_gap",
+      "time": "5",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args nudge #48",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "nudge",
+      "time": "6",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args link #49",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "link",
+      "time": "0",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args unlink #50",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "unlink",
+      "time": "1",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args nest #51",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "nest",
+      "time": "2",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args replace #52",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "replace",
+      "time": "3",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args paste #53",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "paste",
+      "time": "4",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args paste_insert #54",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "paste_insert",
+      "time": "5",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args add_transition #55",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "add_transition",
+      "time": "6",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args insert #56",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "insert",
+      "time": "0",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args overwrite #57",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "overwrite",
+      "time": "1",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args three_point #58",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "three_point",
+      "time": "2",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args four_point #59",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "four_point",
+      "time": "3",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args move_overwrite #60",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "move_overwrite",
+      "time": "4",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args move_insert #61",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "move_insert",
+      "time": "5",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args move_rearrange #62",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "move_rearrange",
+      "time": "6",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args copy #63",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "copy",
+      "time": "0",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args trim #64",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "trim",
+      "time": "1",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args ripple_trim #65",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "ripple_trim",
+      "time": "2",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args roll #66",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "roll",
+      "time": "3",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args slip #67",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "slip",
+      "time": "4",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args slide #68",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "slide",
+      "time": "5",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args rate_stretch #69",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "rate_stretch",
+      "time": "6",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args razor #70",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "razor",
+      "time": "0",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args razor_all #71",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "razor_all",
+      "time": "1",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args lift #72",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "lift",
+      "time": "2",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args extract #73",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "extract",
+      "time": "3",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args ripple_delete #74",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "ripple_delete",
+      "time": "4",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args close_gap #75",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "close_gap",
+      "time": "5",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args nudge #76",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "nudge",
+      "time": "6",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args link #77",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "link",
+      "time": "0",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args unlink #78",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "unlink",
+      "time": "1",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args nest #79",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "nest",
+      "time": "2",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args replace #80",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "replace",
+      "time": "3",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args paste #81",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "paste",
+      "time": "4",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args paste_insert #82",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "paste_insert",
+      "time": "5",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args add_transition #83",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "add_transition",
+      "time": "6",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  },
+  {
+    "why": "wrong order args insert #84",
+    "state": {
+      "tracks": {
+        "V1": {
+          "clips": [
+            {
+              "id": "a",
+              "track": "V1",
+              "start": "0",
+              "in": "0",
+              "out": "1",
+              "speed": "1",
+              "link": null,
+              "media_length": "2",
+              "enabled": true
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "op": "insert",
+      "time": "0",
+      "ids": [],
+      "id": "missing",
+      "to": "-1"
+    }
+  }
+]

@@ -11,4 +11,7 @@
 - T3 improved: expected.json stores an ffprobe read. 7 tests passed.
 - T5 improved: loopOut offset on arrays. 15 tests passed.
 - T7: 25 of 25 planted mistakes found.
+- Hostile inputs: 100 per pack, run, 0 crashes.
+- T5 improved: toComp uses anchor, scale, rotation, parents.
+- T7 improved: does_nothing no longer needs a planted mark.
 - Python on this machine is 3.12.10

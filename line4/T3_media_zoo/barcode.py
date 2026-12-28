@@ -63,6 +63,12 @@ def read_barcode(frame):
     return n
 
 
+def blank_picture(width, height):
+    width = int(width)
+    height = int(height)
+    return np.zeros((max(0, height), max(0, width), 3), dtype=np.uint8)
+
+
 def make_picture(width, height, frame_index, fps):
     width = int(width)
     height = int(height)

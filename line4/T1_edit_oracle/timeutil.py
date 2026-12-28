@@ -25,8 +25,14 @@ def F(value):
             return Fraction(int(num.strip()), int(den.strip()))
         if "." in text:
             # Decimal strings are exact: "1.5" -> 3/2. Binary floats are not accepted.
-            return Fraction(text)
-        return Fraction(int(text))
+            try:
+                return Fraction(text)
+            except (ValueError, ZeroDivisionError):
+                raise TimeError("cannot read time from %r" % (value,))
+        try:
+            return Fraction(int(text))
+        except ValueError:
+            raise TimeError("cannot read time from %r" % (value,))
     if isinstance(value, float):
         raise TimeError("float time is not allowed; use a string fraction")
     raise TimeError("cannot read time from %r" % (value,))

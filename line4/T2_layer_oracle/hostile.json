@@ -1,0 +1,4504 @@
+[
+  {
+    "why": "empty layer",
+    "kind": "map_point",
+    "args": {
+      "layer": {},
+      "point": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "why": "one pixel point",
+    "kind": "map_point",
+    "args": {
+      "layer": {
+        "position": [
+          1,
+          1
+        ]
+      },
+      "point": [
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "why": "no keys",
+    "kind": "eval_keys",
+    "args": {
+      "keys": [],
+      "t": 0
+    }
+  },
+  {
+    "why": "nan time",
+    "kind": "eval_keys",
+    "args": {
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "interp": "linear"
+        },
+        {
+          "t": 1,
+          "v": 1,
+          "interp": "linear"
+        }
+      ],
+      "t": "nan"
+    }
+  },
+  {
+    "why": "empty matte",
+    "kind": "matte",
+    "args": {
+      "mode": "alpha",
+      "rgba": []
+    }
+  },
+  {
+    "why": "zero fps blur",
+    "kind": "blur_times",
+    "args": {
+      "t": 0,
+      "fps": 0,
+      "shutter_angle": 180,
+      "shutter_phase": 0,
+      "samples": 4
+    }
+  },
+  {
+    "why": "negative samples",
+    "kind": "blur_times",
+    "args": {
+      "t": 0,
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": 0,
+      "samples": -1
+    }
+  },
+  {
+    "why": "scale 0",
+    "kind": "map_point",
+    "args": {
+      "layer": {
+        "scale": [
+          0,
+          0
+        ],
+        "position": [
+          4,
+          5
+        ]
+      },
+      "point": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "why": "negative scale",
+    "kind": "map_point",
+    "args": {
+      "layer": {
+        "scale": [
+          -1,
+          1
+        ],
+        "position": [
+          0,
+          0
+        ]
+      },
+      "point": [
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "why": "hindi layer id",
+    "kind": "draw_order",
+    "args": {
+      "layers": [
+        {
+          "id": "परत",
+          "index": 1,
+          "enabled": true
+        }
+      ]
+    }
+  },
+  {
+    "why": "hostile map_point #0",
+    "kind": "map_point",
+    "args": {
+      "layer": {
+        "position": [
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 0,
+        "stretch": 0
+      },
+      "point": [
+        0,
+        0
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": -50,
+      "mode": "luma",
+      "rgba": [
+        0.0,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 2,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile eval_keys #1",
+    "kind": "eval_keys",
+    "args": {
+      "layer": {
+        "position": [
+          1,
+          -1
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 15,
+        "stretch": 0
+      },
+      "point": [
+        1,
+        1
+      ],
+      "layers": {},
+      "keys": [],
+      "t": -49,
+      "mode": "luma",
+      "rgba": [
+        0.01,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 3,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile eval_spatial #2",
+    "kind": "eval_spatial",
+    "args": {
+      "layer": {
+        "position": [
+          2,
+          -2
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 30,
+        "stretch": 0
+      },
+      "point": [
+        2,
+        2
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": -48,
+      "mode": "luma",
+      "rgba": [
+        0.02,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 4,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile source_time #3",
+    "kind": "source_time",
+    "args": {
+      "layer": {
+        "position": [
+          3,
+          -3
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 45,
+        "stretch": 0
+      },
+      "point": [
+        3,
+        3
+      ],
+      "layers": {},
+      "keys": [],
+      "t": -47,
+      "mode": "luma",
+      "rgba": [
+        0.03,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 5,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile matte #4",
+    "kind": "matte",
+    "args": {
+      "layer": {
+        "position": [
+          4,
+          -4
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 60,
+        "stretch": 0
+      },
+      "point": [
+        4,
+        4
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": -46,
+      "mode": "luma",
+      "rgba": [
+        0.04,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 6,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile blur_times #5",
+    "kind": "blur_times",
+    "args": {
+      "layer": {
+        "position": [
+          5,
+          -5
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 75,
+        "stretch": 0
+      },
+      "point": [
+        5,
+        5
+      ],
+      "layers": {},
+      "keys": [],
+      "t": -45,
+      "mode": "luma",
+      "rgba": [
+        0.05,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 2,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile adjustment #6",
+    "kind": "adjustment",
+    "args": {
+      "layer": {
+        "position": [
+          6,
+          -6
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 90,
+        "stretch": 0
+      },
+      "point": [
+        6,
+        6
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": -44,
+      "mode": "luma",
+      "rgba": [
+        0.06,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 3,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile draw_order #7",
+    "kind": "draw_order",
+    "args": {
+      "layer": {
+        "position": [
+          7,
+          -7
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 105,
+        "stretch": 0
+      },
+      "point": [
+        7,
+        7
+      ],
+      "layers": {},
+      "keys": [],
+      "t": -43,
+      "mode": "luma",
+      "rgba": [
+        0.07,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 4,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile roving_times #8",
+    "kind": "roving_times",
+    "args": {
+      "layer": {
+        "position": [
+          8,
+          -8
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 120,
+        "stretch": 0
+      },
+      "point": [
+        8,
+        8
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": -42,
+      "mode": "luma",
+      "rgba": [
+        0.08,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 5,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile map_point #9",
+    "kind": "map_point",
+    "args": {
+      "layer": {
+        "position": [
+          9,
+          -9
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 135,
+        "stretch": 0
+      },
+      "point": [
+        9,
+        9
+      ],
+      "layers": {},
+      "keys": [],
+      "t": -41,
+      "mode": "luma",
+      "rgba": [
+        0.09,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 6,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile eval_keys #10",
+    "kind": "eval_keys",
+    "args": {
+      "layer": {
+        "position": [
+          10,
+          -10
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 150,
+        "stretch": 0
+      },
+      "point": [
+        10,
+        10
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": -40,
+      "mode": "luma",
+      "rgba": [
+        0.1,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 2,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile eval_spatial #11",
+    "kind": "eval_spatial",
+    "args": {
+      "layer": {
+        "position": [
+          11,
+          -11
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 165,
+        "stretch": 0
+      },
+      "point": [
+        11,
+        11
+      ],
+      "layers": {},
+      "keys": [],
+      "t": -39,
+      "mode": "luma",
+      "rgba": [
+        0.11,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 3,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile source_time #12",
+    "kind": "source_time",
+    "args": {
+      "layer": {
+        "position": [
+          12,
+          -12
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 180,
+        "stretch": 0
+      },
+      "point": [
+        12,
+        12
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": -38,
+      "mode": "luma",
+      "rgba": [
+        0.12,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 4,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile matte #13",
+    "kind": "matte",
+    "args": {
+      "layer": {
+        "position": [
+          13,
+          -13
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 195,
+        "stretch": 0
+      },
+      "point": [
+        13,
+        13
+      ],
+      "layers": {},
+      "keys": [],
+      "t": -37,
+      "mode": "luma",
+      "rgba": [
+        0.13,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 5,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile blur_times #14",
+    "kind": "blur_times",
+    "args": {
+      "layer": {
+        "position": [
+          14,
+          -14
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 210,
+        "stretch": 0
+      },
+      "point": [
+        14,
+        14
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": -36,
+      "mode": "luma",
+      "rgba": [
+        0.14,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 6,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile adjustment #15",
+    "kind": "adjustment",
+    "args": {
+      "layer": {
+        "position": [
+          15,
+          -15
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 225,
+        "stretch": 0
+      },
+      "point": [
+        15,
+        15
+      ],
+      "layers": {},
+      "keys": [],
+      "t": -35,
+      "mode": "luma",
+      "rgba": [
+        0.15,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 2,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile draw_order #16",
+    "kind": "draw_order",
+    "args": {
+      "layer": {
+        "position": [
+          16,
+          -16
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 240,
+        "stretch": 0
+      },
+      "point": [
+        16,
+        16
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": -34,
+      "mode": "luma",
+      "rgba": [
+        0.16,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 3,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile roving_times #17",
+    "kind": "roving_times",
+    "args": {
+      "layer": {
+        "position": [
+          17,
+          -17
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 255,
+        "stretch": 0
+      },
+      "point": [
+        17,
+        17
+      ],
+      "layers": {},
+      "keys": [],
+      "t": -33,
+      "mode": "luma",
+      "rgba": [
+        0.17,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 4,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile map_point #18",
+    "kind": "map_point",
+    "args": {
+      "layer": {
+        "position": [
+          18,
+          -18
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 270,
+        "stretch": 0
+      },
+      "point": [
+        18,
+        18
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": -32,
+      "mode": "luma",
+      "rgba": [
+        0.18,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 5,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile eval_keys #19",
+    "kind": "eval_keys",
+    "args": {
+      "layer": {
+        "position": [
+          19,
+          -19
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 285,
+        "stretch": 0
+      },
+      "point": [
+        19,
+        19
+      ],
+      "layers": {},
+      "keys": [],
+      "t": -31,
+      "mode": "luma",
+      "rgba": [
+        0.19,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 6,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile eval_spatial #20",
+    "kind": "eval_spatial",
+    "args": {
+      "layer": {
+        "position": [
+          20,
+          -20
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 300,
+        "stretch": 0
+      },
+      "point": [
+        20,
+        20
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": -30,
+      "mode": "luma",
+      "rgba": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 2,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile source_time #21",
+    "kind": "source_time",
+    "args": {
+      "layer": {
+        "position": [
+          21,
+          -21
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 315,
+        "stretch": 0
+      },
+      "point": [
+        21,
+        21
+      ],
+      "layers": {},
+      "keys": [],
+      "t": -29,
+      "mode": "luma",
+      "rgba": [
+        0.21,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 3,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile matte #22",
+    "kind": "matte",
+    "args": {
+      "layer": {
+        "position": [
+          22,
+          -22
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 330,
+        "stretch": 0
+      },
+      "point": [
+        22,
+        22
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": -28,
+      "mode": "luma",
+      "rgba": [
+        0.22,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 4,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile blur_times #23",
+    "kind": "blur_times",
+    "args": {
+      "layer": {
+        "position": [
+          23,
+          -23
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 345,
+        "stretch": 0
+      },
+      "point": [
+        23,
+        23
+      ],
+      "layers": {},
+      "keys": [],
+      "t": -27,
+      "mode": "luma",
+      "rgba": [
+        0.23,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 5,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile adjustment #24",
+    "kind": "adjustment",
+    "args": {
+      "layer": {
+        "position": [
+          24,
+          -24
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 360,
+        "stretch": 0
+      },
+      "point": [
+        24,
+        24
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": -26,
+      "mode": "luma",
+      "rgba": [
+        0.24,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 6,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile draw_order #25",
+    "kind": "draw_order",
+    "args": {
+      "layer": {
+        "position": [
+          25,
+          -25
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 375,
+        "stretch": 0
+      },
+      "point": [
+        25,
+        25
+      ],
+      "layers": {},
+      "keys": [],
+      "t": -25,
+      "mode": "luma",
+      "rgba": [
+        0.25,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 2,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile roving_times #26",
+    "kind": "roving_times",
+    "args": {
+      "layer": {
+        "position": [
+          26,
+          -26
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 390,
+        "stretch": 0
+      },
+      "point": [
+        26,
+        26
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": -24,
+      "mode": "luma",
+      "rgba": [
+        0.26,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 3,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile map_point #27",
+    "kind": "map_point",
+    "args": {
+      "layer": {
+        "position": [
+          27,
+          -27
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 405,
+        "stretch": 0
+      },
+      "point": [
+        27,
+        27
+      ],
+      "layers": {},
+      "keys": [],
+      "t": -23,
+      "mode": "luma",
+      "rgba": [
+        0.27,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 4,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile eval_keys #28",
+    "kind": "eval_keys",
+    "args": {
+      "layer": {
+        "position": [
+          28,
+          -28
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 420,
+        "stretch": 0
+      },
+      "point": [
+        28,
+        28
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": -22,
+      "mode": "luma",
+      "rgba": [
+        0.28,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 5,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile eval_spatial #29",
+    "kind": "eval_spatial",
+    "args": {
+      "layer": {
+        "position": [
+          29,
+          -29
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 435,
+        "stretch": 0
+      },
+      "point": [
+        29,
+        29
+      ],
+      "layers": {},
+      "keys": [],
+      "t": -21,
+      "mode": "luma",
+      "rgba": [
+        0.29,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 6,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile source_time #30",
+    "kind": "source_time",
+    "args": {
+      "layer": {
+        "position": [
+          30,
+          -30
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 450,
+        "stretch": 0
+      },
+      "point": [
+        30,
+        30
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": -20,
+      "mode": "luma",
+      "rgba": [
+        0.3,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 2,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile matte #31",
+    "kind": "matte",
+    "args": {
+      "layer": {
+        "position": [
+          31,
+          -31
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 465,
+        "stretch": 0
+      },
+      "point": [
+        31,
+        31
+      ],
+      "layers": {},
+      "keys": [],
+      "t": -19,
+      "mode": "luma",
+      "rgba": [
+        0.31,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 3,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile blur_times #32",
+    "kind": "blur_times",
+    "args": {
+      "layer": {
+        "position": [
+          32,
+          -32
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 480,
+        "stretch": 0
+      },
+      "point": [
+        32,
+        32
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": -18,
+      "mode": "luma",
+      "rgba": [
+        0.32,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 4,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile adjustment #33",
+    "kind": "adjustment",
+    "args": {
+      "layer": {
+        "position": [
+          33,
+          -33
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 495,
+        "stretch": 0
+      },
+      "point": [
+        33,
+        33
+      ],
+      "layers": {},
+      "keys": [],
+      "t": -17,
+      "mode": "luma",
+      "rgba": [
+        0.33,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 5,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile draw_order #34",
+    "kind": "draw_order",
+    "args": {
+      "layer": {
+        "position": [
+          34,
+          -34
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 510,
+        "stretch": 0
+      },
+      "point": [
+        34,
+        34
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": -16,
+      "mode": "luma",
+      "rgba": [
+        0.34,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 6,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile roving_times #35",
+    "kind": "roving_times",
+    "args": {
+      "layer": {
+        "position": [
+          35,
+          -35
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 525,
+        "stretch": 0
+      },
+      "point": [
+        35,
+        35
+      ],
+      "layers": {},
+      "keys": [],
+      "t": -15,
+      "mode": "luma",
+      "rgba": [
+        0.35,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 2,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile map_point #36",
+    "kind": "map_point",
+    "args": {
+      "layer": {
+        "position": [
+          36,
+          -36
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 540,
+        "stretch": 0
+      },
+      "point": [
+        36,
+        36
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": -14,
+      "mode": "luma",
+      "rgba": [
+        0.36,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 3,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile eval_keys #37",
+    "kind": "eval_keys",
+    "args": {
+      "layer": {
+        "position": [
+          37,
+          -37
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 555,
+        "stretch": 0
+      },
+      "point": [
+        37,
+        37
+      ],
+      "layers": {},
+      "keys": [],
+      "t": -13,
+      "mode": "luma",
+      "rgba": [
+        0.37,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 4,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile eval_spatial #38",
+    "kind": "eval_spatial",
+    "args": {
+      "layer": {
+        "position": [
+          38,
+          -38
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 570,
+        "stretch": 0
+      },
+      "point": [
+        38,
+        38
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": -12,
+      "mode": "luma",
+      "rgba": [
+        0.38,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 5,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile source_time #39",
+    "kind": "source_time",
+    "args": {
+      "layer": {
+        "position": [
+          39,
+          -39
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 585,
+        "stretch": 0
+      },
+      "point": [
+        39,
+        39
+      ],
+      "layers": {},
+      "keys": [],
+      "t": -11,
+      "mode": "luma",
+      "rgba": [
+        0.39,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 6,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile matte #40",
+    "kind": "matte",
+    "args": {
+      "layer": {
+        "position": [
+          40,
+          -40
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 600,
+        "stretch": 0
+      },
+      "point": [
+        40,
+        40
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": -10,
+      "mode": "luma",
+      "rgba": [
+        0.4,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 2,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile blur_times #41",
+    "kind": "blur_times",
+    "args": {
+      "layer": {
+        "position": [
+          41,
+          -41
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 615,
+        "stretch": 0
+      },
+      "point": [
+        41,
+        41
+      ],
+      "layers": {},
+      "keys": [],
+      "t": -9,
+      "mode": "luma",
+      "rgba": [
+        0.41,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 3,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile adjustment #42",
+    "kind": "adjustment",
+    "args": {
+      "layer": {
+        "position": [
+          42,
+          -42
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 630,
+        "stretch": 0
+      },
+      "point": [
+        42,
+        42
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": -8,
+      "mode": "luma",
+      "rgba": [
+        0.42,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 4,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile draw_order #43",
+    "kind": "draw_order",
+    "args": {
+      "layer": {
+        "position": [
+          43,
+          -43
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 645,
+        "stretch": 0
+      },
+      "point": [
+        43,
+        43
+      ],
+      "layers": {},
+      "keys": [],
+      "t": -7,
+      "mode": "luma",
+      "rgba": [
+        0.43,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 5,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile roving_times #44",
+    "kind": "roving_times",
+    "args": {
+      "layer": {
+        "position": [
+          44,
+          -44
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 660,
+        "stretch": 0
+      },
+      "point": [
+        44,
+        44
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": -6,
+      "mode": "luma",
+      "rgba": [
+        0.44,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 6,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile map_point #45",
+    "kind": "map_point",
+    "args": {
+      "layer": {
+        "position": [
+          45,
+          -45
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 675,
+        "stretch": 0
+      },
+      "point": [
+        45,
+        45
+      ],
+      "layers": {},
+      "keys": [],
+      "t": -5,
+      "mode": "luma",
+      "rgba": [
+        0.45,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 2,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile eval_keys #46",
+    "kind": "eval_keys",
+    "args": {
+      "layer": {
+        "position": [
+          46,
+          -46
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 690,
+        "stretch": 0
+      },
+      "point": [
+        46,
+        46
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": -4,
+      "mode": "luma",
+      "rgba": [
+        0.46,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 3,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile eval_spatial #47",
+    "kind": "eval_spatial",
+    "args": {
+      "layer": {
+        "position": [
+          47,
+          -47
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 705,
+        "stretch": 0
+      },
+      "point": [
+        47,
+        47
+      ],
+      "layers": {},
+      "keys": [],
+      "t": -3,
+      "mode": "luma",
+      "rgba": [
+        0.47,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 4,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile source_time #48",
+    "kind": "source_time",
+    "args": {
+      "layer": {
+        "position": [
+          48,
+          -48
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 720,
+        "stretch": 0
+      },
+      "point": [
+        48,
+        48
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": -2,
+      "mode": "luma",
+      "rgba": [
+        0.48,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 5,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile matte #49",
+    "kind": "matte",
+    "args": {
+      "layer": {
+        "position": [
+          49,
+          -49
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 735,
+        "stretch": 0
+      },
+      "point": [
+        49,
+        49
+      ],
+      "layers": {},
+      "keys": [],
+      "t": -1,
+      "mode": "luma",
+      "rgba": [
+        0.49,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 6,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile blur_times #50",
+    "kind": "blur_times",
+    "args": {
+      "layer": {
+        "position": [
+          50,
+          -50
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 750,
+        "stretch": 0
+      },
+      "point": [
+        50,
+        50
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": 0,
+      "mode": "luma",
+      "rgba": [
+        0.5,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 2,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile adjustment #51",
+    "kind": "adjustment",
+    "args": {
+      "layer": {
+        "position": [
+          51,
+          -51
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 765,
+        "stretch": 0
+      },
+      "point": [
+        51,
+        51
+      ],
+      "layers": {},
+      "keys": [],
+      "t": 1,
+      "mode": "luma",
+      "rgba": [
+        0.51,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 3,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile draw_order #52",
+    "kind": "draw_order",
+    "args": {
+      "layer": {
+        "position": [
+          52,
+          -52
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 780,
+        "stretch": 0
+      },
+      "point": [
+        52,
+        52
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": 2,
+      "mode": "luma",
+      "rgba": [
+        0.52,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 4,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile roving_times #53",
+    "kind": "roving_times",
+    "args": {
+      "layer": {
+        "position": [
+          53,
+          -53
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 795,
+        "stretch": 0
+      },
+      "point": [
+        53,
+        53
+      ],
+      "layers": {},
+      "keys": [],
+      "t": 3,
+      "mode": "luma",
+      "rgba": [
+        0.53,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 5,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile map_point #54",
+    "kind": "map_point",
+    "args": {
+      "layer": {
+        "position": [
+          54,
+          -54
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 810,
+        "stretch": 0
+      },
+      "point": [
+        54,
+        54
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": 4,
+      "mode": "luma",
+      "rgba": [
+        0.54,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 6,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile eval_keys #55",
+    "kind": "eval_keys",
+    "args": {
+      "layer": {
+        "position": [
+          55,
+          -55
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 825,
+        "stretch": 0
+      },
+      "point": [
+        55,
+        55
+      ],
+      "layers": {},
+      "keys": [],
+      "t": 5,
+      "mode": "luma",
+      "rgba": [
+        0.55,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 2,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile eval_spatial #56",
+    "kind": "eval_spatial",
+    "args": {
+      "layer": {
+        "position": [
+          56,
+          -56
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 840,
+        "stretch": 0
+      },
+      "point": [
+        56,
+        56
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": 6,
+      "mode": "luma",
+      "rgba": [
+        0.56,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 3,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile source_time #57",
+    "kind": "source_time",
+    "args": {
+      "layer": {
+        "position": [
+          57,
+          -57
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 855,
+        "stretch": 0
+      },
+      "point": [
+        57,
+        57
+      ],
+      "layers": {},
+      "keys": [],
+      "t": 7,
+      "mode": "luma",
+      "rgba": [
+        0.57,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 4,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile matte #58",
+    "kind": "matte",
+    "args": {
+      "layer": {
+        "position": [
+          58,
+          -58
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 870,
+        "stretch": 0
+      },
+      "point": [
+        58,
+        58
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": 8,
+      "mode": "luma",
+      "rgba": [
+        0.58,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 5,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile blur_times #59",
+    "kind": "blur_times",
+    "args": {
+      "layer": {
+        "position": [
+          59,
+          -59
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 885,
+        "stretch": 0
+      },
+      "point": [
+        59,
+        59
+      ],
+      "layers": {},
+      "keys": [],
+      "t": 9,
+      "mode": "luma",
+      "rgba": [
+        0.59,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 6,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile adjustment #60",
+    "kind": "adjustment",
+    "args": {
+      "layer": {
+        "position": [
+          60,
+          -60
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 900,
+        "stretch": 0
+      },
+      "point": [
+        60,
+        60
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": 10,
+      "mode": "luma",
+      "rgba": [
+        0.6,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 2,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile draw_order #61",
+    "kind": "draw_order",
+    "args": {
+      "layer": {
+        "position": [
+          61,
+          -61
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 915,
+        "stretch": 0
+      },
+      "point": [
+        61,
+        61
+      ],
+      "layers": {},
+      "keys": [],
+      "t": 11,
+      "mode": "luma",
+      "rgba": [
+        0.61,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 3,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile roving_times #62",
+    "kind": "roving_times",
+    "args": {
+      "layer": {
+        "position": [
+          62,
+          -62
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 930,
+        "stretch": 0
+      },
+      "point": [
+        62,
+        62
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": 12,
+      "mode": "luma",
+      "rgba": [
+        0.62,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 4,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile map_point #63",
+    "kind": "map_point",
+    "args": {
+      "layer": {
+        "position": [
+          63,
+          -63
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 945,
+        "stretch": 0
+      },
+      "point": [
+        63,
+        63
+      ],
+      "layers": {},
+      "keys": [],
+      "t": 13,
+      "mode": "luma",
+      "rgba": [
+        0.63,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 5,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile eval_keys #64",
+    "kind": "eval_keys",
+    "args": {
+      "layer": {
+        "position": [
+          64,
+          -64
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 960,
+        "stretch": 0
+      },
+      "point": [
+        64,
+        64
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": 14,
+      "mode": "luma",
+      "rgba": [
+        0.64,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 6,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile eval_spatial #65",
+    "kind": "eval_spatial",
+    "args": {
+      "layer": {
+        "position": [
+          65,
+          -65
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 975,
+        "stretch": 0
+      },
+      "point": [
+        65,
+        65
+      ],
+      "layers": {},
+      "keys": [],
+      "t": 15,
+      "mode": "luma",
+      "rgba": [
+        0.65,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 2,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile source_time #66",
+    "kind": "source_time",
+    "args": {
+      "layer": {
+        "position": [
+          66,
+          -66
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 990,
+        "stretch": 0
+      },
+      "point": [
+        66,
+        66
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": 16,
+      "mode": "luma",
+      "rgba": [
+        0.66,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 3,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile matte #67",
+    "kind": "matte",
+    "args": {
+      "layer": {
+        "position": [
+          67,
+          -67
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 1005,
+        "stretch": 0
+      },
+      "point": [
+        67,
+        67
+      ],
+      "layers": {},
+      "keys": [],
+      "t": 17,
+      "mode": "luma",
+      "rgba": [
+        0.67,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 4,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile blur_times #68",
+    "kind": "blur_times",
+    "args": {
+      "layer": {
+        "position": [
+          68,
+          -68
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 1020,
+        "stretch": 0
+      },
+      "point": [
+        68,
+        68
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": 18,
+      "mode": "luma",
+      "rgba": [
+        0.68,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 5,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile adjustment #69",
+    "kind": "adjustment",
+    "args": {
+      "layer": {
+        "position": [
+          69,
+          -69
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 1035,
+        "stretch": 0
+      },
+      "point": [
+        69,
+        69
+      ],
+      "layers": {},
+      "keys": [],
+      "t": 19,
+      "mode": "luma",
+      "rgba": [
+        0.69,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 6,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile draw_order #70",
+    "kind": "draw_order",
+    "args": {
+      "layer": {
+        "position": [
+          70,
+          -70
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 1050,
+        "stretch": 0
+      },
+      "point": [
+        70,
+        70
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": 20,
+      "mode": "luma",
+      "rgba": [
+        0.7,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 2,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile roving_times #71",
+    "kind": "roving_times",
+    "args": {
+      "layer": {
+        "position": [
+          71,
+          -71
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 1065,
+        "stretch": 0
+      },
+      "point": [
+        71,
+        71
+      ],
+      "layers": {},
+      "keys": [],
+      "t": 21,
+      "mode": "luma",
+      "rgba": [
+        0.71,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 3,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile map_point #72",
+    "kind": "map_point",
+    "args": {
+      "layer": {
+        "position": [
+          72,
+          -72
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 1080,
+        "stretch": 0
+      },
+      "point": [
+        72,
+        72
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": 22,
+      "mode": "luma",
+      "rgba": [
+        0.72,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 4,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile eval_keys #73",
+    "kind": "eval_keys",
+    "args": {
+      "layer": {
+        "position": [
+          73,
+          -73
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 1095,
+        "stretch": 0
+      },
+      "point": [
+        73,
+        73
+      ],
+      "layers": {},
+      "keys": [],
+      "t": 23,
+      "mode": "luma",
+      "rgba": [
+        0.73,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 5,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile eval_spatial #74",
+    "kind": "eval_spatial",
+    "args": {
+      "layer": {
+        "position": [
+          74,
+          -74
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 1110,
+        "stretch": 0
+      },
+      "point": [
+        74,
+        74
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": 24,
+      "mode": "luma",
+      "rgba": [
+        0.74,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 6,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile source_time #75",
+    "kind": "source_time",
+    "args": {
+      "layer": {
+        "position": [
+          75,
+          -75
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 1125,
+        "stretch": 0
+      },
+      "point": [
+        75,
+        75
+      ],
+      "layers": {},
+      "keys": [],
+      "t": 25,
+      "mode": "luma",
+      "rgba": [
+        0.75,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 2,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile matte #76",
+    "kind": "matte",
+    "args": {
+      "layer": {
+        "position": [
+          76,
+          -76
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 1140,
+        "stretch": 0
+      },
+      "point": [
+        76,
+        76
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": 26,
+      "mode": "luma",
+      "rgba": [
+        0.76,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 3,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile blur_times #77",
+    "kind": "blur_times",
+    "args": {
+      "layer": {
+        "position": [
+          77,
+          -77
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 1155,
+        "stretch": 0
+      },
+      "point": [
+        77,
+        77
+      ],
+      "layers": {},
+      "keys": [],
+      "t": 27,
+      "mode": "luma",
+      "rgba": [
+        0.77,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 4,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile adjustment #78",
+    "kind": "adjustment",
+    "args": {
+      "layer": {
+        "position": [
+          78,
+          -78
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 1170,
+        "stretch": 0
+      },
+      "point": [
+        78,
+        78
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": 28,
+      "mode": "luma",
+      "rgba": [
+        0.78,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 5,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile draw_order #79",
+    "kind": "draw_order",
+    "args": {
+      "layer": {
+        "position": [
+          79,
+          -79
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 1185,
+        "stretch": 0
+      },
+      "point": [
+        79,
+        79
+      ],
+      "layers": {},
+      "keys": [],
+      "t": 29,
+      "mode": "luma",
+      "rgba": [
+        0.79,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 6,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile roving_times #80",
+    "kind": "roving_times",
+    "args": {
+      "layer": {
+        "position": [
+          80,
+          -80
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 1200,
+        "stretch": 0
+      },
+      "point": [
+        80,
+        80
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": 30,
+      "mode": "luma",
+      "rgba": [
+        0.8,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 2,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile map_point #81",
+    "kind": "map_point",
+    "args": {
+      "layer": {
+        "position": [
+          81,
+          -81
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 1215,
+        "stretch": 0
+      },
+      "point": [
+        81,
+        81
+      ],
+      "layers": {},
+      "keys": [],
+      "t": 31,
+      "mode": "luma",
+      "rgba": [
+        0.81,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 3,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile eval_keys #82",
+    "kind": "eval_keys",
+    "args": {
+      "layer": {
+        "position": [
+          82,
+          -82
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 1230,
+        "stretch": 0
+      },
+      "point": [
+        82,
+        82
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": 32,
+      "mode": "luma",
+      "rgba": [
+        0.82,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 4,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile eval_spatial #83",
+    "kind": "eval_spatial",
+    "args": {
+      "layer": {
+        "position": [
+          83,
+          -83
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 1245,
+        "stretch": 0
+      },
+      "point": [
+        83,
+        83
+      ],
+      "layers": {},
+      "keys": [],
+      "t": 33,
+      "mode": "luma",
+      "rgba": [
+        0.83,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 5,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile source_time #84",
+    "kind": "source_time",
+    "args": {
+      "layer": {
+        "position": [
+          84,
+          -84
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 1260,
+        "stretch": 0
+      },
+      "point": [
+        84,
+        84
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": 34,
+      "mode": "luma",
+      "rgba": [
+        0.84,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 6,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile matte #85",
+    "kind": "matte",
+    "args": {
+      "layer": {
+        "position": [
+          85,
+          -85
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 1275,
+        "stretch": 0
+      },
+      "point": [
+        85,
+        85
+      ],
+      "layers": {},
+      "keys": [],
+      "t": 35,
+      "mode": "luma",
+      "rgba": [
+        0.85,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 2,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile blur_times #86",
+    "kind": "blur_times",
+    "args": {
+      "layer": {
+        "position": [
+          86,
+          -86
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 1290,
+        "stretch": 0
+      },
+      "point": [
+        86,
+        86
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": 36,
+      "mode": "luma",
+      "rgba": [
+        0.86,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 3,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile adjustment #87",
+    "kind": "adjustment",
+    "args": {
+      "layer": {
+        "position": [
+          87,
+          -87
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 1305,
+        "stretch": 0
+      },
+      "point": [
+        87,
+        87
+      ],
+      "layers": {},
+      "keys": [],
+      "t": 37,
+      "mode": "luma",
+      "rgba": [
+        0.87,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 4,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile draw_order #88",
+    "kind": "draw_order",
+    "args": {
+      "layer": {
+        "position": [
+          88,
+          -88
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 1320,
+        "stretch": 0
+      },
+      "point": [
+        88,
+        88
+      ],
+      "layers": {},
+      "keys": [
+        {
+          "t": 0,
+          "v": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "t": 38,
+      "mode": "luma",
+      "rgba": [
+        0.88,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 5,
+      "id": "missing"
+    }
+  },
+  {
+    "why": "hostile roving_times #89",
+    "kind": "roving_times",
+    "args": {
+      "layer": {
+        "position": [
+          89,
+          -89
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "anchor": [
+          0,
+          0
+        ],
+        "rotation": 1335,
+        "stretch": 0
+      },
+      "point": [
+        89,
+        89
+      ],
+      "layers": {},
+      "keys": [],
+      "t": 39,
+      "mode": "luma",
+      "rgba": [
+        0.89,
+        0,
+        0,
+        1
+      ],
+      "fps": 24,
+      "shutter_angle": 180,
+      "shutter_phase": -90,
+      "samples": 6,
+      "id": "missing"
+    }
+  }
+]

@@ -7,6 +7,8 @@ from model import EditError, clone_state, dumps_state, loads_state, normalize_st
 
 
 def apply_command(state, command):
+    if not isinstance(state, dict):
+        raise EditError("state must be an object")
     if not isinstance(command, dict) or "op" not in command:
         raise EditError("command needs op")
     op = command["op"]

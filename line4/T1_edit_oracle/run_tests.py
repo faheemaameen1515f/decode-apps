@@ -17,7 +17,7 @@ if TESTS not in sys.path:
 
 def main():
     loader = unittest.TestLoader()
-    suite = loader.discover(TESTS, pattern="test_*.py")
+    suite = loader.discover(ROOT, pattern="test_*.py")
     start = time.perf_counter()
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     elapsed = time.perf_counter() - start

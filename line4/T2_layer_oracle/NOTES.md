@@ -41,7 +41,7 @@ from blur import motion_blur_times
 
 ## Measured speed
 
-Replay of 500 cases: **0.0365 s** (about **0.073 ms** per case). Unit tests after the 3D path: **0.048 s**, 27 tests.
+Replay of 500 cases: **0.0365 s** (about **0.073 ms** per case). Pack-root tests: **0.044 s**, 27 tests. Hostile run: 100 inputs, 76 ok, 24 clean errors, 0 crashes.
 
 ## WHAT DOES NOT WORK
 
@@ -54,6 +54,7 @@ Replay of 500 cases: **0.0365 s** (about **0.073 ms** per case). Unit tests afte
 - Motion blur returns sample times only. It does not average pictures.
 - No masks, no parenting of opacity, no separate dimensions.
 - cases.json expected values were written by this same oracle. The hand tests are the independent check.
+- A NaN keyframe time is rejected as UNDEFINED. An empty matte sample is rejected.
 
 ## Example
 

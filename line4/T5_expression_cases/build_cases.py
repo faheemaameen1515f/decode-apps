@@ -17,7 +17,7 @@ SOURCE = "public After Effects expression language notes; random streams marked 
 
 def run_expr(expr, scene):
     try:
-        return Engine(scene).eval(expr), None
+        return Engine(scene).evaluate(expr), None
     except ExprError as exc:
         return None, exc.kind
 

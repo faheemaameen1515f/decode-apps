@@ -188,13 +188,81 @@ class Engine:
         self.seed = None
         self.rng_i = 0
 
-    def eval(self, text):
+    def _scale_pair(self, layer):
+        scale = layer.get("scale", [100, 100])
+        sx = float(scale[0])
+        sy = float(scale[1] if len(scale) > 1 else scale[0])
+        # AE scale is percent. A value of 1 means 1 percent only if the scene says so.
+        if layer.get("scale_unit") == "fraction":
+            return sx, sy
+        return sx / 100.0, sy / 100.0
+
+    def _apply_layer(self, layer, point):
+        ax, ay = layer.get("anchor", [0, 0])[:2]
+        px, py = layer.get("position", [0, 0])[:2]
+        sx, sy = self._scale_pair(layer)
+        rot = math.radians(float(layer.get("rotation", 0)))
+        x = (float(point[0]) - float(ax)) * sx
+        y = (float(point[1]) - float(ay)) * sy
+        # Positive rotation is clockwise, matching the compositor oracle.
+        xr = x * math.cos(rot) + y * math.sin(rot)
+        yr = -x * math.sin(rot) + y * math.cos(rot)
+        return [xr + float(px), yr + float(py)]
+
+    def _unapply_layer(self, layer, point):
+        ax, ay = layer.get("anchor", [0, 0])[:2]
+        px, py = layer.get("position", [0, 0])[:2]
+        sx, sy = self._scale_pair(layer)
+        if abs(sx) < 1e-15 or abs(sy) < 1e-15:
+            raise ExprError("ValueError", "UNDEFINED scale 0")
+        rot = math.radians(float(layer.get("rotation", 0)))
+        x = float(point[0]) - float(px)
+        y = float(point[1]) - float(py)
+        xr = x * math.cos(rot) - y * math.sin(rot)
+        yr = x * math.sin(rot) + y * math.cos(rot)
+        return [xr / sx + float(ax), yr / sy + float(ay)]
+
+    def _layer_chain(self):
+        layer = dict(self.scene.get("layer", {}))
+        layers = self.scene.get("layers", {})
+        chain = [layer]
+        seen = set()
+        parent_id = layer.get("parent")
+        while parent_id:
+            if parent_id in seen:
+                raise ExprError("ValueError", "parent cycle")
+            seen.add(parent_id)
+            if parent_id not in layers:
+                raise ExprError("ValueError", "missing parent")
+            parent = dict(layers[parent_id])
+            chain.append(parent)
+            parent_id = parent.get("parent")
+        return chain
+
+    def _to_comp(self, point):
+        p = [float(point[0]), float(point[1])]
+        for layer in self._layer_chain():
+            p = self._apply_layer(layer, p)
+        return p
+
+    def _from_comp(self, point):
+        p = [float(point[0]), float(point[1])]
+        for layer in reversed(self._layer_chain()):
+            p = self._unapply_layer(layer, p)
+        return p
+
+    def evaluate(self, text):
+        if text is None or str(text).strip() == "":
+            raise ExprError("SyntaxError", "empty expression")
         parts = [p.strip() for p in text.split(";") if p.strip()]
         value = None
         for part in parts:
             tree = Parser(tokenize(part)).parse()
             value = self.run(tree)
         return value
+
+    def eval(self, text):
+        return self.evaluate(text)
 
     def run(self, node):
         kind = node[0]
@@ -368,6 +436,8 @@ class Engine:
 
     def fn(self, name, args, bound=None):
         if name == "linear":
+            if len(args) < 5:
+                raise ExprError("TypeError", "linear needs 5 args")
             t, tmin, tmax, v1, v2 = args
             if tmax == tmin:
                 return v1
@@ -375,10 +445,14 @@ class Engine:
             u = max(0.0, min(1.0, u))
             return _lerp(v1, v2, u)
         if name in ("ease", "easeIn", "easeOut"):
+            if len(args) < 5:
+                raise ExprError("TypeError", "ease needs 5 args")
             t, tmin, tmax, v1, v2 = args
             u = 0 if tmax == tmin else (t - tmin) / (tmax - tmin)
             return _lerp(v1, v2, _ease_u(u, name))
         if name == "clamp":
+            if len(args) < 3:
+                raise ExprError("TypeError", "clamp needs 3 args")
             v, lo, hi = args
             if isinstance(v, list):
                 return [min(hi, max(lo, x)) for x in v]
@@ -441,23 +515,29 @@ class Engine:
             return self.value_at(t)
         if name == "key":
             keys = self.keys()
+            if not args:
+                raise ExprError("TypeError", "key needs an index")
             i = int(args[0]) - 1
             if i < 0 or i >= len(keys):
                 raise ExprError("IndexError", "key")
             return {"__type": "key", "t": keys[i]["t"], "v": keys[i]["v"]}
         if name == "nearestKey":
             keys = self.keys()
+            if not keys:
+                raise ExprError("IndexError", "nearestKey")
+            if not args:
+                raise ExprError("TypeError", "nearestKey needs a time")
             t = args[0]
             best = min(keys, key=lambda k: abs(k["t"] - t))
             return {"__type": "key", "t": best["t"], "v": best["v"]}
         if name == "toComp":
-            p = args[0]
-            pos = self.scene.get("layer", {}).get("position", [0, 0])
-            return [p[0] + pos[0], p[1] + pos[1]]
+            if not args:
+                raise ExprError("TypeError", "toComp needs a point")
+            return self._to_comp(args[0])
         if name == "fromComp":
-            p = args[0]
-            pos = self.scene.get("layer", {}).get("position", [0, 0])
-            return [p[0] - pos[0], p[1] - pos[1]]
+            if not args:
+                raise ExprError("TypeError", "fromComp needs a point")
+            return self._from_comp(args[0])
         if name == "sourceRectAtTime":
             src = self.scene.get("source", {"width": 100, "height": 50, "left": 0, "top": 0})
             return src

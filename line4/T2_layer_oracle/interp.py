@@ -75,6 +75,8 @@ def eval_keys(keys, t):
         raise ValueError("no keys")
     keys = sorted(keys, key=lambda k: float(k["t"]))
     t = float(t)
+    if t != t:
+        raise ValueError("UNDEFINED nan time")
     if t <= float(keys[0]["t"]):
         v = keys[0]["v"]
         return list(v) if isinstance(v, list) else float(v)

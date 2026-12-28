@@ -3,3 +3,4 @@ __pycache__/
 *.pyo
 .pytest_cache/
 T3_media_zoo/_generated/
+T7_ui_monkey/hostile_run.html

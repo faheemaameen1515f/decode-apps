@@ -31,7 +31,7 @@ Pictures are float arrays, usually HxWx4, values 0..1.
 
 ## Measured speed
 
-38 blends on 32x32: **0.0048 s**. Gaussian blur sigma 1.5 on 32x32: **0.0422 s**. Area scale 32 to 16: **0.0026 s**. Unit tests: **0.164 s**, 17 tests.
+38 blends on 32x32: **0.0048 s**. Gaussian blur sigma 1.5 on 32x32: **0.0422 s**. Area scale 32 to 16: **0.0026 s**. Pack-root tests: **0.029 s**, 18 tests. Hostile run: 100 inputs, 99 ok, 1 clean error, 0 crashes.
 
 ## WHAT DOES NOT WORK
 
@@ -43,6 +43,7 @@ Pictures are float arrays, usually HxWx4, values 0..1.
 - Half-pixel detection only checks a 1-pixel box average on X.
 - Blur and scale are Python loops. They are slow on large pictures.
 - No 16-bit integer path. Everything is float.
+- A picture with NaN or Inf is rejected by blend. The comparer reports `nan`.
 
 ## Example
 

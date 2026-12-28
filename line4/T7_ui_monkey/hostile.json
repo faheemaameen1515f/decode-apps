@@ -1,0 +1,751 @@
+[
+  {
+    "why": "empty forbidden",
+    "seed": 1,
+    "steps": 0,
+    "forbidden": []
+  },
+  {
+    "why": "zero steps",
+    "seed": 0,
+    "steps": 0,
+    "forbidden": [
+      "forbid"
+    ]
+  },
+  {
+    "why": "negative steps",
+    "seed": 2,
+    "steps": -5,
+    "forbidden": []
+  },
+  {
+    "why": "huge steps capped",
+    "seed": 3,
+    "steps": 100000,
+    "forbidden": [
+      "forbid"
+    ]
+  },
+  {
+    "why": "hindi forbidden",
+    "seed": 4,
+    "steps": 5,
+    "forbidden": [
+      "नमस्ते"
+    ]
+  },
+  {
+    "why": "emoji forbidden",
+    "seed": 5,
+    "steps": 5,
+    "forbidden": [
+      "🎬"
+    ]
+  },
+  {
+    "why": "seed sweep #0",
+    "seed": 0,
+    "steps": 0,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #1",
+    "seed": 1,
+    "steps": 1,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #2",
+    "seed": 2,
+    "steps": 2,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #3",
+    "seed": 3,
+    "steps": 3,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #4",
+    "seed": 4,
+    "steps": 4,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #5",
+    "seed": 5,
+    "steps": 5,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #6",
+    "seed": 6,
+    "steps": 6,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #7",
+    "seed": 7,
+    "steps": 7,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #8",
+    "seed": 8,
+    "steps": 8,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #9",
+    "seed": 9,
+    "steps": 9,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #10",
+    "seed": 10,
+    "steps": 10,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #11",
+    "seed": 11,
+    "steps": 11,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #12",
+    "seed": 12,
+    "steps": 0,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #13",
+    "seed": 13,
+    "steps": 1,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #14",
+    "seed": 14,
+    "steps": 2,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #15",
+    "seed": 15,
+    "steps": 3,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #16",
+    "seed": 16,
+    "steps": 4,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #17",
+    "seed": 17,
+    "steps": 5,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #18",
+    "seed": 18,
+    "steps": 6,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #19",
+    "seed": 19,
+    "steps": 7,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #20",
+    "seed": 20,
+    "steps": 8,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #21",
+    "seed": 21,
+    "steps": 9,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #22",
+    "seed": 22,
+    "steps": 10,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #23",
+    "seed": 23,
+    "steps": 11,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #24",
+    "seed": 24,
+    "steps": 0,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #25",
+    "seed": 25,
+    "steps": 1,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #26",
+    "seed": 26,
+    "steps": 2,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #27",
+    "seed": 27,
+    "steps": 3,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #28",
+    "seed": 28,
+    "steps": 4,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #29",
+    "seed": 29,
+    "steps": 5,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #30",
+    "seed": 30,
+    "steps": 6,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #31",
+    "seed": 31,
+    "steps": 7,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #32",
+    "seed": 32,
+    "steps": 8,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #33",
+    "seed": 33,
+    "steps": 9,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #34",
+    "seed": 34,
+    "steps": 10,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #35",
+    "seed": 35,
+    "steps": 11,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #36",
+    "seed": 36,
+    "steps": 0,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #37",
+    "seed": 37,
+    "steps": 1,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #38",
+    "seed": 38,
+    "steps": 2,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #39",
+    "seed": 39,
+    "steps": 3,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #40",
+    "seed": 40,
+    "steps": 4,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #41",
+    "seed": 41,
+    "steps": 5,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #42",
+    "seed": 42,
+    "steps": 6,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #43",
+    "seed": 43,
+    "steps": 7,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #44",
+    "seed": 44,
+    "steps": 8,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #45",
+    "seed": 45,
+    "steps": 9,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #46",
+    "seed": 46,
+    "steps": 10,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #47",
+    "seed": 47,
+    "steps": 11,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #48",
+    "seed": 48,
+    "steps": 0,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #49",
+    "seed": 49,
+    "steps": 1,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #50",
+    "seed": 50,
+    "steps": 2,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #51",
+    "seed": 51,
+    "steps": 3,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #52",
+    "seed": 52,
+    "steps": 4,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #53",
+    "seed": 53,
+    "steps": 5,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #54",
+    "seed": 54,
+    "steps": 6,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #55",
+    "seed": 55,
+    "steps": 7,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #56",
+    "seed": 56,
+    "steps": 8,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #57",
+    "seed": 57,
+    "steps": 9,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #58",
+    "seed": 58,
+    "steps": 10,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #59",
+    "seed": 59,
+    "steps": 11,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #60",
+    "seed": 60,
+    "steps": 0,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #61",
+    "seed": 61,
+    "steps": 1,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #62",
+    "seed": 62,
+    "steps": 2,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #63",
+    "seed": 63,
+    "steps": 3,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #64",
+    "seed": 64,
+    "steps": 4,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #65",
+    "seed": 65,
+    "steps": 5,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #66",
+    "seed": 66,
+    "steps": 6,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #67",
+    "seed": 67,
+    "steps": 7,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #68",
+    "seed": 68,
+    "steps": 8,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #69",
+    "seed": 69,
+    "steps": 9,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #70",
+    "seed": 70,
+    "steps": 10,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #71",
+    "seed": 71,
+    "steps": 11,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #72",
+    "seed": 72,
+    "steps": 0,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #73",
+    "seed": 73,
+    "steps": 1,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #74",
+    "seed": 74,
+    "steps": 2,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #75",
+    "seed": 75,
+    "steps": 3,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #76",
+    "seed": 76,
+    "steps": 4,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #77",
+    "seed": 77,
+    "steps": 5,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #78",
+    "seed": 78,
+    "steps": 6,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #79",
+    "seed": 79,
+    "steps": 7,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #80",
+    "seed": 80,
+    "steps": 8,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #81",
+    "seed": 81,
+    "steps": 9,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #82",
+    "seed": 82,
+    "steps": 10,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #83",
+    "seed": 83,
+    "steps": 11,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #84",
+    "seed": 84,
+    "steps": 0,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #85",
+    "seed": 85,
+    "steps": 1,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #86",
+    "seed": 86,
+    "steps": 2,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #87",
+    "seed": 87,
+    "steps": 3,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #88",
+    "seed": 88,
+    "steps": 4,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #89",
+    "seed": 89,
+    "steps": 5,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #90",
+    "seed": 90,
+    "steps": 6,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #91",
+    "seed": 91,
+    "steps": 7,
+    "forbidden": []
+  },
+  {
+    "why": "seed sweep #92",
+    "seed": 92,
+    "steps": 8,
+    "forbidden": [
+      "forbid",
+      "Forbidden"
+    ]
+  },
+  {
+    "why": "seed sweep #93",
+    "seed": 93,
+    "steps": 9,
+    "forbidden": []
+  }
+]

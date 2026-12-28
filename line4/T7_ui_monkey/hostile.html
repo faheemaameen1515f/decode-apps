@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Hostile monkey</title>
+</head>
+<body>
+  <button id="ok">Works</button>
+  <button id="forbid">Forbidden</button>
+  <input id="field" value="">
+  <p>नमस्ते 🎬</p>
+  <pre id="report"></pre>
+  <script src="monkey.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      var rows = window.HOSTILE_ROWS || [];
+      var out = [];
+      for (var i = 0; i < rows.length; i++) {
+        var row = rows[i];
+        try {
+          var report = runMonkey({seed: row.seed, steps: row.steps, forbidden: row.forbidden});
+          out.push({i: i, ok: true, findings: report.findings.length, replay: report.replay.length});
+        } catch (e) {
+          out.push({i: i, ok: false, error: String(e && e.message ? e.message : e)});
+        }
+      }
+      document.getElementById("report").textContent = JSON.stringify({count: out.length, rows: out});
+    });
+  </script>
+</body>
+</html>

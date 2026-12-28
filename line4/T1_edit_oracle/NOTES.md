@@ -6,7 +6,9 @@ Reference timeline for finding mistakes in the editor. Pure Python. Times are ex
 
 ```text
 cd T1_edit_oracle
+python test_hard_cases.py
 python run_tests.py
+python run_hostile.py
 python build_cases.py
 ```
 
@@ -71,7 +73,7 @@ Where public editor docs do not fix a choice, the case is rejected as UNDEFINED 
 
 ## Measured speed
 
-On this machine (Windows, Python 3.12.10): replay of all 600 cases plus checker took **0.1959 s** (about **0.327 ms** per case). Full unit test run after the transition and nest fix: **0.387 s**, 71 tests.
+On this machine (Windows, Python 3.12.10): replay of all 600 cases plus checker took **0.1959 s** (about **0.327 ms** per case). Pack-root tests: **0.380 s**, 71 tests. Hostile run: 100 inputs, 9 ok, 91 clean errors, 0 crashes.
 
 ## WHAT DOES NOT WORK
 
@@ -84,6 +86,7 @@ On this machine (Windows, Python 3.12.10): replay of all 600 cases plus checker 
 - Audio sample alignment is not modelled. Time is continuous fractions, not samples.
 - Multi-camera, merged clips, and nested-sequence playback are not modelled. Nest only stores inner clips and a duration.
 - This machine has Python 3.12, not 3.13. The code uses only the standard library.
+- Hostile inputs that are empty, null, NaN text, or missing clip fields are rejected. They are not repaired into a guessed edit.
 
 ## Example
 

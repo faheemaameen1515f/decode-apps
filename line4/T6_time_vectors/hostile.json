@@ -1,0 +1,599 @@
+[
+  {
+    "why": "empty tc",
+    "kind": "tc_to_frame",
+    "tc": "",
+    "rate": "24"
+  },
+  {
+    "why": "bad tc",
+    "kind": "tc_to_frame",
+    "tc": "xx",
+    "rate": "24"
+  },
+  {
+    "why": "negative frame",
+    "kind": "frame_to_tc",
+    "frame": -1,
+    "rate": "24"
+  },
+  {
+    "why": "3 hours",
+    "kind": "frame_to_tc",
+    "frame": 259200,
+    "rate": "24"
+  },
+  {
+    "why": "24h wrap",
+    "kind": "frame_to_tc",
+    "frame": 2073600,
+    "rate": "24"
+  },
+  {
+    "why": "empty srt",
+    "kind": "parse_srt",
+    "text": ""
+  },
+  {
+    "why": "hindi srt",
+    "kind": "parse_srt",
+    "text": "1\n00:00:00,000 --> 00:00:01,000\nनमस्ते 🎬\n"
+  },
+  {
+    "why": "feet zero",
+    "kind": "feet",
+    "frame": 10,
+    "fpf": 0
+  },
+  {
+    "why": "df landmark",
+    "kind": "frame_to_tc",
+    "frame": 1800,
+    "rate": "29.97df"
+  },
+  {
+    "why": "one word vtt",
+    "kind": "parse_vtt",
+    "text": "hello"
+  },
+  {
+    "why": "rate sweep #0",
+    "kind": "frame_to_tc",
+    "frame": -10,
+    "rate": "23.976"
+  },
+  {
+    "why": "rate sweep #1",
+    "kind": "frame_to_tc",
+    "frame": 87,
+    "rate": "24"
+  },
+  {
+    "why": "rate sweep #2",
+    "kind": "frame_to_tc",
+    "frame": 184,
+    "rate": "25"
+  },
+  {
+    "why": "rate sweep #3",
+    "kind": "frame_to_tc",
+    "frame": 281,
+    "rate": "29.97nd"
+  },
+  {
+    "why": "rate sweep #4",
+    "kind": "frame_to_tc",
+    "frame": 378,
+    "rate": "29.97df"
+  },
+  {
+    "why": "rate sweep #5",
+    "kind": "frame_to_tc",
+    "frame": 475,
+    "rate": "30"
+  },
+  {
+    "why": "rate sweep #6",
+    "kind": "frame_to_tc",
+    "frame": 572,
+    "rate": "50"
+  },
+  {
+    "why": "rate sweep #7",
+    "kind": "frame_to_tc",
+    "frame": 669,
+    "rate": "59.94nd"
+  },
+  {
+    "why": "rate sweep #8",
+    "kind": "frame_to_tc",
+    "frame": 766,
+    "rate": "59.94df"
+  },
+  {
+    "why": "rate sweep #9",
+    "kind": "frame_to_tc",
+    "frame": 863,
+    "rate": "60"
+  },
+  {
+    "why": "rate sweep #10",
+    "kind": "frame_to_tc",
+    "frame": 960,
+    "rate": "23.976"
+  },
+  {
+    "why": "rate sweep #11",
+    "kind": "frame_to_tc",
+    "frame": 1057,
+    "rate": "24"
+  },
+  {
+    "why": "rate sweep #12",
+    "kind": "frame_to_tc",
+    "frame": 1154,
+    "rate": "25"
+  },
+  {
+    "why": "rate sweep #13",
+    "kind": "frame_to_tc",
+    "frame": 1251,
+    "rate": "29.97nd"
+  },
+  {
+    "why": "rate sweep #14",
+    "kind": "frame_to_tc",
+    "frame": 1348,
+    "rate": "29.97df"
+  },
+  {
+    "why": "rate sweep #15",
+    "kind": "frame_to_tc",
+    "frame": 1445,
+    "rate": "30"
+  },
+  {
+    "why": "rate sweep #16",
+    "kind": "frame_to_tc",
+    "frame": 1542,
+    "rate": "50"
+  },
+  {
+    "why": "rate sweep #17",
+    "kind": "frame_to_tc",
+    "frame": 1639,
+    "rate": "59.94nd"
+  },
+  {
+    "why": "rate sweep #18",
+    "kind": "frame_to_tc",
+    "frame": 1736,
+    "rate": "59.94df"
+  },
+  {
+    "why": "rate sweep #19",
+    "kind": "frame_to_tc",
+    "frame": 1833,
+    "rate": "60"
+  },
+  {
+    "why": "rate sweep #20",
+    "kind": "frame_to_tc",
+    "frame": 1930,
+    "rate": "23.976"
+  },
+  {
+    "why": "rate sweep #21",
+    "kind": "frame_to_tc",
+    "frame": 2027,
+    "rate": "24"
+  },
+  {
+    "why": "rate sweep #22",
+    "kind": "frame_to_tc",
+    "frame": 2124,
+    "rate": "25"
+  },
+  {
+    "why": "rate sweep #23",
+    "kind": "frame_to_tc",
+    "frame": 2221,
+    "rate": "29.97nd"
+  },
+  {
+    "why": "rate sweep #24",
+    "kind": "frame_to_tc",
+    "frame": 2318,
+    "rate": "29.97df"
+  },
+  {
+    "why": "rate sweep #25",
+    "kind": "frame_to_tc",
+    "frame": 2415,
+    "rate": "30"
+  },
+  {
+    "why": "rate sweep #26",
+    "kind": "frame_to_tc",
+    "frame": 2512,
+    "rate": "50"
+  },
+  {
+    "why": "rate sweep #27",
+    "kind": "frame_to_tc",
+    "frame": 2609,
+    "rate": "59.94nd"
+  },
+  {
+    "why": "rate sweep #28",
+    "kind": "frame_to_tc",
+    "frame": 2706,
+    "rate": "59.94df"
+  },
+  {
+    "why": "rate sweep #29",
+    "kind": "frame_to_tc",
+    "frame": 2803,
+    "rate": "60"
+  },
+  {
+    "why": "rate sweep #30",
+    "kind": "frame_to_tc",
+    "frame": 2900,
+    "rate": "23.976"
+  },
+  {
+    "why": "rate sweep #31",
+    "kind": "frame_to_tc",
+    "frame": 2997,
+    "rate": "24"
+  },
+  {
+    "why": "rate sweep #32",
+    "kind": "frame_to_tc",
+    "frame": 3094,
+    "rate": "25"
+  },
+  {
+    "why": "rate sweep #33",
+    "kind": "frame_to_tc",
+    "frame": 3191,
+    "rate": "29.97nd"
+  },
+  {
+    "why": "rate sweep #34",
+    "kind": "frame_to_tc",
+    "frame": 3288,
+    "rate": "29.97df"
+  },
+  {
+    "why": "rate sweep #35",
+    "kind": "frame_to_tc",
+    "frame": 3385,
+    "rate": "30"
+  },
+  {
+    "why": "rate sweep #36",
+    "kind": "frame_to_tc",
+    "frame": 3482,
+    "rate": "50"
+  },
+  {
+    "why": "rate sweep #37",
+    "kind": "frame_to_tc",
+    "frame": 3579,
+    "rate": "59.94nd"
+  },
+  {
+    "why": "rate sweep #38",
+    "kind": "frame_to_tc",
+    "frame": 3676,
+    "rate": "59.94df"
+  },
+  {
+    "why": "rate sweep #39",
+    "kind": "frame_to_tc",
+    "frame": 3773,
+    "rate": "60"
+  },
+  {
+    "why": "rate sweep #40",
+    "kind": "frame_to_tc",
+    "frame": 3870,
+    "rate": "23.976"
+  },
+  {
+    "why": "rate sweep #41",
+    "kind": "frame_to_tc",
+    "frame": 3967,
+    "rate": "24"
+  },
+  {
+    "why": "rate sweep #42",
+    "kind": "frame_to_tc",
+    "frame": 4064,
+    "rate": "25"
+  },
+  {
+    "why": "rate sweep #43",
+    "kind": "frame_to_tc",
+    "frame": 4161,
+    "rate": "29.97nd"
+  },
+  {
+    "why": "rate sweep #44",
+    "kind": "frame_to_tc",
+    "frame": 4258,
+    "rate": "29.97df"
+  },
+  {
+    "why": "rate sweep #45",
+    "kind": "frame_to_tc",
+    "frame": 4355,
+    "rate": "30"
+  },
+  {
+    "why": "rate sweep #46",
+    "kind": "frame_to_tc",
+    "frame": 4452,
+    "rate": "50"
+  },
+  {
+    "why": "rate sweep #47",
+    "kind": "frame_to_tc",
+    "frame": 4549,
+    "rate": "59.94nd"
+  },
+  {
+    "why": "rate sweep #48",
+    "kind": "frame_to_tc",
+    "frame": 4646,
+    "rate": "59.94df"
+  },
+  {
+    "why": "rate sweep #49",
+    "kind": "frame_to_tc",
+    "frame": 4743,
+    "rate": "60"
+  },
+  {
+    "why": "rate sweep #50",
+    "kind": "frame_to_tc",
+    "frame": 4840,
+    "rate": "23.976"
+  },
+  {
+    "why": "rate sweep #51",
+    "kind": "frame_to_tc",
+    "frame": 4937,
+    "rate": "24"
+  },
+  {
+    "why": "rate sweep #52",
+    "kind": "frame_to_tc",
+    "frame": 5034,
+    "rate": "25"
+  },
+  {
+    "why": "rate sweep #53",
+    "kind": "frame_to_tc",
+    "frame": 5131,
+    "rate": "29.97nd"
+  },
+  {
+    "why": "rate sweep #54",
+    "kind": "frame_to_tc",
+    "frame": 5228,
+    "rate": "29.97df"
+  },
+  {
+    "why": "rate sweep #55",
+    "kind": "frame_to_tc",
+    "frame": 5325,
+    "rate": "30"
+  },
+  {
+    "why": "rate sweep #56",
+    "kind": "frame_to_tc",
+    "frame": 5422,
+    "rate": "50"
+  },
+  {
+    "why": "rate sweep #57",
+    "kind": "frame_to_tc",
+    "frame": 5519,
+    "rate": "59.94nd"
+  },
+  {
+    "why": "rate sweep #58",
+    "kind": "frame_to_tc",
+    "frame": 5616,
+    "rate": "59.94df"
+  },
+  {
+    "why": "rate sweep #59",
+    "kind": "frame_to_tc",
+    "frame": 5713,
+    "rate": "60"
+  },
+  {
+    "why": "rate sweep #60",
+    "kind": "frame_to_tc",
+    "frame": 5810,
+    "rate": "23.976"
+  },
+  {
+    "why": "rate sweep #61",
+    "kind": "frame_to_tc",
+    "frame": 5907,
+    "rate": "24"
+  },
+  {
+    "why": "rate sweep #62",
+    "kind": "frame_to_tc",
+    "frame": 6004,
+    "rate": "25"
+  },
+  {
+    "why": "rate sweep #63",
+    "kind": "frame_to_tc",
+    "frame": 6101,
+    "rate": "29.97nd"
+  },
+  {
+    "why": "rate sweep #64",
+    "kind": "frame_to_tc",
+    "frame": 6198,
+    "rate": "29.97df"
+  },
+  {
+    "why": "rate sweep #65",
+    "kind": "frame_to_tc",
+    "frame": 6295,
+    "rate": "30"
+  },
+  {
+    "why": "rate sweep #66",
+    "kind": "frame_to_tc",
+    "frame": 6392,
+    "rate": "50"
+  },
+  {
+    "why": "rate sweep #67",
+    "kind": "frame_to_tc",
+    "frame": 6489,
+    "rate": "59.94nd"
+  },
+  {
+    "why": "rate sweep #68",
+    "kind": "frame_to_tc",
+    "frame": 6586,
+    "rate": "59.94df"
+  },
+  {
+    "why": "rate sweep #69",
+    "kind": "frame_to_tc",
+    "frame": 6683,
+    "rate": "60"
+  },
+  {
+    "why": "rate sweep #70",
+    "kind": "frame_to_tc",
+    "frame": 6780,
+    "rate": "23.976"
+  },
+  {
+    "why": "rate sweep #71",
+    "kind": "frame_to_tc",
+    "frame": 6877,
+    "rate": "24"
+  },
+  {
+    "why": "rate sweep #72",
+    "kind": "frame_to_tc",
+    "frame": 6974,
+    "rate": "25"
+  },
+  {
+    "why": "rate sweep #73",
+    "kind": "frame_to_tc",
+    "frame": 7071,
+    "rate": "29.97nd"
+  },
+  {
+    "why": "rate sweep #74",
+    "kind": "frame_to_tc",
+    "frame": 7168,
+    "rate": "29.97df"
+  },
+  {
+    "why": "rate sweep #75",
+    "kind": "frame_to_tc",
+    "frame": 7265,
+    "rate": "30"
+  },
+  {
+    "why": "rate sweep #76",
+    "kind": "frame_to_tc",
+    "frame": 7362,
+    "rate": "50"
+  },
+  {
+    "why": "rate sweep #77",
+    "kind": "frame_to_tc",
+    "frame": 7459,
+    "rate": "59.94nd"
+  },
+  {
+    "why": "rate sweep #78",
+    "kind": "frame_to_tc",
+    "frame": 7556,
+    "rate": "59.94df"
+  },
+  {
+    "why": "rate sweep #79",
+    "kind": "frame_to_tc",
+    "frame": 7653,
+    "rate": "60"
+  },
+  {
+    "why": "rate sweep #80",
+    "kind": "frame_to_tc",
+    "frame": 7750,
+    "rate": "23.976"
+  },
+  {
+    "why": "rate sweep #81",
+    "kind": "frame_to_tc",
+    "frame": 7847,
+    "rate": "24"
+  },
+  {
+    "why": "rate sweep #82",
+    "kind": "frame_to_tc",
+    "frame": 7944,
+    "rate": "25"
+  },
+  {
+    "why": "rate sweep #83",
+    "kind": "frame_to_tc",
+    "frame": 8041,
+    "rate": "29.97nd"
+  },
+  {
+    "why": "rate sweep #84",
+    "kind": "frame_to_tc",
+    "frame": 8138,
+    "rate": "29.97df"
+  },
+  {
+    "why": "rate sweep #85",
+    "kind": "frame_to_tc",
+    "frame": 8235,
+    "rate": "30"
+  },
+  {
+    "why": "rate sweep #86",
+    "kind": "frame_to_tc",
+    "frame": 8332,
+    "rate": "50"
+  },
+  {
+    "why": "rate sweep #87",
+    "kind": "frame_to_tc",
+    "frame": 8429,
+    "rate": "59.94nd"
+  },
+  {
+    "why": "rate sweep #88",
+    "kind": "frame_to_tc",
+    "frame": 8526,
+    "rate": "59.94df"
+  },
+  {
+    "why": "rate sweep #89",
+    "kind": "frame_to_tc",
+    "frame": 8623,
+    "rate": "60"
+  }
+]

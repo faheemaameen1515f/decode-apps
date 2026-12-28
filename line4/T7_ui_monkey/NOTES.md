@@ -14,7 +14,9 @@ Demo:
 
 ```text
 python T7_ui_monkey/run_demo.py
-python T7_ui_monkey/run_tests.py
+python T7_ui_monkey/test_hard_cases.py
+node T7_ui_monkey/test.js
+python T7_ui_monkey/run_hostile.py
 ```
 
 The demo needs local Edge at `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`.
@@ -31,11 +33,13 @@ The demo needs local Edge at `C:\Program Files (x86)\Microsoft\Edge\Application\
 
 ## Measured speed
 
-Headless Edge demo run: **1.392 s**. Planted mistakes found: **25 of 25**.
+Headless Edge demo run: **1.514 s**. Planted mistakes found: **25 of 25**. Node test: 7 checks. Hostile run: 100 option sets, 0 crashes.
 
 ## WHAT DOES NOT WORK
 
 - The demo counts a planted bug when a finding carries `data-bug`. A real app without those marks still gets findings, but the count is by kind, not by planted id.
+- A click that leaves the page snapshot unchanged is reported as does_nothing, even without a planted mark.
+- Steps above 500 are capped so a huge hostile step count cannot hang the page.
 - Throw handlers are also marked with `data-throw` so the scan can tag the button. Window error text is recorded too.
 - Overlap uses bounding boxes. Nested text can look like overlap if the parent is also counted; parents that contain children are skipped.
 - Headless dump needs a tall window or low overlaps are treated as not visible.

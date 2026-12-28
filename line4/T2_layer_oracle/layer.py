@@ -95,7 +95,10 @@ def nested_point(nested, child_id, point, precomp_layer, parent_layers):
 
 
 def track_matte_factor(kind, rgba):
-    r, g, b, a = [float(x) for x in rgba]
+    vals = [float(x) for x in rgba]
+    if len(vals) != 4:
+        raise ValueError("matte needs rgba")
+    r, g, b, a = vals
     if kind == "alpha":
         return a
     if kind == "alpha_inv":

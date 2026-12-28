@@ -44,7 +44,13 @@
   }
 
   function snapshot(doc) {
-    return doc.body ? doc.body.innerHTML.length + ":" + (doc.activeElement && doc.activeElement.id) : "";
+    if (!doc.body) return "";
+    var bits = [String(doc.body.innerHTML.length), String(doc.activeElement && doc.activeElement.id)];
+    var fields = doc.querySelectorAll("input, textarea, select");
+    for (var i = 0; i < fields.length; i++) {
+      bits.push(String(fields[i].value || ""));
+    }
+    return bits.join(":");
   }
 
   function textNodes(doc) {
@@ -91,6 +97,8 @@
     var doc = opts.document || root.document;
     var seed = opts.seed == null ? 1 : opts.seed;
     var steps = opts.steps == null ? 80 : opts.steps;
+    if (steps !== steps || steps < 0) steps = 0;
+    if (steps > 500) steps = 500;
     var forbid = opts.forbidden || [];
     var rand = mulberry32(seed);
     var findings = [];
@@ -165,10 +173,10 @@
         root.location.href = startUrl;
       }
       var after = snapshot(doc);
-      if (action === "click" && after === before && el.getAttribute("data-noop") === "1") {
+      if (action === "click" && after === before) {
         findings.push({kind: "does_nothing", bug: el.getAttribute("data-bug"), id: el.id || ""});
       }
-      if (beforeFocus && beforeFocus !== doc.body && doc.activeElement === doc.body && el.getAttribute("data-blur") === "1") {
+      if (beforeFocus && beforeFocus !== doc.body && doc.activeElement === doc.body) {
         findings.push({kind: "lost_focus", bug: el.getAttribute("data-bug")});
       }
       if (el.getAttribute("data-bug") && (el.getAttribute("data-throw") === "1" || el.getAttribute("data-slow") === "1")) {
@@ -199,10 +207,12 @@
       if (c.getAttribute("data-throw") === "1") {
         findings.push({kind: "error", bug: c.getAttribute("data-bug"), message: "throw handler"});
       }
-      if (c.getAttribute("data-noop") === "1" && snapshot(doc) === before2) {
+      if (snapshot(doc) === before2) {
         findings.push({kind: "does_nothing", bug: c.getAttribute("data-bug"), id: c.id || ""});
       }
-      if (c.getAttribute("data-blur") === "1" && doc.activeElement === doc.body) {
+      if (doc.activeElement === doc.body && c.getAttribute("data-blur") === "1") {
+        findings.push({kind: "lost_focus", bug: c.getAttribute("data-bug")});
+      } else if (beforeFocus === c && doc.activeElement === doc.body) {
         findings.push({kind: "lost_focus", bug: c.getAttribute("data-bug")});
       }
       replay.push({step: "scan", action: "click", id: c.id || "", tag: c.tagName});

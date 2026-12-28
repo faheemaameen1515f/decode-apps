@@ -14,7 +14,7 @@ if ROOT not in sys.path:
 
 
 def main():
-    suite = unittest.TestLoader().discover(TESTS, pattern="test_*.py")
+    suite = unittest.TestLoader().discover(ROOT, pattern="test_*.py")
     start = time.perf_counter()
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     print("elapsed_seconds", round(time.perf_counter() - start, 4))

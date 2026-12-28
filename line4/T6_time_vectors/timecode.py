@@ -68,12 +68,16 @@ def frame_to_tc(frame, rate_name):
 
 def tc_to_frame(tc, rate_name):
     real, nominal, drop = RATES[rate_name]
+    if not isinstance(tc, str):
+        raise ValueError("timecode must be text")
     tc = tc.strip()
-    if drop:
-        parts = tc.replace(";", ":").split(":")
-    else:
-        parts = tc.replace(";", ":").split(":")
-    hh, mm, ss, ff = [int(x) for x in parts]
+    parts = tc.replace(";", ":").split(":")
+    if len(parts) != 4:
+        raise ValueError("timecode needs hh:mm:ss:ff")
+    try:
+        hh, mm, ss, ff = [int(x) for x in parts]
+    except ValueError:
+        raise ValueError("timecode has a bad field")
     if not drop:
         return ((hh * 3600 + mm * 60 + ss) * nominal) + ff
     drop_n = 2 if nominal == 30 else 4
@@ -115,6 +119,9 @@ def frame_to_tick(frame, rate_name, ticks_per_second):
 
 def feet_frames(frame, frames_per_foot=16):
     frame = int(frame)
+    frames_per_foot = int(frames_per_foot)
+    if frames_per_foot <= 0:
+        raise ValueError("frames per foot must be positive")
     return frame // frames_per_foot, frame % frames_per_foot
 
 

@@ -24,7 +24,7 @@ Each file lives in `<name>.d/` with `expected.json`. After the file is written, 
 
 ## Measured speed
 
-Full zoo of **150** files: **11.629 s** on this machine with the local ffmpeg. Unit tests after the ffprobe fields: **0.610 s**, 7 tests. Barcode read-back on compressed files returned the drawn frame numbers (0, 5, 2, 1).
+Full zoo of **150** files: **11.629 s** on this machine with the local ffmpeg. Pack-root tests: **0.633 s**, 8 tests. Hostile run: 100 inputs, 98 ok, 2 clean errors, 0 crashes. Barcode read-back on compressed files returned the drawn frame numbers (0, 5, 2, 1).
 
 ## WHAT DOES NOT WORK
 

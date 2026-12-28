@@ -1,4 +1,4 @@
-"""Hard-case tests for the media zoo."""
+"""Hard-case tests for the media zoo. Standard library only."""
 
 from __future__ import annotations
 
@@ -7,15 +7,12 @@ import os
 import sys
 import tempfile
 import unittest
-import wave
 
-import numpy as np
-
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+ROOT = os.path.dirname(os.path.abspath(__file__))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from barcode import draw_barcode, make_picture, read_barcode
+from barcode import blank_picture, make_picture, read_barcode
 from beep import find_beeps, write_wav
 from catalog import catalog
 from make_zoo import build_one
@@ -31,7 +28,7 @@ class TestBarcodeBeep(unittest.TestCase):
             self.assertEqual(read_barcode(img), n)
 
     def test_blank_not_valid(self):
-        img = np.zeros((90, 160, 3), dtype=np.uint8)
+        img = blank_picture(160, 90)
         self.assertIsNone(read_barcode(img))
 
     def test_beep_found(self):
@@ -43,7 +40,7 @@ class TestBarcodeBeep(unittest.TestCase):
         self.assertTrue(any(abs(t - 1.0) < 0.05 for t in times))
 
     def test_silence_no_beep(self):
-        samples = np.zeros(48000, dtype=np.float64)
+        samples = [0.0] * 48000
         self.assertEqual(find_beeps(samples, 48000), [])
 
 
@@ -97,6 +94,11 @@ class TestCatalogAndBuild(unittest.TestCase):
         with open(os.path.join(out, "silent.mp4.d", "expected.json"), encoding="utf-8") as fh:
             exp = json.load(fh)
         self.assertEqual(exp.get("audio_streams"), 0)
+
+    def test_hostile_count(self):
+        with open(os.path.join(ROOT, "hostile.json"), encoding="utf-8") as fh:
+            rows = json.load(fh)
+        self.assertEqual(len(rows), 100)
 
 
 if __name__ == "__main__":

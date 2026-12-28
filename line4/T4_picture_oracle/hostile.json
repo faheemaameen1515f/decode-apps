@@ -1,0 +1,798 @@
+[
+  {
+    "why": "empty picture",
+    "kind": "blend",
+    "h": 0,
+    "w": 0,
+    "mode": "normal",
+    "fill": 0.5
+  },
+  {
+    "why": "one pixel",
+    "kind": "blend",
+    "h": 1,
+    "w": 1,
+    "mode": "multiply",
+    "fill": 0.5
+  },
+  {
+    "why": "nan picture",
+    "kind": "blend_nan",
+    "h": 2,
+    "w": 2,
+    "mode": "normal"
+  },
+  {
+    "why": "negative fill",
+    "kind": "blend",
+    "h": 2,
+    "w": 2,
+    "mode": "screen",
+    "fill": -1
+  },
+  {
+    "why": "scale to zero",
+    "kind": "scale",
+    "h": 2,
+    "w": 2,
+    "nw": 0,
+    "nh": 0
+  },
+  {
+    "why": "blur empty",
+    "kind": "blur",
+    "h": 0,
+    "w": 0,
+    "sigma": 1.0
+  },
+  {
+    "why": "compare size",
+    "kind": "compare",
+    "h": 1,
+    "w": 1,
+    "h2": 2,
+    "w2": 2
+  },
+  {
+    "why": "compare nan",
+    "kind": "compare_nan",
+    "h": 2,
+    "w": 2
+  },
+  {
+    "why": "blend normal #0",
+    "kind": "blend",
+    "h": 1,
+    "w": 1,
+    "mode": "normal",
+    "fill": 0.0
+  },
+  {
+    "why": "blend multiply #1",
+    "kind": "blend",
+    "h": 2,
+    "w": 2,
+    "mode": "multiply",
+    "fill": 0.1
+  },
+  {
+    "why": "blend screen #2",
+    "kind": "blend",
+    "h": 3,
+    "w": 3,
+    "mode": "screen",
+    "fill": 0.2
+  },
+  {
+    "why": "blend overlay #3",
+    "kind": "blend",
+    "h": 4,
+    "w": 4,
+    "mode": "overlay",
+    "fill": 0.3
+  },
+  {
+    "why": "blend add #4",
+    "kind": "blend",
+    "h": 1,
+    "w": 5,
+    "mode": "add",
+    "fill": 0.4
+  },
+  {
+    "why": "blend difference #5",
+    "kind": "blend",
+    "h": 2,
+    "w": 1,
+    "mode": "difference",
+    "fill": 0.5
+  },
+  {
+    "why": "blend divide #6",
+    "kind": "blend",
+    "h": 3,
+    "w": 2,
+    "mode": "divide",
+    "fill": 0.6
+  },
+  {
+    "why": "blend hue #7",
+    "kind": "blend",
+    "h": 4,
+    "w": 3,
+    "mode": "hue",
+    "fill": 0.7
+  },
+  {
+    "why": "blend dissolve #8",
+    "kind": "blend",
+    "h": 1,
+    "w": 4,
+    "mode": "dissolve",
+    "fill": 0.8
+  },
+  {
+    "why": "blend hard_mix #9",
+    "kind": "blend",
+    "h": 2,
+    "w": 5,
+    "mode": "hard_mix",
+    "fill": 0.9
+  },
+  {
+    "why": "blend normal #10",
+    "kind": "blend",
+    "h": 3,
+    "w": 1,
+    "mode": "normal",
+    "fill": 0.0
+  },
+  {
+    "why": "blend multiply #11",
+    "kind": "blend",
+    "h": 4,
+    "w": 2,
+    "mode": "multiply",
+    "fill": 0.1
+  },
+  {
+    "why": "blend screen #12",
+    "kind": "blend",
+    "h": 1,
+    "w": 3,
+    "mode": "screen",
+    "fill": 0.2
+  },
+  {
+    "why": "blend overlay #13",
+    "kind": "blend",
+    "h": 2,
+    "w": 4,
+    "mode": "overlay",
+    "fill": 0.3
+  },
+  {
+    "why": "blend add #14",
+    "kind": "blend",
+    "h": 3,
+    "w": 5,
+    "mode": "add",
+    "fill": 0.4
+  },
+  {
+    "why": "blend difference #15",
+    "kind": "blend",
+    "h": 4,
+    "w": 1,
+    "mode": "difference",
+    "fill": 0.5
+  },
+  {
+    "why": "blend divide #16",
+    "kind": "blend",
+    "h": 1,
+    "w": 2,
+    "mode": "divide",
+    "fill": 0.6
+  },
+  {
+    "why": "blend hue #17",
+    "kind": "blend",
+    "h": 2,
+    "w": 3,
+    "mode": "hue",
+    "fill": 0.7
+  },
+  {
+    "why": "blend dissolve #18",
+    "kind": "blend",
+    "h": 3,
+    "w": 4,
+    "mode": "dissolve",
+    "fill": 0.8
+  },
+  {
+    "why": "blend hard_mix #19",
+    "kind": "blend",
+    "h": 4,
+    "w": 5,
+    "mode": "hard_mix",
+    "fill": 0.9
+  },
+  {
+    "why": "blend normal #20",
+    "kind": "blend",
+    "h": 1,
+    "w": 1,
+    "mode": "normal",
+    "fill": 0.0
+  },
+  {
+    "why": "blend multiply #21",
+    "kind": "blend",
+    "h": 2,
+    "w": 2,
+    "mode": "multiply",
+    "fill": 0.1
+  },
+  {
+    "why": "blend screen #22",
+    "kind": "blend",
+    "h": 3,
+    "w": 3,
+    "mode": "screen",
+    "fill": 0.2
+  },
+  {
+    "why": "blend overlay #23",
+    "kind": "blend",
+    "h": 4,
+    "w": 4,
+    "mode": "overlay",
+    "fill": 0.3
+  },
+  {
+    "why": "blend add #24",
+    "kind": "blend",
+    "h": 1,
+    "w": 5,
+    "mode": "add",
+    "fill": 0.4
+  },
+  {
+    "why": "blend difference #25",
+    "kind": "blend",
+    "h": 2,
+    "w": 1,
+    "mode": "difference",
+    "fill": 0.5
+  },
+  {
+    "why": "blend divide #26",
+    "kind": "blend",
+    "h": 3,
+    "w": 2,
+    "mode": "divide",
+    "fill": 0.6
+  },
+  {
+    "why": "blend hue #27",
+    "kind": "blend",
+    "h": 4,
+    "w": 3,
+    "mode": "hue",
+    "fill": 0.7
+  },
+  {
+    "why": "blend dissolve #28",
+    "kind": "blend",
+    "h": 1,
+    "w": 4,
+    "mode": "dissolve",
+    "fill": 0.8
+  },
+  {
+    "why": "blend hard_mix #29",
+    "kind": "blend",
+    "h": 2,
+    "w": 5,
+    "mode": "hard_mix",
+    "fill": 0.9
+  },
+  {
+    "why": "blend normal #30",
+    "kind": "blend",
+    "h": 3,
+    "w": 1,
+    "mode": "normal",
+    "fill": 0.0
+  },
+  {
+    "why": "blend multiply #31",
+    "kind": "blend",
+    "h": 4,
+    "w": 2,
+    "mode": "multiply",
+    "fill": 0.1
+  },
+  {
+    "why": "blend screen #32",
+    "kind": "blend",
+    "h": 1,
+    "w": 3,
+    "mode": "screen",
+    "fill": 0.2
+  },
+  {
+    "why": "blend overlay #33",
+    "kind": "blend",
+    "h": 2,
+    "w": 4,
+    "mode": "overlay",
+    "fill": 0.3
+  },
+  {
+    "why": "blend add #34",
+    "kind": "blend",
+    "h": 3,
+    "w": 5,
+    "mode": "add",
+    "fill": 0.4
+  },
+  {
+    "why": "blend difference #35",
+    "kind": "blend",
+    "h": 4,
+    "w": 1,
+    "mode": "difference",
+    "fill": 0.5
+  },
+  {
+    "why": "blend divide #36",
+    "kind": "blend",
+    "h": 1,
+    "w": 2,
+    "mode": "divide",
+    "fill": 0.6
+  },
+  {
+    "why": "blend hue #37",
+    "kind": "blend",
+    "h": 2,
+    "w": 3,
+    "mode": "hue",
+    "fill": 0.7
+  },
+  {
+    "why": "blend dissolve #38",
+    "kind": "blend",
+    "h": 3,
+    "w": 4,
+    "mode": "dissolve",
+    "fill": 0.8
+  },
+  {
+    "why": "blend hard_mix #39",
+    "kind": "blend",
+    "h": 4,
+    "w": 5,
+    "mode": "hard_mix",
+    "fill": 0.9
+  },
+  {
+    "why": "blend normal #40",
+    "kind": "blend",
+    "h": 1,
+    "w": 1,
+    "mode": "normal",
+    "fill": 0.0
+  },
+  {
+    "why": "blend multiply #41",
+    "kind": "blend",
+    "h": 2,
+    "w": 2,
+    "mode": "multiply",
+    "fill": 0.1
+  },
+  {
+    "why": "blend screen #42",
+    "kind": "blend",
+    "h": 3,
+    "w": 3,
+    "mode": "screen",
+    "fill": 0.2
+  },
+  {
+    "why": "blend overlay #43",
+    "kind": "blend",
+    "h": 4,
+    "w": 4,
+    "mode": "overlay",
+    "fill": 0.3
+  },
+  {
+    "why": "blend add #44",
+    "kind": "blend",
+    "h": 1,
+    "w": 5,
+    "mode": "add",
+    "fill": 0.4
+  },
+  {
+    "why": "blend difference #45",
+    "kind": "blend",
+    "h": 2,
+    "w": 1,
+    "mode": "difference",
+    "fill": 0.5
+  },
+  {
+    "why": "blend divide #46",
+    "kind": "blend",
+    "h": 3,
+    "w": 2,
+    "mode": "divide",
+    "fill": 0.6
+  },
+  {
+    "why": "blend hue #47",
+    "kind": "blend",
+    "h": 4,
+    "w": 3,
+    "mode": "hue",
+    "fill": 0.7
+  },
+  {
+    "why": "blend dissolve #48",
+    "kind": "blend",
+    "h": 1,
+    "w": 4,
+    "mode": "dissolve",
+    "fill": 0.8
+  },
+  {
+    "why": "blend hard_mix #49",
+    "kind": "blend",
+    "h": 2,
+    "w": 5,
+    "mode": "hard_mix",
+    "fill": 0.9
+  },
+  {
+    "why": "blend normal #50",
+    "kind": "blend",
+    "h": 3,
+    "w": 1,
+    "mode": "normal",
+    "fill": 0.0
+  },
+  {
+    "why": "blend multiply #51",
+    "kind": "blend",
+    "h": 4,
+    "w": 2,
+    "mode": "multiply",
+    "fill": 0.1
+  },
+  {
+    "why": "blend screen #52",
+    "kind": "blend",
+    "h": 1,
+    "w": 3,
+    "mode": "screen",
+    "fill": 0.2
+  },
+  {
+    "why": "blend overlay #53",
+    "kind": "blend",
+    "h": 2,
+    "w": 4,
+    "mode": "overlay",
+    "fill": 0.3
+  },
+  {
+    "why": "blend add #54",
+    "kind": "blend",
+    "h": 3,
+    "w": 5,
+    "mode": "add",
+    "fill": 0.4
+  },
+  {
+    "why": "blend difference #55",
+    "kind": "blend",
+    "h": 4,
+    "w": 1,
+    "mode": "difference",
+    "fill": 0.5
+  },
+  {
+    "why": "blend divide #56",
+    "kind": "blend",
+    "h": 1,
+    "w": 2,
+    "mode": "divide",
+    "fill": 0.6
+  },
+  {
+    "why": "blend hue #57",
+    "kind": "blend",
+    "h": 2,
+    "w": 3,
+    "mode": "hue",
+    "fill": 0.7
+  },
+  {
+    "why": "blend dissolve #58",
+    "kind": "blend",
+    "h": 3,
+    "w": 4,
+    "mode": "dissolve",
+    "fill": 0.8
+  },
+  {
+    "why": "blend hard_mix #59",
+    "kind": "blend",
+    "h": 4,
+    "w": 5,
+    "mode": "hard_mix",
+    "fill": 0.9
+  },
+  {
+    "why": "blend normal #60",
+    "kind": "blend",
+    "h": 1,
+    "w": 1,
+    "mode": "normal",
+    "fill": 0.0
+  },
+  {
+    "why": "blend multiply #61",
+    "kind": "blend",
+    "h": 2,
+    "w": 2,
+    "mode": "multiply",
+    "fill": 0.1
+  },
+  {
+    "why": "blend screen #62",
+    "kind": "blend",
+    "h": 3,
+    "w": 3,
+    "mode": "screen",
+    "fill": 0.2
+  },
+  {
+    "why": "blend overlay #63",
+    "kind": "blend",
+    "h": 4,
+    "w": 4,
+    "mode": "overlay",
+    "fill": 0.3
+  },
+  {
+    "why": "blend add #64",
+    "kind": "blend",
+    "h": 1,
+    "w": 5,
+    "mode": "add",
+    "fill": 0.4
+  },
+  {
+    "why": "blend difference #65",
+    "kind": "blend",
+    "h": 2,
+    "w": 1,
+    "mode": "difference",
+    "fill": 0.5
+  },
+  {
+    "why": "blend divide #66",
+    "kind": "blend",
+    "h": 3,
+    "w": 2,
+    "mode": "divide",
+    "fill": 0.6
+  },
+  {
+    "why": "blend hue #67",
+    "kind": "blend",
+    "h": 4,
+    "w": 3,
+    "mode": "hue",
+    "fill": 0.7
+  },
+  {
+    "why": "blend dissolve #68",
+    "kind": "blend",
+    "h": 1,
+    "w": 4,
+    "mode": "dissolve",
+    "fill": 0.8
+  },
+  {
+    "why": "blend hard_mix #69",
+    "kind": "blend",
+    "h": 2,
+    "w": 5,
+    "mode": "hard_mix",
+    "fill": 0.9
+  },
+  {
+    "why": "blend normal #70",
+    "kind": "blend",
+    "h": 3,
+    "w": 1,
+    "mode": "normal",
+    "fill": 0.0
+  },
+  {
+    "why": "blend multiply #71",
+    "kind": "blend",
+    "h": 4,
+    "w": 2,
+    "mode": "multiply",
+    "fill": 0.1
+  },
+  {
+    "why": "blend screen #72",
+    "kind": "blend",
+    "h": 1,
+    "w": 3,
+    "mode": "screen",
+    "fill": 0.2
+  },
+  {
+    "why": "blend overlay #73",
+    "kind": "blend",
+    "h": 2,
+    "w": 4,
+    "mode": "overlay",
+    "fill": 0.3
+  },
+  {
+    "why": "blend add #74",
+    "kind": "blend",
+    "h": 3,
+    "w": 5,
+    "mode": "add",
+    "fill": 0.4
+  },
+  {
+    "why": "blend difference #75",
+    "kind": "blend",
+    "h": 4,
+    "w": 1,
+    "mode": "difference",
+    "fill": 0.5
+  },
+  {
+    "why": "blend divide #76",
+    "kind": "blend",
+    "h": 1,
+    "w": 2,
+    "mode": "divide",
+    "fill": 0.6
+  },
+  {
+    "why": "blend hue #77",
+    "kind": "blend",
+    "h": 2,
+    "w": 3,
+    "mode": "hue",
+    "fill": 0.7
+  },
+  {
+    "why": "blend dissolve #78",
+    "kind": "blend",
+    "h": 3,
+    "w": 4,
+    "mode": "dissolve",
+    "fill": 0.8
+  },
+  {
+    "why": "blend hard_mix #79",
+    "kind": "blend",
+    "h": 4,
+    "w": 5,
+    "mode": "hard_mix",
+    "fill": 0.9
+  },
+  {
+    "why": "blend normal #80",
+    "kind": "blend",
+    "h": 1,
+    "w": 1,
+    "mode": "normal",
+    "fill": 0.0
+  },
+  {
+    "why": "blend multiply #81",
+    "kind": "blend",
+    "h": 2,
+    "w": 2,
+    "mode": "multiply",
+    "fill": 0.1
+  },
+  {
+    "why": "blend screen #82",
+    "kind": "blend",
+    "h": 3,
+    "w": 3,
+    "mode": "screen",
+    "fill": 0.2
+  },
+  {
+    "why": "blend overlay #83",
+    "kind": "blend",
+    "h": 4,
+    "w": 4,
+    "mode": "overlay",
+    "fill": 0.3
+  },
+  {
+    "why": "blend add #84",
+    "kind": "blend",
+    "h": 1,
+    "w": 5,
+    "mode": "add",
+    "fill": 0.4
+  },
+  {
+    "why": "blend difference #85",
+    "kind": "blend",
+    "h": 2,
+    "w": 1,
+    "mode": "difference",
+    "fill": 0.5
+  },
+  {
+    "why": "blend divide #86",
+    "kind": "blend",
+    "h": 3,
+    "w": 2,
+    "mode": "divide",
+    "fill": 0.6
+  },
+  {
+    "why": "blend hue #87",
+    "kind": "blend",
+    "h": 4,
+    "w": 3,
+    "mode": "hue",
+    "fill": 0.7
+  },
+  {
+    "why": "blend dissolve #88",
+    "kind": "blend",
+    "h": 1,
+    "w": 4,
+    "mode": "dissolve",
+    "fill": 0.8
+  },
+  {
+    "why": "blend hard_mix #89",
+    "kind": "blend",
+    "h": 2,
+    "w": 5,
+    "mode": "hard_mix",
+    "fill": 0.9
+  },
+  {
+    "why": "blend normal #90",
+    "kind": "blend",
+    "h": 3,
+    "w": 1,
+    "mode": "normal",
+    "fill": 0.0
+  },
+  {
+    "why": "blend multiply #91",
+    "kind": "blend",
+    "h": 4,
+    "w": 2,
+    "mode": "multiply",
+    "fill": 0.1
+  }
+]

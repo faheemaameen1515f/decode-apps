@@ -28,7 +28,7 @@ from timecode import frame_to_tc, tc_to_frame, parse_srt
 
 ## Measured speed
 
-Unit tests including a scan of all 3000 rows: **0.016 s**, 9 tests.
+Pack-root tests including a scan of all 3000 rows: **0.010 s**, 9 tests. Hostile run: 100 inputs, 96 ok, 4 clean errors, 0 crashes.
 
 ## WHAT DOES NOT WORK
 

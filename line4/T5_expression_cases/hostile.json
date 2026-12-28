@@ -1,0 +1,3967 @@
+[
+  {
+    "why": "expr 0",
+    "expression": "",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "Hello",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "expr 1",
+    "expression": "wiggle",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "Hello",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "expr 2",
+    "expression": "thisLayer.toComp()",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "Hello",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "expr 3",
+    "expression": "NaN",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "Hello",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "expr 4",
+    "expression": "1/0",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "Hello",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "expr 5",
+    "expression": "हिन्दी",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "Hello",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "expr 6",
+    "expression": "[1,2",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "Hello",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "expr 7",
+    "expression": "loopOut()",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "Hello",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "expr 8",
+    "expression": "key(0)",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "Hello",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "expr 9",
+    "expression": "nearestKey(0)",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "Hello",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "expr 10",
+    "expression": "linear(time)",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "Hello",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "expr 11",
+    "expression": "ease()",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "Hello",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "expr 12",
+    "expression": "clamp(1)",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "Hello",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "expr 13",
+    "expression": "toComp([0,0])",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "Hello",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "expr 14",
+    "expression": "thisLayer.toComp([1,2])",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "Hello",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "expr 15",
+    "expression": "thisLayer.fromComp([101,52])",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "Hello",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "expr 16",
+    "expression": "text.sourceText",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "Hello",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "expr 17",
+    "expression": "value + 1",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "Hello",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "expr 18",
+    "expression": "[1,2]+[3,4]",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "Hello",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "expr 19",
+    "expression": "posterizeTime(0)",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "Hello",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "expr 20",
+    "expression": "seedRandom(1, true); random()",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "Hello",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "expr 21",
+    "expression": "thisLayer.sourceRectAtTime(time)",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "Hello",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "expr 22",
+    "expression": "unknownFn(1)",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "Hello",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "expr 23",
+    "expression": "((((1))))",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "Hello",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "expr 24",
+    "expression": "1+",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "Hello",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "expr 25",
+    "expression": "thisLayer.toComp([0,0])",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "Hello",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #0",
+    "expression": "wiggle(2, 10)",
+    "scene": {
+      "time": -5.0,
+      "value": 3,
+      "keys": [],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "नमस्ते 🎬",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #1",
+    "expression": "loopOut(\"cycle\")",
+    "scene": {
+      "time": -4.75,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #2",
+    "expression": "nearestKey(time)",
+    "scene": {
+      "time": -4.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #3",
+    "expression": "clamp(value, 0, 1)",
+    "scene": {
+      "time": -4.25,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "नमस्ते 🎬",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #4",
+    "expression": "thisLayer.toComp([1, 0])",
+    "scene": {
+      "time": -4.0,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #5",
+    "expression": "wiggle(2, 10)",
+    "scene": {
+      "time": -3.75,
+      "value": 3,
+      "keys": [],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #6",
+    "expression": "loopOut(\"cycle\")",
+    "scene": {
+      "time": -3.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "नमस्ते 🎬",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #7",
+    "expression": "nearestKey(time)",
+    "scene": {
+      "time": -3.25,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #8",
+    "expression": "clamp(value, 0, 1)",
+    "scene": {
+      "time": -3.0,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #9",
+    "expression": "thisLayer.toComp([1, 0])",
+    "scene": {
+      "time": -2.75,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "नमस्ते 🎬",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #10",
+    "expression": "wiggle(2, 10)",
+    "scene": {
+      "time": -2.5,
+      "value": 3,
+      "keys": [],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #11",
+    "expression": "loopOut(\"cycle\")",
+    "scene": {
+      "time": -2.25,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #12",
+    "expression": "nearestKey(time)",
+    "scene": {
+      "time": -2.0,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "नमस्ते 🎬",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #13",
+    "expression": "clamp(value, 0, 1)",
+    "scene": {
+      "time": -1.75,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #14",
+    "expression": "thisLayer.toComp([1, 0])",
+    "scene": {
+      "time": -1.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #15",
+    "expression": "wiggle(2, 10)",
+    "scene": {
+      "time": -1.25,
+      "value": 3,
+      "keys": [],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "नमस्ते 🎬",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #16",
+    "expression": "loopOut(\"cycle\")",
+    "scene": {
+      "time": -1.0,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #17",
+    "expression": "nearestKey(time)",
+    "scene": {
+      "time": -0.75,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #18",
+    "expression": "clamp(value, 0, 1)",
+    "scene": {
+      "time": -0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "नमस्ते 🎬",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #19",
+    "expression": "thisLayer.toComp([1, 0])",
+    "scene": {
+      "time": -0.25,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #20",
+    "expression": "wiggle(2, 10)",
+    "scene": {
+      "time": 0.0,
+      "value": 3,
+      "keys": [],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #21",
+    "expression": "loopOut(\"cycle\")",
+    "scene": {
+      "time": 0.25,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "नमस्ते 🎬",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #22",
+    "expression": "nearestKey(time)",
+    "scene": {
+      "time": 0.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #23",
+    "expression": "clamp(value, 0, 1)",
+    "scene": {
+      "time": 0.75,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #24",
+    "expression": "thisLayer.toComp([1, 0])",
+    "scene": {
+      "time": 1.0,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "नमस्ते 🎬",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #25",
+    "expression": "wiggle(2, 10)",
+    "scene": {
+      "time": 1.25,
+      "value": 3,
+      "keys": [],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #26",
+    "expression": "loopOut(\"cycle\")",
+    "scene": {
+      "time": 1.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #27",
+    "expression": "nearestKey(time)",
+    "scene": {
+      "time": 1.75,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "नमस्ते 🎬",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #28",
+    "expression": "clamp(value, 0, 1)",
+    "scene": {
+      "time": 2.0,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #29",
+    "expression": "thisLayer.toComp([1, 0])",
+    "scene": {
+      "time": 2.25,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #30",
+    "expression": "wiggle(2, 10)",
+    "scene": {
+      "time": 2.5,
+      "value": 3,
+      "keys": [],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "नमस्ते 🎬",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #31",
+    "expression": "loopOut(\"cycle\")",
+    "scene": {
+      "time": 2.75,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #32",
+    "expression": "nearestKey(time)",
+    "scene": {
+      "time": 3.0,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #33",
+    "expression": "clamp(value, 0, 1)",
+    "scene": {
+      "time": 3.25,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "नमस्ते 🎬",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #34",
+    "expression": "thisLayer.toComp([1, 0])",
+    "scene": {
+      "time": 3.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #35",
+    "expression": "wiggle(2, 10)",
+    "scene": {
+      "time": 3.75,
+      "value": 3,
+      "keys": [],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #36",
+    "expression": "loopOut(\"cycle\")",
+    "scene": {
+      "time": 4.0,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "नमस्ते 🎬",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #37",
+    "expression": "nearestKey(time)",
+    "scene": {
+      "time": 4.25,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #38",
+    "expression": "clamp(value, 0, 1)",
+    "scene": {
+      "time": 4.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #39",
+    "expression": "thisLayer.toComp([1, 0])",
+    "scene": {
+      "time": 4.75,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "नमस्ते 🎬",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #40",
+    "expression": "wiggle(2, 10)",
+    "scene": {
+      "time": 5.0,
+      "value": 3,
+      "keys": [],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #41",
+    "expression": "loopOut(\"cycle\")",
+    "scene": {
+      "time": 5.25,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #42",
+    "expression": "nearestKey(time)",
+    "scene": {
+      "time": 5.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "नमस्ते 🎬",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #43",
+    "expression": "clamp(value, 0, 1)",
+    "scene": {
+      "time": 5.75,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #44",
+    "expression": "thisLayer.toComp([1, 0])",
+    "scene": {
+      "time": 6.0,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #45",
+    "expression": "wiggle(2, 10)",
+    "scene": {
+      "time": 6.25,
+      "value": 3,
+      "keys": [],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "नमस्ते 🎬",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #46",
+    "expression": "loopOut(\"cycle\")",
+    "scene": {
+      "time": 6.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #47",
+    "expression": "nearestKey(time)",
+    "scene": {
+      "time": 6.75,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #48",
+    "expression": "clamp(value, 0, 1)",
+    "scene": {
+      "time": 7.0,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "नमस्ते 🎬",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #49",
+    "expression": "thisLayer.toComp([1, 0])",
+    "scene": {
+      "time": 7.25,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #50",
+    "expression": "wiggle(2, 10)",
+    "scene": {
+      "time": 7.5,
+      "value": 3,
+      "keys": [],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #51",
+    "expression": "loopOut(\"cycle\")",
+    "scene": {
+      "time": 7.75,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "नमस्ते 🎬",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #52",
+    "expression": "nearestKey(time)",
+    "scene": {
+      "time": 8.0,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #53",
+    "expression": "clamp(value, 0, 1)",
+    "scene": {
+      "time": 8.25,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #54",
+    "expression": "thisLayer.toComp([1, 0])",
+    "scene": {
+      "time": 8.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "नमस्ते 🎬",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #55",
+    "expression": "wiggle(2, 10)",
+    "scene": {
+      "time": 8.75,
+      "value": 3,
+      "keys": [],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #56",
+    "expression": "loopOut(\"cycle\")",
+    "scene": {
+      "time": 9.0,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #57",
+    "expression": "nearestKey(time)",
+    "scene": {
+      "time": 9.25,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "नमस्ते 🎬",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #58",
+    "expression": "clamp(value, 0, 1)",
+    "scene": {
+      "time": 9.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #59",
+    "expression": "thisLayer.toComp([1, 0])",
+    "scene": {
+      "time": 9.75,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #60",
+    "expression": "wiggle(2, 10)",
+    "scene": {
+      "time": 10.0,
+      "value": 3,
+      "keys": [],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "नमस्ते 🎬",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #61",
+    "expression": "loopOut(\"cycle\")",
+    "scene": {
+      "time": 10.25,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #62",
+    "expression": "nearestKey(time)",
+    "scene": {
+      "time": 10.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #63",
+    "expression": "clamp(value, 0, 1)",
+    "scene": {
+      "time": 10.75,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "नमस्ते 🎬",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #64",
+    "expression": "thisLayer.toComp([1, 0])",
+    "scene": {
+      "time": 11.0,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #65",
+    "expression": "wiggle(2, 10)",
+    "scene": {
+      "time": 11.25,
+      "value": 3,
+      "keys": [],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #66",
+    "expression": "loopOut(\"cycle\")",
+    "scene": {
+      "time": 11.5,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "नमस्ते 🎬",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #67",
+    "expression": "nearestKey(time)",
+    "scene": {
+      "time": 11.75,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #68",
+    "expression": "clamp(value, 0, 1)",
+    "scene": {
+      "time": 12.0,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #69",
+    "expression": "thisLayer.toComp([1, 0])",
+    "scene": {
+      "time": 12.25,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "नमस्ते 🎬",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #70",
+    "expression": "wiggle(2, 10)",
+    "scene": {
+      "time": 12.5,
+      "value": 3,
+      "keys": [],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #71",
+    "expression": "loopOut(\"cycle\")",
+    "scene": {
+      "time": 12.75,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #72",
+    "expression": "nearestKey(time)",
+    "scene": {
+      "time": 13.0,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "नमस्ते 🎬",
+      "wiggle_seed": 7
+    }
+  },
+  {
+    "why": "hostile expr #73",
+    "expression": "clamp(value, 0, 1)",
+    "scene": {
+      "time": 13.25,
+      "value": 3,
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 10
+        }
+      ],
+      "comp": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "layer": {
+        "position": [
+          100,
+          50
+        ],
+        "index": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "scale": [
+          100,
+          100
+        ],
+        "rotation": 0
+      },
+      "text": "x",
+      "wiggle_seed": 7
+    }
+  }
+]

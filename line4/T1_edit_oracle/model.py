@@ -55,6 +55,11 @@ def loads_state(data):
 
 
 def normalize_clip(clip):
+    if not isinstance(clip, dict):
+        raise EditError("clip must be an object")
+    for key in ("id", "track", "start", "in", "out", "media_length"):
+        if key not in clip:
+            raise EditError("clip missing %s" % key)
     out = {
         "id": str(clip["id"]),
         "track": str(clip["track"]),
@@ -75,7 +80,7 @@ def normalize_clip(clip):
 
 def normalize_state(state):
     base = empty_state()
-    if "tracks" not in state:
+    if not isinstance(state, dict) or "tracks" not in state:
         raise EditError("state has no tracks")
     for name in ALL_TRACKS:
         src = state["tracks"].get(name, {})

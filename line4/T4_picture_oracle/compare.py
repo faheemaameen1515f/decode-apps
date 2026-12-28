@@ -22,6 +22,11 @@ def compare(a, b):
         report["why"].append("size")
         report["where"].append("shape %s vs %s" % (a.shape, b.shape))
         return report
+    if (a.size and not np.isfinite(a).all()) or (b.size and not np.isfinite(b).all()):
+        report["why"].append("nan")
+        report["where"].append("non-finite pixel")
+        report["max_abs"] = float("inf")
+        return report
     diff = np.abs(a - b)
     report["max_abs"] = float(diff.max()) if diff.size else 0.0
     if report["max_abs"] < 1e-9:

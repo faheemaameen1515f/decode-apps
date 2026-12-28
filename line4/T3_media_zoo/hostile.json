@@ -1,0 +1,698 @@
+[
+  {
+    "why": "empty picture",
+    "kind": "barcode",
+    "w": 0,
+    "h": 0,
+    "n": 0
+  },
+  {
+    "why": "one pixel",
+    "kind": "barcode",
+    "w": 1,
+    "h": 1,
+    "n": 0
+  },
+  {
+    "why": "tiny 8x8",
+    "kind": "barcode",
+    "w": 8,
+    "h": 8,
+    "n": 7
+  },
+  {
+    "why": "normal barcode",
+    "kind": "barcode",
+    "w": 160,
+    "h": 90,
+    "n": 255
+  },
+  {
+    "why": "huge frame number",
+    "kind": "barcode",
+    "w": 160,
+    "h": 90,
+    "n": 70000
+  },
+  {
+    "why": "negative frame",
+    "kind": "barcode",
+    "w": 160,
+    "h": 90,
+    "n": -3
+  },
+  {
+    "why": "silence",
+    "kind": "beep",
+    "seconds": 0,
+    "rate": 48000,
+    "channels": 1
+  },
+  {
+    "why": "one sample-ish",
+    "kind": "beep",
+    "seconds": 0.001,
+    "rate": 48000,
+    "channels": 1
+  },
+  {
+    "why": "hindi name catalog",
+    "kind": "catalog_name",
+    "text": "नाम_हिन्दी.mp4"
+  },
+  {
+    "why": "emoji name catalog",
+    "kind": "catalog_name",
+    "text": "clip_🎬.mp4"
+  },
+  {
+    "why": "barcode sweep #0",
+    "kind": "barcode",
+    "w": 64,
+    "h": 36,
+    "n": 0
+  },
+  {
+    "why": "barcode sweep #1",
+    "kind": "barcode",
+    "w": 65,
+    "h": 37,
+    "n": 17
+  },
+  {
+    "why": "barcode sweep #2",
+    "kind": "barcode",
+    "w": 66,
+    "h": 38,
+    "n": 34
+  },
+  {
+    "why": "barcode sweep #3",
+    "kind": "barcode",
+    "w": 67,
+    "h": 39,
+    "n": 51
+  },
+  {
+    "why": "barcode sweep #4",
+    "kind": "barcode",
+    "w": 68,
+    "h": 40,
+    "n": 68
+  },
+  {
+    "why": "barcode sweep #5",
+    "kind": "barcode",
+    "w": 69,
+    "h": 41,
+    "n": 85
+  },
+  {
+    "why": "barcode sweep #6",
+    "kind": "barcode",
+    "w": 70,
+    "h": 42,
+    "n": 102
+  },
+  {
+    "why": "barcode sweep #7",
+    "kind": "barcode",
+    "w": 71,
+    "h": 43,
+    "n": 119
+  },
+  {
+    "why": "barcode sweep #8",
+    "kind": "barcode",
+    "w": 72,
+    "h": 44,
+    "n": 136
+  },
+  {
+    "why": "barcode sweep #9",
+    "kind": "barcode",
+    "w": 73,
+    "h": 45,
+    "n": 153
+  },
+  {
+    "why": "barcode sweep #10",
+    "kind": "barcode",
+    "w": 74,
+    "h": 46,
+    "n": 170
+  },
+  {
+    "why": "barcode sweep #11",
+    "kind": "barcode",
+    "w": 75,
+    "h": 47,
+    "n": 187
+  },
+  {
+    "why": "barcode sweep #12",
+    "kind": "barcode",
+    "w": 76,
+    "h": 48,
+    "n": 204
+  },
+  {
+    "why": "barcode sweep #13",
+    "kind": "barcode",
+    "w": 77,
+    "h": 49,
+    "n": 221
+  },
+  {
+    "why": "barcode sweep #14",
+    "kind": "barcode",
+    "w": 78,
+    "h": 50,
+    "n": 238
+  },
+  {
+    "why": "barcode sweep #15",
+    "kind": "barcode",
+    "w": 79,
+    "h": 51,
+    "n": 255
+  },
+  {
+    "why": "barcode sweep #16",
+    "kind": "barcode",
+    "w": 80,
+    "h": 52,
+    "n": 272
+  },
+  {
+    "why": "barcode sweep #17",
+    "kind": "barcode",
+    "w": 81,
+    "h": 53,
+    "n": 289
+  },
+  {
+    "why": "barcode sweep #18",
+    "kind": "barcode",
+    "w": 82,
+    "h": 54,
+    "n": 306
+  },
+  {
+    "why": "barcode sweep #19",
+    "kind": "barcode",
+    "w": 83,
+    "h": 55,
+    "n": 323
+  },
+  {
+    "why": "barcode sweep #20",
+    "kind": "barcode",
+    "w": 84,
+    "h": 36,
+    "n": 340
+  },
+  {
+    "why": "barcode sweep #21",
+    "kind": "barcode",
+    "w": 85,
+    "h": 37,
+    "n": 357
+  },
+  {
+    "why": "barcode sweep #22",
+    "kind": "barcode",
+    "w": 86,
+    "h": 38,
+    "n": 374
+  },
+  {
+    "why": "barcode sweep #23",
+    "kind": "barcode",
+    "w": 87,
+    "h": 39,
+    "n": 391
+  },
+  {
+    "why": "barcode sweep #24",
+    "kind": "barcode",
+    "w": 88,
+    "h": 40,
+    "n": 408
+  },
+  {
+    "why": "barcode sweep #25",
+    "kind": "barcode",
+    "w": 89,
+    "h": 41,
+    "n": 425
+  },
+  {
+    "why": "barcode sweep #26",
+    "kind": "barcode",
+    "w": 90,
+    "h": 42,
+    "n": 442
+  },
+  {
+    "why": "barcode sweep #27",
+    "kind": "barcode",
+    "w": 91,
+    "h": 43,
+    "n": 459
+  },
+  {
+    "why": "barcode sweep #28",
+    "kind": "barcode",
+    "w": 92,
+    "h": 44,
+    "n": 476
+  },
+  {
+    "why": "barcode sweep #29",
+    "kind": "barcode",
+    "w": 93,
+    "h": 45,
+    "n": 493
+  },
+  {
+    "why": "barcode sweep #30",
+    "kind": "barcode",
+    "w": 94,
+    "h": 46,
+    "n": 510
+  },
+  {
+    "why": "barcode sweep #31",
+    "kind": "barcode",
+    "w": 95,
+    "h": 47,
+    "n": 527
+  },
+  {
+    "why": "barcode sweep #32",
+    "kind": "barcode",
+    "w": 96,
+    "h": 48,
+    "n": 544
+  },
+  {
+    "why": "barcode sweep #33",
+    "kind": "barcode",
+    "w": 97,
+    "h": 49,
+    "n": 561
+  },
+  {
+    "why": "barcode sweep #34",
+    "kind": "barcode",
+    "w": 98,
+    "h": 50,
+    "n": 578
+  },
+  {
+    "why": "barcode sweep #35",
+    "kind": "barcode",
+    "w": 99,
+    "h": 51,
+    "n": 595
+  },
+  {
+    "why": "barcode sweep #36",
+    "kind": "barcode",
+    "w": 100,
+    "h": 52,
+    "n": 612
+  },
+  {
+    "why": "barcode sweep #37",
+    "kind": "barcode",
+    "w": 101,
+    "h": 53,
+    "n": 629
+  },
+  {
+    "why": "barcode sweep #38",
+    "kind": "barcode",
+    "w": 102,
+    "h": 54,
+    "n": 646
+  },
+  {
+    "why": "barcode sweep #39",
+    "kind": "barcode",
+    "w": 103,
+    "h": 55,
+    "n": 663
+  },
+  {
+    "why": "barcode sweep #40",
+    "kind": "barcode",
+    "w": 64,
+    "h": 36,
+    "n": 680
+  },
+  {
+    "why": "barcode sweep #41",
+    "kind": "barcode",
+    "w": 65,
+    "h": 37,
+    "n": 697
+  },
+  {
+    "why": "barcode sweep #42",
+    "kind": "barcode",
+    "w": 66,
+    "h": 38,
+    "n": 714
+  },
+  {
+    "why": "barcode sweep #43",
+    "kind": "barcode",
+    "w": 67,
+    "h": 39,
+    "n": 731
+  },
+  {
+    "why": "barcode sweep #44",
+    "kind": "barcode",
+    "w": 68,
+    "h": 40,
+    "n": 748
+  },
+  {
+    "why": "barcode sweep #45",
+    "kind": "barcode",
+    "w": 69,
+    "h": 41,
+    "n": 765
+  },
+  {
+    "why": "barcode sweep #46",
+    "kind": "barcode",
+    "w": 70,
+    "h": 42,
+    "n": 782
+  },
+  {
+    "why": "barcode sweep #47",
+    "kind": "barcode",
+    "w": 71,
+    "h": 43,
+    "n": 799
+  },
+  {
+    "why": "barcode sweep #48",
+    "kind": "barcode",
+    "w": 72,
+    "h": 44,
+    "n": 816
+  },
+  {
+    "why": "barcode sweep #49",
+    "kind": "barcode",
+    "w": 73,
+    "h": 45,
+    "n": 833
+  },
+  {
+    "why": "barcode sweep #50",
+    "kind": "barcode",
+    "w": 74,
+    "h": 46,
+    "n": 850
+  },
+  {
+    "why": "barcode sweep #51",
+    "kind": "barcode",
+    "w": 75,
+    "h": 47,
+    "n": 867
+  },
+  {
+    "why": "barcode sweep #52",
+    "kind": "barcode",
+    "w": 76,
+    "h": 48,
+    "n": 884
+  },
+  {
+    "why": "barcode sweep #53",
+    "kind": "barcode",
+    "w": 77,
+    "h": 49,
+    "n": 901
+  },
+  {
+    "why": "barcode sweep #54",
+    "kind": "barcode",
+    "w": 78,
+    "h": 50,
+    "n": 918
+  },
+  {
+    "why": "barcode sweep #55",
+    "kind": "barcode",
+    "w": 79,
+    "h": 51,
+    "n": 935
+  },
+  {
+    "why": "barcode sweep #56",
+    "kind": "barcode",
+    "w": 80,
+    "h": 52,
+    "n": 952
+  },
+  {
+    "why": "barcode sweep #57",
+    "kind": "barcode",
+    "w": 81,
+    "h": 53,
+    "n": 969
+  },
+  {
+    "why": "barcode sweep #58",
+    "kind": "barcode",
+    "w": 82,
+    "h": 54,
+    "n": 986
+  },
+  {
+    "why": "barcode sweep #59",
+    "kind": "barcode",
+    "w": 83,
+    "h": 55,
+    "n": 1003
+  },
+  {
+    "why": "barcode sweep #60",
+    "kind": "barcode",
+    "w": 84,
+    "h": 36,
+    "n": 1020
+  },
+  {
+    "why": "barcode sweep #61",
+    "kind": "barcode",
+    "w": 85,
+    "h": 37,
+    "n": 1037
+  },
+  {
+    "why": "barcode sweep #62",
+    "kind": "barcode",
+    "w": 86,
+    "h": 38,
+    "n": 1054
+  },
+  {
+    "why": "barcode sweep #63",
+    "kind": "barcode",
+    "w": 87,
+    "h": 39,
+    "n": 1071
+  },
+  {
+    "why": "barcode sweep #64",
+    "kind": "barcode",
+    "w": 88,
+    "h": 40,
+    "n": 1088
+  },
+  {
+    "why": "barcode sweep #65",
+    "kind": "barcode",
+    "w": 89,
+    "h": 41,
+    "n": 1105
+  },
+  {
+    "why": "barcode sweep #66",
+    "kind": "barcode",
+    "w": 90,
+    "h": 42,
+    "n": 1122
+  },
+  {
+    "why": "barcode sweep #67",
+    "kind": "barcode",
+    "w": 91,
+    "h": 43,
+    "n": 1139
+  },
+  {
+    "why": "barcode sweep #68",
+    "kind": "barcode",
+    "w": 92,
+    "h": 44,
+    "n": 1156
+  },
+  {
+    "why": "barcode sweep #69",
+    "kind": "barcode",
+    "w": 93,
+    "h": 45,
+    "n": 1173
+  },
+  {
+    "why": "barcode sweep #70",
+    "kind": "barcode",
+    "w": 94,
+    "h": 46,
+    "n": 1190
+  },
+  {
+    "why": "barcode sweep #71",
+    "kind": "barcode",
+    "w": 95,
+    "h": 47,
+    "n": 1207
+  },
+  {
+    "why": "barcode sweep #72",
+    "kind": "barcode",
+    "w": 96,
+    "h": 48,
+    "n": 1224
+  },
+  {
+    "why": "barcode sweep #73",
+    "kind": "barcode",
+    "w": 97,
+    "h": 49,
+    "n": 1241
+  },
+  {
+    "why": "barcode sweep #74",
+    "kind": "barcode",
+    "w": 98,
+    "h": 50,
+    "n": 1258
+  },
+  {
+    "why": "barcode sweep #75",
+    "kind": "barcode",
+    "w": 99,
+    "h": 51,
+    "n": 1275
+  },
+  {
+    "why": "barcode sweep #76",
+    "kind": "barcode",
+    "w": 100,
+    "h": 52,
+    "n": 1292
+  },
+  {
+    "why": "barcode sweep #77",
+    "kind": "barcode",
+    "w": 101,
+    "h": 53,
+    "n": 1309
+  },
+  {
+    "why": "barcode sweep #78",
+    "kind": "barcode",
+    "w": 102,
+    "h": 54,
+    "n": 1326
+  },
+  {
+    "why": "barcode sweep #79",
+    "kind": "barcode",
+    "w": 103,
+    "h": 55,
+    "n": 1343
+  },
+  {
+    "why": "barcode sweep #80",
+    "kind": "barcode",
+    "w": 64,
+    "h": 36,
+    "n": 1360
+  },
+  {
+    "why": "barcode sweep #81",
+    "kind": "barcode",
+    "w": 65,
+    "h": 37,
+    "n": 1377
+  },
+  {
+    "why": "barcode sweep #82",
+    "kind": "barcode",
+    "w": 66,
+    "h": 38,
+    "n": 1394
+  },
+  {
+    "why": "barcode sweep #83",
+    "kind": "barcode",
+    "w": 67,
+    "h": 39,
+    "n": 1411
+  },
+  {
+    "why": "barcode sweep #84",
+    "kind": "barcode",
+    "w": 68,
+    "h": 40,
+    "n": 1428
+  },
+  {
+    "why": "barcode sweep #85",
+    "kind": "barcode",
+    "w": 69,
+    "h": 41,
+    "n": 1445
+  },
+  {
+    "why": "barcode sweep #86",
+    "kind": "barcode",
+    "w": 70,
+    "h": 42,
+    "n": 1462
+  },
+  {
+    "why": "barcode sweep #87",
+    "kind": "barcode",
+    "w": 71,
+    "h": 43,
+    "n": 1479
+  },
+  {
+    "why": "barcode sweep #88",
+    "kind": "barcode",
+    "w": 72,
+    "h": 44,
+    "n": 1496
+  },
+  {
+    "why": "barcode sweep #89",
+    "kind": "barcode",
+    "w": 73,
+    "h": 45,
+    "n": 1513
+  }
+]

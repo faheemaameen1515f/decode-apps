@@ -57,6 +57,11 @@
     },
     {
       "kind": "does_nothing",
+      "bug": "slow2",
+      "id": "b10"
+    },
+    {
+      "kind": "does_nothing",
       "bug": "noop3",
       "id": "b6"
     },
@@ -68,6 +73,11 @@
     {
       "kind": "error",
       "message": "Uncaught Error: throw1"
+    },
+    {
+      "kind": "does_nothing",
+      "bug": "throw1",
+      "id": "b1"
     },
     {
       "kind": "lost_focus",
@@ -97,6 +107,16 @@
       "id": "b11"
     },
     {
+      "kind": "does_nothing",
+      "bug": null,
+      "id": "ok"
+    },
+    {
+      "kind": "does_nothing",
+      "bug": null,
+      "id": "field"
+    },
+    {
       "kind": "error",
       "message": "Uncaught Error: throw1"
     },
@@ -104,6 +124,11 @@
       "kind": "error",
       "bug": "throw1",
       "message": "throw handler"
+    },
+    {
+      "kind": "does_nothing",
+      "bug": "throw1",
+      "id": "b1"
     },
     {
       "kind": "error",
@@ -115,6 +140,11 @@
       "message": "throw handler"
     },
     {
+      "kind": "does_nothing",
+      "bug": "throw2",
+      "id": "b2"
+    },
+    {
       "kind": "error",
       "message": "Uncaught Error: throw3"
     },
@@ -122,6 +152,11 @@
       "kind": "error",
       "bug": "throw3",
       "message": "throw handler"
+    },
+    {
+      "kind": "does_nothing",
+      "bug": "throw3",
+      "id": "b3"
     },
     {
       "kind": "does_nothing",
@@ -143,6 +178,11 @@
       "bug": "blur1"
     },
     {
+      "kind": "does_nothing",
+      "bug": "blur2",
+      "id": "b8"
+    },
+    {
       "kind": "lost_focus",
       "bug": "blur2"
     },
@@ -152,9 +192,19 @@
       "bug": "slow1"
     },
     {
+      "kind": "does_nothing",
+      "bug": "slow1",
+      "id": "b9"
+    },
+    {
       "kind": "slow_frame",
       "ms": 60,
       "bug": "slow2"
+    },
+    {
+      "kind": "does_nothing",
+      "bug": "slow2",
+      "id": "b10"
     },
     {
       "kind": "does_nothing",
@@ -171,9 +221,24 @@
       "message": "throw handler"
     },
     {
+      "kind": "does_nothing",
+      "bug": "throw4",
+      "id": "b12"
+    },
+    {
       "kind": "slow_frame",
       "ms": 60,
       "bug": "slow3"
+    },
+    {
+      "kind": "does_nothing",
+      "bug": "slow3",
+      "id": "b13"
+    },
+    {
+      "kind": "does_nothing",
+      "bug": "blur3",
+      "id": "b14"
     },
     {
       "kind": "lost_focus",
@@ -183,6 +248,10 @@
       "kind": "does_nothing",
       "bug": "noop5",
       "id": "b15"
+    },
+    {
+      "kind": "lost_focus",
+      "bug": "noop5"
     },
     {
       "kind": "cut_off_text",
