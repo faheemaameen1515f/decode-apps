@@ -17,6 +17,22 @@
 
 enum { EDGE_TRANSPARENT = 0, EDGE_REPEAT = 1 };
 
+#if defined(__GNUC__) && (defined(__x86_64__) || defined(__i386__))
+#include <immintrin.h>
+#define BLUR_X86 1
+#else
+#define BLUR_X86 0
+#endif
+
+static int blur_avx2(void)
+{
+#if BLUR_X86
+    return __builtin_cpu_supports("avx2") && __builtin_cpu_supports("fma");
+#else
+    return 0;
+#endif
+}
+
 #define POOL_MAX 64
 typedef void (*row_fn)(void *ctx, int y0, int y1);
 typedef struct { row_fn fn; void *ctx; int y0; int y1; } PoolSlice;
@@ -294,22 +310,101 @@ typedef struct {
     const float *k;
 } FirCtx;
 
+#if BLUR_X86
+__attribute__((target("avx2,fma")))
+static void fir_h_rows_avx(void *v, int y0, int y1)
+{
+    FirCtx *c = (FirCtx *)v;
+    int y, x, i;
+    int r = c->r;
+    for (y = y0; y < y1; y++) {
+        const float *row = c->src + (size_t)y * (size_t)c->ss;
+        for (x = 0; x < c->w; x++) {
+            if (x >= r && x + r < c->w) {
+                __m128 acc = _mm_setzero_ps();
+                for (i = -r; i <= r; i++) {
+                    __m128 p = _mm_loadu_ps(row + (x + i) * 4);
+                    __m128 kv = _mm_set1_ps(c->k[i + r]);
+                    acc = _mm_fmadd_ps(p, kv, acc);
+                }
+                _mm_storeu_ps(c->dst + (size_t)y * (size_t)c->ds + x * 4, acc);
+            } else {
+                float acc0 = 0, acc1 = 0, acc2 = 0, acc3 = 0;
+                for (i = -r; i <= r; i++) {
+                    float p[4];
+                    float kv = c->k[i + r];
+                    fetch(c->src, c->ss, c->w, c->h, x + i, y, c->edge, p);
+                    acc0 += p[0] * kv; acc1 += p[1] * kv; acc2 += p[2] * kv; acc3 += p[3] * kv;
+                }
+                {
+                    float *d = c->dst + (size_t)y * (size_t)c->ds + x * 4;
+                    d[0] = acc0; d[1] = acc1; d[2] = acc2; d[3] = acc3;
+                }
+            }
+        }
+    }
+}
+
+__attribute__((target("avx2,fma")))
+static void fir_v_rows_avx(void *v, int y0, int y1)
+{
+    FirCtx *c = (FirCtx *)v;
+    int y, x, i;
+    int r = c->r;
+    for (y = y0; y < y1; y++) {
+        for (x = 0; x < c->w; x++) {
+            if (y >= r && y + r < c->h) {
+                __m128 acc = _mm_setzero_ps();
+                for (i = -r; i <= r; i++) {
+                    __m128 p = _mm_loadu_ps(c->src + (size_t)(y + i) * (size_t)c->ss + x * 4);
+                    __m128 kv = _mm_set1_ps(c->k[i + r]);
+                    acc = _mm_fmadd_ps(p, kv, acc);
+                }
+                _mm_storeu_ps(c->dst + (size_t)y * (size_t)c->ds + x * 4, acc);
+            } else {
+                float acc0 = 0, acc1 = 0, acc2 = 0, acc3 = 0;
+                for (i = -r; i <= r; i++) {
+                    float p[4];
+                    float kv = c->k[i + r];
+                    fetch(c->src, c->ss, c->w, c->h, x, y + i, c->edge, p);
+                    acc0 += p[0] * kv; acc1 += p[1] * kv; acc2 += p[2] * kv; acc3 += p[3] * kv;
+                }
+                {
+                    float *d = c->dst + (size_t)y * (size_t)c->ds + x * 4;
+                    d[0] = acc0; d[1] = acc1; d[2] = acc2; d[3] = acc3;
+                }
+            }
+        }
+    }
+}
+#endif
+
 static void fir_h_rows(void *v, int y0, int y1)
 {
     FirCtx *c = (FirCtx *)v;
     int y, x, i, ch;
+    int r = c->r;
     for (y = y0; y < y1; y++) {
+        const float *row = c->src + (size_t)y * (size_t)c->ss;
         for (x = 0; x < c->w; x++) {
-            float acc[4] = {0, 0, 0, 0};
-            for (i = -c->r; i <= c->r; i++) {
-                float p[4];
-                float kv = c->k[i + c->r];
-                fetch(c->src, c->ss, c->w, c->h, x + i, y, c->edge, p);
-                for (ch = 0; ch < 4; ch++) acc[ch] += p[ch] * kv;
+            float acc0 = 0, acc1 = 0, acc2 = 0, acc3 = 0;
+            if (x >= r && x + r < c->w) {
+                for (i = -r; i <= r; i++) {
+                    const float *p = row + (x + i) * 4;
+                    float kv = c->k[i + r];
+                    acc0 += p[0] * kv; acc1 += p[1] * kv; acc2 += p[2] * kv; acc3 += p[3] * kv;
+                }
+            } else {
+                for (i = -r; i <= r; i++) {
+                    float p[4];
+                    float kv = c->k[i + r];
+                    fetch(c->src, c->ss, c->w, c->h, x + i, y, c->edge, p);
+                    acc0 += p[0] * kv; acc1 += p[1] * kv; acc2 += p[2] * kv; acc3 += p[3] * kv;
+                }
             }
             {
                 float *d = c->dst + (size_t)y * (size_t)c->ds + x * 4;
-                for (ch = 0; ch < 4; ch++) d[ch] = acc[ch];
+                d[0] = acc0; d[1] = acc1; d[2] = acc2; d[3] = acc3;
             }
         }
     }
@@ -318,19 +413,28 @@ static void fir_h_rows(void *v, int y0, int y1)
 static void fir_v_rows(void *v, int y0, int y1)
 {
     FirCtx *c = (FirCtx *)v;
-    int y, x, i, ch;
+    int y, x, i;
+    int r = c->r;
     for (y = y0; y < y1; y++) {
         for (x = 0; x < c->w; x++) {
-            float acc[4] = {0, 0, 0, 0};
-            for (i = -c->r; i <= c->r; i++) {
-                float p[4];
-                float kv = c->k[i + c->r];
-                fetch(c->src, c->ss, c->w, c->h, x, y + i, c->edge, p);
-                for (ch = 0; ch < 4; ch++) acc[ch] += p[ch] * kv;
+            float acc0 = 0, acc1 = 0, acc2 = 0, acc3 = 0;
+            if (y >= r && y + r < c->h) {
+                for (i = -r; i <= r; i++) {
+                    const float *p = c->src + (size_t)(y + i) * (size_t)c->ss + x * 4;
+                    float kv = c->k[i + r];
+                    acc0 += p[0] * kv; acc1 += p[1] * kv; acc2 += p[2] * kv; acc3 += p[3] * kv;
+                }
+            } else {
+                for (i = -r; i <= r; i++) {
+                    float p[4];
+                    float kv = c->k[i + r];
+                    fetch(c->src, c->ss, c->w, c->h, x, y + i, c->edge, p);
+                    acc0 += p[0] * kv; acc1 += p[1] * kv; acc2 += p[2] * kv; acc3 += p[3] * kv;
+                }
             }
             {
                 float *d = c->dst + (size_t)y * (size_t)c->ds + x * 4;
-                for (ch = 0; ch < 4; ch++) d[ch] = acc[ch];
+                d[0] = acc0; d[1] = acc1; d[2] = acc2; d[3] = acc3;
             }
         }
     }
@@ -356,9 +460,18 @@ static int gauss_fir(const float *src, int ss, float *dst, int ds, int w, int h,
     for (i = 0; i < n; i++) k[i] /= sum;
     ctx.src = src; ctx.dst = tmp; ctx.ss = ss; ctx.ds = w * 4;
     ctx.w = w; ctx.h = h; ctx.edge = edge; ctx.r = r; ctx.k = k;
-    parallel_rows(h, threads, fir_h_rows, &ctx);
-    ctx.src = tmp; ctx.dst = dst; ctx.ss = w * 4; ctx.ds = ds;
-    parallel_rows(h, threads, fir_v_rows, &ctx);
+#if BLUR_X86
+    if (blur_avx2()) {
+        parallel_rows(h, threads, fir_h_rows_avx, &ctx);
+        ctx.src = tmp; ctx.dst = dst; ctx.ss = w * 4; ctx.ds = ds;
+        parallel_rows(h, threads, fir_v_rows_avx, &ctx);
+    } else
+#endif
+    {
+        parallel_rows(h, threads, fir_h_rows, &ctx);
+        ctx.src = tmp; ctx.dst = dst; ctx.ss = w * 4; ctx.ds = ds;
+        parallel_rows(h, threads, fir_v_rows, &ctx);
+    }
     free(k); free(tmp);
     return 0;
 }
@@ -821,21 +934,26 @@ static void median_rows(void *v, int y0, int y1)
     int y, x, dx, dy, ch, n;
     int r = c->r;
     int side = 2 * r + 1;
-    float buf[25];
+    float buf[4][25];
     for (y = y0; y < y1; y++) {
         for (x = 0; x < c->w; x++) {
             float *d = c->dst + (size_t)y * (size_t)c->ds + x * 4;
-            for (ch = 0; ch < 4; ch++) {
-                n = 0;
-                for (dy = -r; dy <= r; dy++) {
-                    for (dx = -r; dx <= r; dx++) {
+            n = 0;
+            for (dy = -r; dy <= r; dy++) {
+                for (dx = -r; dx <= r; dx++) {
+                    int xx = x + dx, yy = y + dy;
+                    if (xx >= 0 && yy >= 0 && xx < c->w && yy < c->h) {
+                        const float *p = c->src + (size_t)yy * (size_t)c->ss + xx * 4;
+                        buf[0][n] = p[0]; buf[1][n] = p[1]; buf[2][n] = p[2]; buf[3][n] = p[3];
+                    } else {
                         float p[4];
-                        fetch(c->src, c->ss, c->w, c->h, x + dx, y + dy, c->edge, p);
-                        buf[n++] = p[ch];
+                        fetch(c->src, c->ss, c->w, c->h, xx, yy, c->edge, p);
+                        buf[0][n] = p[0]; buf[1][n] = p[1]; buf[2][n] = p[2]; buf[3][n] = p[3];
                     }
+                    n++;
                 }
-                d[ch] = (side == 3) ? median9(buf) : median25(buf);
             }
+            for (ch = 0; ch < 4; ch++) d[ch] = (side == 3) ? median9(buf[ch]) : median25(buf[ch]);
         }
     }
 }

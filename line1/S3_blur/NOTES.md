@@ -52,19 +52,19 @@ Same VM as earlier packs (Xeon 8488C). 1920x1080, milliseconds:
 
 | call | 1 thread | 2 threads | 4 threads |
 | --- | ---: | ---: | ---: |
-| gaussian sigma 5 | 667.415 | 344.286 | 175.937 |
-| box radius 5 | 29.211 | 24.641 | 22.183 |
-| median 3x3 | 739.350 | 382.504 | 192.512 |
+| gaussian sigma 5 | 164.520 | 106.161 | 70.125 |
+| box radius 5 | 26.445 | 22.228 | 19.805 |
+| median 3x3 | 552.166 | 280.069 | 142.509 |
 
-cv2.GaussianBlur sigma 5: 19.311 ms. cv2.blur 11x11: 20.679 ms.
+cv2.GaussianBlur sigma 5: 19.337 ms. cv2.blur 11x11: 20.311 ms.
 
-These times were measured again after the hostile-input pass. The VM was slower on this run than on the first S3 measurement.
+Gaussian interior pixels now read the row directly. AVX2 is used for those pixels when the CPU has it. Median fetches each neighbour once and reuses it for all four channels.
 
 Box blur now uses a sliding sum, so radius 32 costs about the same as radius 5. The vertical pass is one running sum over the picture and does not split across threads.
 
 ## WHAT DOES NOT WORK
 
-- Gaussian, box and median are slower than OpenCV on this 1080p test.
+- Gaussian and median are still slower than OpenCV on this 1080p test. Box at 4 threads is close to cv2.blur.
 - Box blur vertical pass runs on one thread. Horizontal pass uses the caller thread count.
 - Radial and zoom use 16 samples. Fast motion can show banding.
 - Directional blur caps at 256 samples.
