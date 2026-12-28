@@ -198,7 +198,17 @@ static float luma_at(const float *img, int ss, int x, int y)
 static void to_luma(const float *img, int ss, int w, int h, float *out)
 {
     int x, y;
-    for (y = 0; y < h; y++) for (x = 0; x < w; x++) out[y * w + x] = luma_at(img, ss, x, y);
+    for (y = 0; y < h; y++) {
+        const float *row = img + (size_t)y * (size_t)ss;
+        float *dst = out + y * w;
+        for (x = 0; x < w; x++) {
+            const float *p = row + x * 4;
+            float a = p[3];
+            float r = p[0], g = p[1], b = p[2];
+            if (a > 1e-8f) { r /= a; g /= a; b /= a; }
+            dst[x] = 0.2126f * r + 0.7152f * g + 0.0722f * b;
+        }
+    }
 }
 
 static void downsample(const float *src, int w, int h, float *dst, int *ow, int *oh)
@@ -221,6 +231,13 @@ static float sample_luma(const float *im, int w, int h, float x, float y)
 {
     int x0, y0, x1, y1;
     float fx, fy, a, b;
+    if (x >= 0.0f && y >= 0.0f && x < (float)(w - 1) && y < (float)(h - 1)) {
+        x0 = (int)x; y0 = (int)y;
+        fx = x - (float)x0; fy = y - (float)y0;
+        a = im[y0 * w + x0] + fx * (im[y0 * w + x0 + 1] - im[y0 * w + x0]);
+        b = im[(y0 + 1) * w + x0] + fx * (im[(y0 + 1) * w + x0 + 1] - im[(y0 + 1) * w + x0]);
+        return a + fy * (b - a);
+    }
     if (x < 0.0f) x = 0.0f; if (y < 0.0f) y = 0.0f;
     if (x > (float)(w - 1)) x = (float)(w - 1);
     if (y > (float)(h - 1)) y = (float)(h - 1);
@@ -237,11 +254,11 @@ static void gradients(const float *a, int w, int h, float *ix, float *iy)
 {
     int x, y;
     for (y = 0; y < h; y++) {
+        int ym = y > 0 ? y - 1 : y;
+        int yp = y + 1 < h ? y + 1 : y;
         for (x = 0; x < w; x++) {
             int xm = x > 0 ? x - 1 : x;
             int xp = x + 1 < w ? x + 1 : x;
-            int ym = y > 0 ? y - 1 : y;
-            int yp = y + 1 < h ? y + 1 : y;
             ix[y * w + x] = 0.5f * (a[y * w + xp] - a[y * w + xm]);
             iy[y * w + x] = 0.5f * (a[yp * w + x] - a[ym * w + x]);
         }
@@ -262,18 +279,55 @@ static void lk_rows(void *p, int y0, int y1)
         for (x = 0; x < c->w; x++) {
             float A11 = 0, A12 = 0, A22 = 0, b1 = 0, b2 = 0;
             float uu = c->u[y * c->w + x], vv = c->v[y * c->w + x];
-            for (dy = -1; dy <= 1; dy++) {
-                int yy = y + dy;
-                if (yy < 0 || yy >= c->h) continue;
-                for (dx = -1; dx <= 1; dx++) {
-                    int xx = x + dx;
-                    float ix, iy, itm;
-                    if (xx < 0 || xx >= c->w) continue;
-                    ix = c->ix[yy * c->w + xx];
-                    iy = c->iy[yy * c->w + xx];
-                    itm = sample_luma(c->b, c->w, c->h, (float)xx + uu, (float)yy + vv) - c->a[yy * c->w + xx];
-                    A11 += ix * ix; A12 += ix * iy; A22 += iy * iy;
-                    b1 -= ix * itm; b2 -= iy * itm;
+            if (y > 0 && y + 1 < c->h && x > 0 && x + 1 < c->w &&
+                (float)(x - 1) + uu >= 0.0f && (float)(y - 1) + vv >= 0.0f &&
+                (float)(x + 1) + uu < (float)(c->w - 1) && (float)(y + 1) + vv < (float)(c->h - 1)) {
+                int w = c->w;
+                for (dy = -1; dy <= 1; dy++) {
+                    int yy = y + dy;
+                    for (dx = -1; dx <= 1; dx++) {
+                        int xx = x + dx;
+                        float ix = c->ix[yy * w + xx];
+                        float iy = c->iy[yy * w + xx];
+                        float sx = (float)xx + uu;
+                        float sy = (float)yy + vv;
+                        int x0 = (int)sx, y0 = (int)sy;
+                        float fx = sx - (float)x0, fy = sy - (float)y0;
+                        const float *p = c->b + y0 * w + x0;
+                        float top = p[0] + fx * (p[1] - p[0]);
+                        float bot = p[w] + fx * (p[w + 1] - p[w]);
+                        float itm = (top + fy * (bot - top)) - c->a[yy * w + xx];
+                        A11 += ix * ix; A12 += ix * iy; A22 += iy * iy;
+                        b1 -= ix * itm; b2 -= iy * itm;
+                    }
+                }
+            } else if (y > 0 && y + 1 < c->h && x > 0 && x + 1 < c->w) {
+                int w = c->w;
+                for (dy = -1; dy <= 1; dy++) {
+                    int yy = y + dy;
+                    for (dx = -1; dx <= 1; dx++) {
+                        int xx = x + dx;
+                        float ix = c->ix[yy * w + xx];
+                        float iy = c->iy[yy * w + xx];
+                        float itm = sample_luma(c->b, w, c->h, (float)xx + uu, (float)yy + vv) - c->a[yy * w + xx];
+                        A11 += ix * ix; A12 += ix * iy; A22 += iy * iy;
+                        b1 -= ix * itm; b2 -= iy * itm;
+                    }
+                }
+            } else {
+                for (dy = -1; dy <= 1; dy++) {
+                    int yy = y + dy;
+                    if (yy < 0 || yy >= c->h) continue;
+                    for (dx = -1; dx <= 1; dx++) {
+                        int xx = x + dx;
+                        float ix, iy, itm;
+                        if (xx < 0 || xx >= c->w) continue;
+                        ix = c->ix[yy * c->w + xx];
+                        iy = c->iy[yy * c->w + xx];
+                        itm = sample_luma(c->b, c->w, c->h, (float)xx + uu, (float)yy + vv) - c->a[yy * c->w + xx];
+                        A11 += ix * ix; A12 += ix * iy; A22 += iy * iy;
+                        b1 -= ix * itm; b2 -= iy * itm;
+                    }
                 }
             }
             {

@@ -40,20 +40,20 @@ Same VM. Dense flow at 480x270:
 
 | threads | ms |
 | ---: | ---: |
-| 1 | 18.840 |
-| 2 | 12.035 |
-| 4 | 9.039 |
+| 1 | 12.597 |
+| 2 | 8.841 |
+| 4 | 6.926 |
 
-Block score at 480x270: 0.398 ms.
-cv2 Farneback at 480x270: 26.026 ms.
+Block score at 480x270: 0.407 ms.
+cv2 Farneback at 480x270: 26.064 ms.
 
-The 15 ms target is met at 2 and 4 threads. One thread is 18.840 ms.
+The 15 ms target is met at 1, 2 and 4 threads.
 
 A 2-pixel shift on a 48x64 pattern gave median flow 2.0, 0.0.
 
 ## WHAT DOES NOT WORK
 
-- One thread at 480x270 is 18.840 ms, over the 15 ms target. Two and four threads are under 15 ms.
+- One thread at 480x270 is 12.597 ms, under the 15 ms target on this VM. The i5-8250U was not measured.
 - The Lucas-Kanade window is 3x3. Large textureless areas stay near zero, and a 3x3 window is weak on thin edges.
 - Warp uses bilinear sampling and does not keep premultiplied edges exact.
 - Occlusion is a simple forward-backward length, not a learned mask.
