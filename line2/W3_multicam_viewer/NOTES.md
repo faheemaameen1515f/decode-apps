@@ -35,9 +35,10 @@ Keys: 1-9 switch, R record, A follow audio, Space play, arrows change the select
 
 Machine: this Windows VM, Edge headless, not the i5-8250U.
 
-30 draws of a 6-camera grid: min 0.00 ms, median 0.00 ms, max 0.20 ms.
+30 draws of a 6-camera grid: min 0.00 ms, median 0.00 ms, max 0.10 ms.
 
-`node test.js`: 21 checks, all passed.
+`node test.js`: 23 checks, all passed.
+`node hostile.js`: 100 hostile inputs, 0 failed.
 
 ## WHAT DOES NOT WORK
 
@@ -46,5 +47,5 @@ Machine: this Windows VM, Edge headless, not the i5-8250U.
 - Yellow and red are CSS borders. If preview equals program, the tile shows red only.
 - Cut time edit is a command. The list does not drag cuts on a timeline.
 - Audio follow is a flag and an index. This pack plays no sound.
-- Switching does not check `playing`. A switch while paused still changes program and can record a cut.
+- A switch while paused still changes program. A cut is recorded only when `playing` and `recording` are both true.
 - Tests stub the DOM and do not load pictures.

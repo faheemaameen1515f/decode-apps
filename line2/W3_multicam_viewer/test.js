@@ -121,6 +121,17 @@ function test_no_record_when_off() {
   p.c.destroy();
 }
 
+function test_no_cut_when_paused() {
+  var p = panel();
+  p.c.set({ cameras: cams(3), playing: false, recording: true, time: 1 });
+  var ev;
+  p.c.on("change", function (e) { ev = e; });
+  p.c.command("switchCamera", { camera: 1 });
+  assert(ev.after.program === 1, "paused switch still changes program");
+  assert(ev.after.cuts.length === 0, "paused switch does not record a cut");
+  p.c.destroy();
+}
+
 function test_keys() {
   var p = panel();
   p.c.set({ cameras: cams(4), recording: true, time: 1 });
@@ -160,7 +171,7 @@ function test_wrong_types() {
 }
 
 [
-  test_empty_and_cap, test_switch_and_record, test_audio_independent, test_change_cut,
+  test_empty_and_cap, test_switch_and_record, test_audio_independent, test_change_cut, test_no_cut_when_paused,
   test_no_record_when_off, test_keys, test_input_copy_destroy, test_wrong_types
 ].forEach(function (fn) {
   try { fn(); }

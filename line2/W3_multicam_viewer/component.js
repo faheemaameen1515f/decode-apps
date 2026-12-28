@@ -165,7 +165,7 @@
         s.preview = cam;
         s.program = cam;
         if (s.followAudio) s.audio = cam;
-        if (s.recording) s.cuts.push({ time: s.time, camera: cam });
+        if (s.recording && s.playing) s.cuts.push({ time: s.time, camera: cam });
       }
     } else if (name === "setPreview") {
       if (n && cam >= 0 && cam < n) s.preview = cam;
