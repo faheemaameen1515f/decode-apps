@@ -44,9 +44,9 @@ Keys: `1` list, `2` icon, arrows move selection, Ctrl+A selects the visible set,
 
 Machine: this Windows VM, Edge headless, not the i5-8250U. Demo holds 5000 items.
 
-60 list draws of the Day 1 bin: min 1.50 ms, median 1.80 ms, max 7.00 ms. Under the 8 ms gesture limit.
+60 list draws of the Day 1 bin: min 0.90 ms, median 1.10 ms, max 4.30 ms. Under the 8 ms gesture limit.
 
-`node test.js`: 77 checks, all passed. 5000-item set+draw stayed under the test 400 ms guard on the stub DOM, and drew fewer than 80 rows.
+`node test.js`: 78 checks, all passed. 5000-item set+draw stayed under the test 400 ms guard on the stub DOM, and drew fewer than 80 rows.
 `node hostile.js`: 100 hostile inputs, 0 failed.
 
 ## WHAT DOES NOT WORK
@@ -58,5 +58,5 @@ Machine: this Windows VM, Edge headless, not the i5-8250U. Demo holds 5000 items
 - Drag the right edge of a column header to resize it. Escape restores the width. Shift-click a header hides that column. The last visible column stays shown.
 - Rename focuses the name field when F2 or double-click starts it.
 - Tests use a stub DOM. They do not check thumbnail pixels.
-- Search is a plain substring of name, codec, label, and type. It is not fuzzy.
+- Search splits on spaces. Every word must appear in name, codec, label, or type. It is not fuzzy.
 - Nested bins follow parent links. A cycle is skipped after the first visit so draw cannot recurse forever.

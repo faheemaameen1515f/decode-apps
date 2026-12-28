@@ -171,7 +171,12 @@
       if (state.filters.missing && !it.missing) continue;
       if (q) {
         var hay = (it.name + " " + it.codec + " " + it.label + " " + it.type).toLowerCase();
-        if (hay.indexOf(q) < 0) continue;
+        var tokens = q.split(/\s+/);
+        var miss = false, ti;
+        for (ti = 0; ti < tokens.length; ti++) {
+          if (tokens[ti] && hay.indexOf(tokens[ti]) < 0) miss = true;
+        }
+        if (miss) continue;
       }
       list.push(it);
     }

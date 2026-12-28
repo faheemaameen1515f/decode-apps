@@ -174,6 +174,11 @@ function test_bin_and_search() {
   assert(p.c.visible().length === 0, "no hits");
   p.c.set({ items: [{ id: "1", name: "Alpha", codec: "prores", label: "blue", type: "video" }], search: "prores" });
   assert(p.c.visible().length === 1, "search matches codec");
+  p.c.set({ items: [
+    { id: "1", name: "Alpha take", codec: "prores", label: "blue", type: "video" },
+    { id: "2", name: "Beta take", codec: "h264", label: "blue", type: "video" }
+  ], search: "alpha prores" });
+  assert(p.c.visible().length === 1 && p.c.visible()[0].id === "1", "search needs every word");
   p.c.destroy();
 }
 
