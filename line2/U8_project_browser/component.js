@@ -323,7 +323,11 @@
     this.viewScroll = this.state.scroll;
     this.draw();
   };
-  Browser.prototype.get = function () { return clone(this.state); };
+  Browser.prototype.get = function () {
+    var s = clone(this.state);
+    if (this._scrub) s.scrub = { id: this._scrub.id, frame: this._scrub.frame };
+    return s;
+  };
   Browser.prototype.on = function (name, fn) {
     if (!this.listeners[name]) this.listeners[name] = [];
     this.listeners[name].push(fn);

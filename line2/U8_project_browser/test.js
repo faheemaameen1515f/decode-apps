@@ -252,6 +252,7 @@ function test_icon_view() {
   p.c.draw();
   var img = p.c.icons.children[0].children[0].children[0];
   assert(img && img.src === "f2", "hover scrub stays after draw, got " + (img && img.src));
+  assert(p.c.get().scrub && p.c.get().scrub.id === card.getAttribute("data-item") && p.c.get().scrub.frame === 2, "get reports hover scrub");
   p.c.destroy();
 }
 
