@@ -205,6 +205,9 @@ function test_rename() {
   var before = ev;
   p.c.command("rename", { id: "1", name: "   " });
   assert(ev === before, "empty rename rejected");
+  p.c.set({ items: [{ id: "1", name: "Old" }], selected: ["1"] });
+  p.c.rootEl.dispatchEvent({ type: "keydown", target: p.c.rootEl, key: "F2", bubbles: true, preventDefault: function () {} });
+  assert(document.activeElement && document.activeElement.getAttribute("data-rename") === "1", "rename field takes focus");
   p.c.destroy();
 }
 

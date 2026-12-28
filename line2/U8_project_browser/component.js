@@ -394,7 +394,14 @@
   Browser.prototype.draw = function () {
     if (!this.alive) return;
     var v = this.view();
-    var vis = visibleItems(v);
+    var visKey = v.currentBin + "|" + v.search + "|" + v.filters.type + "|" + v.filters.label + "|" + v.filters.missing + "|" + v.filters.children + "|" + v.sort.column + "|" + v.sort.dir + "|" + v.items.length;
+    var vis;
+    if (this._visState === v && this._visKey === visKey && this._vis) vis = this._vis;
+    else {
+      vis = visibleItems(v);
+      this._visState = v;
+      this._visKey = visKey;
+    }
     this._vis = vis;
     if (document.activeElement !== this.search) this.search.value = v.search;
     this.typeSel.value = v.filters.type;
@@ -417,6 +424,9 @@
   };
 
   Browser.prototype._drawBins = function (v) {
+    var binKey = v.currentBin + "|" + v.bins.map(function (b) { return b.id + ":" + b.name + ":" + b.parent; }).join(",");
+    if (this._binKey === binKey) return;
+    this._binKey = binKey;
     this.binsEl.innerHTML = "";
     var self = this;
     function add(id, name, depth) {
@@ -441,8 +451,10 @@
   };
 
   Browser.prototype._viewH = function () {
+    if (this._scrollH) return this._scrollH;
     var r = this.scroll.getBoundingClientRect ? this.scroll.getBoundingClientRect() : null;
-    return r && r.height ? r.height : 480;
+    this._scrollH = r && r.height ? r.height : 480;
+    return this._scrollH;
   };
 
   Browser.prototype._drawList = function (v, vis) {
@@ -455,21 +467,41 @@
     var count = Math.ceil(h / ROW_H) + 6;
     var end = Math.min(vis.length, start + count);
     this.rows.style.transform = "translateY(" + (start * ROW_H) + "px)";
-    this.rows.innerHTML = "";
+    var need = end - start;
+    while (this.rows.children.length > need) {
+      var extra = this.rows.children[this.rows.children.length - 1];
+      var beforeLen = this.rows.children.length;
+      this.rows.removeChild(extra);
+      if (this.rows.children.length === beforeLen) this.rows.children.pop();
+    }
     var i, it, row, c, cell;
     for (i = start; i < end; i++) {
       it = vis[i];
-      row = el("div", "dc-pb-row" + (v.selected.indexOf(it.id) >= 0 ? " sel" : "") + (it.missing ? " missing" : ""));
+      row = this.rows.children[i - start];
+      if (!row) {
+        row = el("div", "dc-pb-row");
+        for (c = 0; c < COLS.length; c++) {
+          cell = el("div", "dc-pb-cell" + (COLS[c].id === "name" ? " name" : ""));
+          row.appendChild(cell);
+        }
+        this.rows.appendChild(row);
+      }
+      row.className = "dc-pb-row" + (v.selected.indexOf(it.id) >= 0 ? " sel" : "") + (it.missing ? " missing" : "");
       row.setAttribute("data-item", it.id);
       for (c = 0; c < COLS.length; c++) {
-        cell = el("div", "dc-pb-cell" + (COLS[c].id === "name" ? " name" : ""));
+        cell = row.children[c];
         cell.style.width = this._colW(COLS[c].id) + "px";
+        cell.innerHTML = "";
         if (COLS[c].id === "name") {
           if (this.renameId === it.id) {
             var inp = el("input", "dc-pb-rename");
             inp.value = it.name;
             inp.setAttribute("data-rename", it.id);
             cell.appendChild(inp);
+            if (this._renameFocus !== it.id && inp.focus) {
+              this._renameFocus = it.id;
+              inp.focus();
+            }
           } else cell.textContent = it.name;
         } else if (COLS[c].id === "label") {
           var chip = el("span", "dc-pb-label");
@@ -482,9 +514,7 @@
         else if (COLS[c].id === "codec") cell.textContent = it.codec;
         else if (COLS[c].id === "usage") cell.textContent = String(it.usage);
         else cell.textContent = it.missing ? TEXT.missing : TEXT.ok;
-        row.appendChild(cell);
       }
-      this.rows.appendChild(row);
     }
     this._drawnRows = end - start;
   };
@@ -660,6 +690,7 @@
     var k = e.key;
     if (k === "Escape") {
       this.renameId = null;
+      this._renameFocus = null;
       if (this._resize) {
         this.colW[this._resize.id] = this._resize.startW;
         this._resize = null;

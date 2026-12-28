@@ -43,9 +43,9 @@ Keys: `1` list, `2` icon, arrows move selection, Ctrl+A selects the visible set,
 
 Machine: this Windows VM, Edge headless, not the i5-8250U. Demo holds 5000 items.
 
-60 list draws of the Day 1 bin: min 2.70 ms, median 3.00 ms, max 5.20 ms. Under the 8 ms gesture limit.
+60 list draws of the Day 1 bin: min 1.00 ms, median 1.50 ms, max 5.60 ms. Under the 8 ms gesture limit.
 
-`node test.js`: 71 checks, all passed. 5000-item set+draw stayed under the test 400 ms guard on the stub DOM, and drew fewer than 80 rows.
+`node test.js`: 72 checks, all passed. 5000-item set+draw stayed under the test 400 ms guard on the stub DOM, and drew fewer than 80 rows.
 `node hostile.js`: 100 hostile inputs, 0 failed.
 
 ## WHAT DOES NOT WORK
@@ -55,7 +55,7 @@ Machine: this Windows VM, Edge headless, not the i5-8250U. Demo holds 5000 items
 - Hover scrub changes the `<img>` src in the live DOM. It does not write state. A later `draw()` puts the thumb back.
 - Drag-out is a pointer-move threshold, not the HTML5 drag-and-drop API. The program must start its own drag from the event.
 - Drag the right edge of a column header to resize it. Escape restores the width. Columns cannot be hidden.
-- Rename field is not auto-focused in every host.
+- Rename focuses the name field when F2 or double-click starts it.
 - Tests use a stub DOM. They do not check thumbnail pixels.
 - Search is a plain substring, not fuzzy.
 - Nested bins follow parent links. A cycle is skipped after the first visit so draw cannot recurse forever.
