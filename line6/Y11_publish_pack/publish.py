@@ -109,20 +109,42 @@ def _stamp(t):
 
 
 def _srt(words, shift=0.0, clip_a=None, clip_b=None):
-    rows = []
-    n = 1
+    kept = []
     for w in words:
         if clip_a is not None and w["b"] <= clip_a:
             continue
         if clip_b is not None and w["a"] >= clip_b:
             continue
-        a = w["a"] - shift
-        b = w["b"] - shift
+        kept.append(w)
+    groups = []
+    cur = []
+    for w in kept:
+        if not cur:
+            cur = [w]
+            continue
+        text_len = sum(len(x["raw"]) + 1 for x in cur) + len(w["raw"])
+        span = w["b"] - cur[0]["a"]
+        gap = w["a"] - cur[-1]["b"]
+        same_line = w["line"] == cur[-1]["line"]
+        if (not same_line) or text_len > 42 or span > 2.4 or gap > 0.55:
+            groups.append(cur)
+            cur = [w]
+        else:
+            cur.append(w)
+    if cur:
+        groups.append(cur)
+    rows = []
+    for n, group in enumerate(groups, start=1):
+        a = group[0]["a"]
+        b = group[-1]["b"]
         if clip_a is not None:
-            a = max(0.0, w["a"] - clip_a)
-            b = max(a + 0.04, min(w["b"], clip_b if clip_b is not None else w["b"]) - clip_a)
-        rows.append("%s\n%s --> %s\n%s\n" % (n, _stamp(a), _stamp(b), w["raw"]))
-        n += 1
+            a = max(0.0, a - clip_a)
+            b = max(a + 0.04, min(b, clip_b if clip_b is not None else b) - clip_a)
+        else:
+            a = a - shift
+            b = b - shift
+        text = " ".join(x["raw"] for x in group)
+        rows.append("%s\n%s --> %s\n%s\n" % (n, _stamp(a), _stamp(b), text))
     return "\n".join(rows)
 
 

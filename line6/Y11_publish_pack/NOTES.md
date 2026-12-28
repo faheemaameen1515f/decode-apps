@@ -35,6 +35,6 @@ Run on this VM, 28 Dec 2026. `python test_publish.py`: all 6 tests passed.
 - Search words drop a short stop list. A useful short word such as "dar" is kept only because it has 3 letters; "hum" is dropped.
 - The pinned question is the first spoken line that looks like a question. If the talk never asks one, the first six words get a question mark.
 - Description is the transcript joined with spaces. It is a skeleton, not a finished YouTube description.
-- Subtitles are one word per cue. They are not grouped into readable lines.
+- Subtitles group words on the same line, up to 42 characters or 2.4 s. A fast talker can still get a cue that is hard to read on a phone.
 - The checklist does not know thumbnail, end screen, or cards. It only checks title, words, chapters, subtitles, description length, and a question.
 - Python 3.12 was used here. The line asks for 3.13.
