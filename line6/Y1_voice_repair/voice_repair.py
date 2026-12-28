@@ -812,7 +812,7 @@ def detect_noise(x, sr, params, pauses, n_fft, hop):
     )
 
 
-def repair_noise(x, noise_mag, params, n_fft, hop):
+def repair_noise(x, noise_mag, params, n_fft, hop, sr):
     spec, window = stft(x, n_fft, hop)
     mag = np.abs(spec)
     phase = np.angle(spec)
@@ -824,6 +824,11 @@ def repair_noise(x, noise_mag, params, n_fft, hop):
     gain = np.maximum(gain, floor)
     gain = np.minimum(gain, 1.0)
     gain = np.maximum(gain, reduce)
+    # Keep the speech body. Mid bins may not fall as far as the hiss band.
+    freqs = np.linspace(0.0, sr * 0.5, mag.shape[1])
+    mid = (freqs >= 300.0) & (freqs <= 3000.0)
+    if np.any(mid):
+        gain[:, mid] = np.maximum(gain[:, mid], 0.62)
     sm = gain.copy()
     for i in range(1, gain.shape[0]):
         sm[i] = 0.60 * sm[i - 1] + 0.40 * gain[i]
@@ -983,7 +988,7 @@ def repair(audio, sr, words=None, lines=None, params=None):
         maybe_apply("sibilance", sib, lambda sig, use: repair_sibilance(sig, sr, use, params))
         maybe_apply("echo", echoes, lambda sig, use: repair_echo(sig, use))
         if noise_mag is not None:
-            maybe_apply("noise", noises, lambda sig, use: repair_noise(sig, noise_mag, params, n_fft, hop))
+            maybe_apply("noise", noises, lambda sig, use: repair_noise(sig, noise_mag, params, n_fft, hop, sr))
         result["left_alone"] = not any(applied.values())
     else:
         y = x.copy()

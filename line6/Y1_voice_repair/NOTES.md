@@ -37,9 +37,9 @@ Run on this VM, 28 Dec 2026.
 | test file tiny set | precision 1.000, recall 1.000 |
 | clean 0.45 s voice, max change | 0 (left alone) |
 | clean damage total | 1.15e-12 |
-| noise pause rms before / after | 0.0204 / 0.0107 |
-| speech-region corr after that denoise | 0.971 |
-| denoise damage total / hollow / watery / mid_loss | 0.166 / 0.191 / 0.000 / 0.362 |
+| noise pause rms before / after | 0.0204 / 0.0117 |
+| speech-region corr after that denoise | 0.993 |
+| denoise damage total / hollow / watery / mid_loss | 0.168 / 0.307 / 0.000 / 0.252 |
 | 3.0 s clean voice, 16 kHz | 38.5 ms |
 | 3.0 s clean voice, 48 kHz | 98.1 ms |
 | 1.2 s mixed take, 48 kHz | 62.9 ms |
@@ -50,7 +50,7 @@ Run on this VM, 28 Dec 2026.
 
 ## WHAT DOES NOT WORK
 
-- Denoise does not drive pause noise to zero. On the measured clip, pause rms fell from 0.0204 to 0.0107. Mid-band energy also dropped (mid_loss 0.362). Speech-region correlation stayed 0.971, but a quiet talker under heavy hiss will lose some body.
+- Denoise does not drive pause noise to zero. On the measured clip, pause rms fell from 0.0204 to 0.0117. Mid bins are held at gain 0.62 or higher, so mid_loss is 0.252. A quiet talker under heavy hiss can still lose some body.
 - Echo repair is one inverse comb at one delay. Late reverb with many reflections is only partly reduced. A wrong delay is refused when the cepstrum peak is weak; a strong musical tone can still look like a delay.
 - Hum notches are narrow, but a voice harmonic that sits on 100, 150, 200 Hz can lose a little energy when 50 Hz hum is real.
 - Declip uses a local parabola. Peaks that were crushed for more than about 20 ms are only partly restored.
