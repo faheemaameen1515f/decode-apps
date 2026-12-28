@@ -1,0 +1,5 @@
+{
+  "sr": 16000,
+  "n": 4800,
+  "note": "example_in.npy is 0.30 s of synthetic voice at 16 kHz with one mouth click at sample 1200"
+}

@@ -1,0 +1,31 @@
+{
+  "sr": 16000,
+  "proposals": [
+    {
+      "kind": "click",
+      "a": 0.0749375,
+      "b": 0.075125,
+      "score": 0.99,
+      "why": "short spike 0.19 ms, prediction error 117.8 times local spread"
+    }
+  ],
+  "applied": {
+    "click": true,
+    "clip": false,
+    "plosive": false,
+    "hum": false,
+    "sibilance": false,
+    "echo": false,
+    "noise": false
+  },
+  "left_alone": false,
+  "damage": {
+    "total": 0.14105061760459545,
+    "corr": 0.9699048311424527,
+    "hollow": 0.3521530341932116,
+    "watery": 0.0,
+    "lsd": 0.1692910902280704,
+    "mid_loss": 0.11801569115543986
+  },
+  "notes": []
+}
