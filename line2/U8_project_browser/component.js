@@ -20,7 +20,8 @@
     panel: "Project",
     typeAll: "All types",
     labelAll: "All labels",
-    missingOnly: "Missing only"
+    missingOnly: "Missing only",
+    children: "Children"
   };
 
   var COLS = [
@@ -96,7 +97,7 @@
       items: [],
       sort: { column: "name", dir: "asc" },
       search: "",
-      filters: { type: "", label: "", missing: false },
+      filters: { type: "", label: "", missing: false, children: false },
       selected: [],
       scroll: 0
     };
@@ -117,6 +118,7 @@
     d.filters.type = f.type == null ? "" : String(f.type);
     d.filters.label = f.label == null ? "" : String(f.label);
     d.filters.missing = !!f.missing;
+    d.filters.children = !!f.children;
     d.selected = Array.isArray(s.selected) ? s.selected.map(String) : [];
     d.scroll = Math.max(0, num(s.scroll, 0));
     return d;
@@ -137,14 +139,33 @@
     return String(n | 0) + " B";
   }
 
+  function binScope(state) {
+    var want = {};
+    want[state.currentBin] = true;
+    if (!state.filters.children) return want;
+    var changed = true, guard = 0, i, b;
+    while (changed && guard < state.bins.length + 2) {
+      changed = false;
+      guard++;
+      for (i = 0; i < state.bins.length; i++) {
+        b = state.bins[i];
+        if (want[b.parent] && !want[b.id]) {
+          want[b.id] = true;
+          changed = true;
+        }
+      }
+    }
+    return want;
+  }
+
   function visibleItems(state) {
     var q = state.search.toLowerCase();
-    var bin = state.currentBin;
+    var want = binScope(state);
     var list = [];
     var i, it;
     for (i = 0; i < state.items.length; i++) {
       it = state.items[i];
-      if (it.bin !== bin) continue;
+      if (!want[it.bin]) continue;
       if (state.filters.type && it.type !== state.filters.type) continue;
       if (state.filters.label && it.label !== state.filters.label) continue;
       if (state.filters.missing && !it.missing) continue;
@@ -200,6 +221,7 @@
     this.btnList = el("button", "dc-pb-btn", { type: "button", text: TEXT.list, title: TEXT.list + " (1)" });
     this.btnIcon = el("button", "dc-pb-btn", { type: "button", text: TEXT.icon, title: TEXT.icon + " (2)" });
     this.btnMissing = el("button", "dc-pb-btn", { type: "button", text: TEXT.missingOnly, title: TEXT.missingOnly });
+    this.btnChildren = el("button", "dc-pb-btn", { type: "button", text: TEXT.children, title: TEXT.children });
     this.typeSel = el("select", "dc-pb-btn");
     ["", "video", "audio", "image", "sequence"].forEach(function (t) {
       var o = document.createElement("option");
@@ -218,6 +240,7 @@
     top.appendChild(this.typeSel);
     top.appendChild(this.labelSel);
     top.appendChild(this.btnMissing);
+    top.appendChild(this.btnChildren);
     top.appendChild(this.btnList);
     top.appendChild(this.btnIcon);
     rootEl.appendChild(top);
@@ -316,7 +339,7 @@
       { name: "setView", label: "List or icon view", keys: "1 / 2", args: { view: "list" } },
       { name: "setBin", label: "Open bin", keys: "Click", args: { id: "root" } },
       { name: "setSearch", label: "Search", keys: "Ctrl+F", args: { text: "" } },
-      { name: "setFilter", label: "Set filter", keys: "", args: { type: "", label: "", missing: false } },
+      { name: "setFilter", label: "Set filter", keys: "", args: { type: "", label: "", missing: false, children: false } },
       { name: "setSort", label: "Sort column", keys: "Click header", args: { column: "name" } },
       { name: "select", label: "Select items", keys: "Click", args: { ids: [] } },
       { name: "rename", label: "Rename item", keys: "F2", args: { id: "", name: "" } },
@@ -336,6 +359,7 @@
       if (args.type != null) s.filters.type = String(args.type);
       if (args.label != null) s.filters.label = String(args.label);
       if (args.missing != null) s.filters.missing = !!args.missing;
+      if (args.children != null) s.filters.children = !!args.children;
     } else if (name === "setSort") {
       var col = args.column;
       if (COLS.some(function (c) { return c.id === col; })) {
@@ -378,6 +402,7 @@
     this.btnList.setAttribute("aria-pressed", v.view === "list" ? "true" : "false");
     this.btnIcon.setAttribute("aria-pressed", v.view === "icon" ? "true" : "false");
     this.btnMissing.setAttribute("aria-pressed", v.filters.missing ? "true" : "false");
+    this.btnChildren.setAttribute("aria-pressed", v.filters.children ? "true" : "false");
     this._drawBins(v);
     this.head.style.display = v.view === "list" ? "flex" : "none";
     COLS.forEach(function (c, i) {
@@ -515,6 +540,7 @@
       if (t === this.btnList) return { kind: "view", id: "list" };
       if (t === this.btnIcon) return { kind: "view", id: "icon" };
       if (t === this.btnMissing) return { kind: "missing" };
+      if (t === this.btnChildren) return { kind: "children" };
       if (t.getAttribute) {
         if (t.getAttribute("data-bin")) return { kind: "bin", id: t.getAttribute("data-bin") };
         if (t.getAttribute("data-col")) return { kind: "col", id: t.getAttribute("data-col") };
@@ -534,6 +560,7 @@
     if (!hit) return;
     if (hit.kind === "view") { this.command("setView", { view: hit.id }); return; }
     if (hit.kind === "missing") { this.command("setFilter", { missing: !this.state.filters.missing }); return; }
+    if (hit.kind === "children") { this.command("setFilter", { children: !this.state.filters.children }); return; }
     if (hit.kind === "bin") { this.command("setBin", { id: hit.id }); return; }
     if (hit.kind === "col") {
       var head = null, hi;

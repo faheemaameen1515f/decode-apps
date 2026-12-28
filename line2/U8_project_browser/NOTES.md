@@ -18,10 +18,10 @@ c.destroy();
 
 - `view`: `list` or `icon`
 - `bins[]`: `{id, name, parent}` (`parent` is `root` or another bin id)
-- `currentBin`: `root` shows items whose bin is `root`; any other id shows items in that bin only
+- `currentBin`: `root` shows items whose bin is `root`; any other id shows items in that bin only. `filters.children` also shows items in nested bins.
 - `items[]`: id, name, bin, type, duration (seconds), fps, size (bytes), codec, label, usage, missing, `in`/`out` in 0..1, thumb URL, `frames[]` URLs for hover scrub
 - `sort`: `{column, dir}`
-- `search`, `filters`: `{type, label, missing}`
+- `search`, `filters`: `{type, label, missing, children}`
 - `selected`: ids
 - `scroll`: optional start scroll
 
@@ -45,13 +45,13 @@ Machine: this Windows VM, Edge headless, not the i5-8250U. Demo holds 5000 items
 
 60 list draws of the Day 1 bin: min 2.70 ms, median 3.00 ms, max 5.20 ms. Under the 8 ms gesture limit.
 
-`node test.js`: 69 checks, all passed. 5000-item set+draw stayed under the test 400 ms guard on the stub DOM, and drew fewer than 80 rows.
+`node test.js`: 71 checks, all passed. 5000-item set+draw stayed under the test 400 ms guard on the stub DOM, and drew fewer than 80 rows.
 `node hostile.js`: 100 hostile inputs, 0 failed.
 
 ## WHAT DOES NOT WORK
 
-- A bin shows only items whose `bin` matches. There is no "this bin and children" mode.
-- The top bar filters type, label, and missing.
+- A bin shows items whose `bin` matches. The Children button also shows items in nested bins.
+- The top bar filters type, label, missing, and children.
 - Hover scrub changes the `<img>` src in the live DOM. It does not write state. A later `draw()` puts the thumb back.
 - Drag-out is a pointer-move threshold, not the HTML5 drag-and-drop API. The program must start its own drag from the event.
 - Drag the right edge of a column header to resize it. Escape restores the width. Columns cannot be hidden.
