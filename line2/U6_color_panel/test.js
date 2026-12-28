@@ -513,6 +513,7 @@ function test_two_hundred_looks() {
   var t1 = Date.now();
   assert(p.c.get().looks.length === 200, "200 looks kept");
   assert(t1 - t0 < 250, "200 looks set+draw under 250 ms in the test host, got " + (t1 - t0));
+  assert(p.c.lookGrid.children.length <= 48, "200 looks draw a window, got " + p.c.lookGrid.children.length);
   var first = p.c.lookGrid.children[0];
   p.c.draw();
   assert(p.c.lookGrid.children[0] === first, "same looks reuse the grid cards");

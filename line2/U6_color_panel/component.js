@@ -597,6 +597,8 @@
     this.rootEl.addEventListener("keydown", this._bound.key);
     this.rootEl.addEventListener("dblclick", this._bound.dbl);
     this.rootEl.addEventListener("change", this._bound.input);
+    this._bound.lookScroll = function () { self._lookKey = null; self.draw(); };
+    this.lookGrid.addEventListener("scroll", this._bound.lookScroll);
   };
 
   ColorPanel.prototype._unbind = function () {
@@ -611,6 +613,7 @@
     this.rootEl.removeEventListener("keydown", this._bound.key);
     this.rootEl.removeEventListener("dblclick", this._bound.dbl);
     this.rootEl.removeEventListener("change", this._bound.input);
+    this.lookGrid.removeEventListener("scroll", this._bound.lookScroll);
   };
 
   ColorPanel.prototype.set = function (state) {
@@ -965,11 +968,19 @@
     this._paintTrack({ min: 0, max: 1, thumb: this.lookIntThumb, fill: this.lookIntFill, input: this.lookIntNum }, v.lookIntensity);
     this.lookIntFill.style.background = "var(--blue)";
     this.lookEmpty.style.display = v.looks.length ? "none" : "block";
-    var key = v.looks.map(function (look) { return look.id + "\t" + look.name + "\t" + look.thumb; }).join("\n");
+    var start = 0;
+    var limit = v.looks.length;
+    if (v.looks.length > 48) {
+      var top = this.lookGrid.scrollTop || 0;
+      start = Math.max(0, Math.floor(top / 72) * 4 - 4);
+      limit = Math.min(v.looks.length, start + 48);
+    }
+    var shown = v.looks.slice(start, limit);
+    var key = start + "|" + shown.map(function (look) { return look.id + "\t" + look.name + "\t" + look.thumb; }).join("\n");
     if (this._lookKey !== key) {
       this._lookKey = key;
       this.lookGrid.innerHTML = "";
-      v.looks.forEach(function (look) {
+      shown.forEach(function (look) {
         var card = el("div", "dc-cp-look");
         card.setAttribute("data-look", look.id);
         card.setAttribute("title", look.name);
