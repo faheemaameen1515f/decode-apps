@@ -63,6 +63,7 @@
       tool: "select",
       time: 0,
       transform: { x: 0.5, y: 0.5, scaleX: 1, scaleY: 1, rotation: 0, anchorX: 0.5, anchorY: 0.5 },
+      bounds: { w: 0.4, h: 0.4 },
       crop: { l: 0, t: 0, r: 1, b: 1 },
       masks: [],
       motion: [],
@@ -93,6 +94,8 @@
       anchorX: num(t.anchorX, 0.5),
       anchorY: num(t.anchorY, 0.5)
     };
+    var bd = s.bounds && typeof s.bounds === "object" ? s.bounds : {};
+    d.bounds = { w: Math.max(0.01, num(bd.w, 0.4)), h: Math.max(0.01, num(bd.h, 0.4)) };
     var c = s.crop && typeof s.crop === "object" ? s.crop : {};
     d.crop = {
       l: clamp(num(c.l, 0), 0, 1), t: clamp(num(c.t, 0), 0, 1),
@@ -476,8 +479,10 @@
 
   Overlay.prototype._box = function (v) {
     var t = v.transform;
-    var hw = 0.2 * t.scaleX;
-    var hh = 0.2 * t.scaleY;
+    var bw = v.bounds && v.bounds.w ? v.bounds.w : 0.4;
+    var bh = v.bounds && v.bounds.h ? v.bounds.h : 0.4;
+    var hw = (bw / 2) * t.scaleX;
+    var hh = (bh / 2) * t.scaleY;
     return { cx: t.x, cy: t.y, hw: hw, hh: hh, rot: t.rotation * Math.PI / 180, ax: t.anchorX, ay: t.anchorY };
   };
 
@@ -618,9 +623,22 @@
     this.preview = clone(this.state);
     this.drag = { before: clone(this.state), start: loc, startComp: comp, moved: false, handle: null };
     if (v.tool === "hand") this.drag.handle = { kind: "pan" };
-    else if (v.tool === "crop") this.drag.handle = { kind: "crop" };
     else if (v.trim.enabled && Math.abs(this.toScreen(v.trim.cut, 0.5, v).x - loc.x) < 6) this.drag.handle = { kind: "trim" };
-    else {
+    else if (v.show.rulers && loc.y >= 24 && loc.y <= 40 && loc.x > 18) {
+      var hid = "g" + this.preview.guides.length;
+      this.preview.guides.push({ id: hid, axis: "h", pos: clamp(comp.y, 0, 1) });
+      this.drag.handle = { kind: "guide", id: hid, axis: "h" };
+      this.drag.moved = true;
+    } else if (v.show.rulers && loc.x >= 0 && loc.x <= 18 && loc.y > 40) {
+      var vid = "g" + this.preview.guides.length;
+      this.preview.guides.push({ id: vid, axis: "v", pos: clamp(comp.x, 0, 1) });
+      this.drag.handle = { kind: "guide", id: vid, axis: "v" };
+      this.drag.moved = true;
+    } else if (v.tool === "mask") {
+      var kind = e.shiftKey ? "ellipse" : "rect";
+      this.preview.masks.push(cleanMask({ type: kind, x: comp.x, y: comp.y, w: 0.01, h: 0.01 }, this.preview.masks.length));
+      this.drag.handle = { kind: "maskNew", index: this.preview.masks.length - 1 };
+    } else {
       var gi, g, gp, edge = null;
       for (gi = 0; gi < v.guides.length; gi++) {
         g = v.guides[gi];
@@ -635,6 +653,7 @@
         else if (Math.abs(loc.x - cr.x) < 6) edge = { kind: "cropEdge", edge: "r" };
         else if (Math.abs(loc.y - cl.y) < 6) edge = { kind: "cropEdge", edge: "t" };
         else if (Math.abs(loc.y - cr.y) < 6) edge = { kind: "cropEdge", edge: "b" };
+        else edge = { kind: "cropNew" };
       }
       this.drag.handle = edge || this._hitHandle(loc.x, loc.y, v) || { kind: "move" };
     }
@@ -657,19 +676,36 @@
       v.transform.x = sn.x;
       v.transform.y = sn.y;
     } else if (h.kind === "scale") {
-      var sx = Math.max(0.01, Math.abs(comp.x - v.transform.x) / 0.2);
-      var sy = Math.max(0.01, Math.abs(comp.y - v.transform.y) / 0.2);
+      var bw = (v.bounds && v.bounds.w ? v.bounds.w : 0.4) / 2;
+      var bh = (v.bounds && v.bounds.h ? v.bounds.h : 0.4) / 2;
+      var sx = Math.max(0.01, Math.abs(comp.x - v.transform.x) / bw);
+      var sy = Math.max(0.01, Math.abs(comp.y - v.transform.y) / bh);
       if (e.shiftKey) sx = sy = Math.max(sx, sy);
       v.transform.scaleX = sx;
       v.transform.scaleY = sy;
     } else if (h.kind === "rotate") {
-      v.transform.rotation = Math.atan2(comp.y - v.transform.anchorY, comp.x - v.transform.anchorX) * 180 / Math.PI;
+      var ang = Math.atan2(comp.y - v.transform.anchorY, comp.x - v.transform.anchorX) * 180 / Math.PI;
+      if (this.drag.rot0 == null) {
+        this.drag.rot0 = this.drag.before.transform.rotation;
+        this.drag.ang0 = ang;
+      }
+      v.transform.rotation = this.drag.rot0 + (ang - this.drag.ang0);
+    } else if (h.kind === "maskNew") {
+      var m = v.masks[h.index];
+      if (m) {
+        m.x = Math.min(this.drag.startComp.x, comp.x);
+        m.y = Math.min(this.drag.startComp.y, comp.y);
+        m.w = Math.max(0.01, Math.abs(comp.x - this.drag.startComp.x));
+        m.h = Math.max(0.01, Math.abs(comp.y - this.drag.startComp.y));
+      }
     } else if (h.kind === "anchor") {
       v.transform.anchorX = comp.x;
       v.transform.anchorY = comp.y;
-    } else if (h.kind === "crop") {
-      v.crop.r = clamp(comp.x, 0, 1);
-      v.crop.b = clamp(comp.y, 0, 1);
+    } else if (h.kind === "cropNew") {
+      v.crop.l = clamp(Math.min(this.drag.startComp.x, comp.x), 0, 1);
+      v.crop.t = clamp(Math.min(this.drag.startComp.y, comp.y), 0, 1);
+      v.crop.r = clamp(Math.max(this.drag.startComp.x, comp.x), 0, 1);
+      v.crop.b = clamp(Math.max(this.drag.startComp.y, comp.y), 0, 1);
     } else if (h.kind === "cropEdge") {
       v.crop[h.edge] = clamp(h.edge === "l" || h.edge === "r" ? comp.x : comp.y, 0, 1);
     } else if (h.kind === "guide") {
@@ -697,7 +733,21 @@
     var after = normalize(this.preview || this.state);
     this.preview = null;
     this.drag = null;
-    if (!drag.moved) { this.draw(); return; }
+    if (!drag.moved) {
+      if (drag.handle && drag.handle.kind === "maskNew") {
+        var mm = after.masks[drag.handle.index];
+        if (mm) {
+          mm.x = clamp(drag.startComp.x - 0.1, 0, 0.8);
+          mm.y = clamp(drag.startComp.y - 0.1, 0, 0.8);
+          mm.w = 0.2;
+          mm.h = 0.2;
+          after = normalize(after);
+        }
+      } else {
+        this.draw();
+        return;
+      }
+    }
     this.pending = after;
     this.draw();
     this._emit({ type: drag.handle.kind, args: { handle: drag.handle.kind }, before: drag.before, after: after });

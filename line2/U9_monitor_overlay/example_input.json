@@ -5,6 +5,7 @@
   "tool": "select",
   "time": 1,
   "transform": { "x": 0.5, "y": 0.5, "scaleX": 1, "scaleY": 1, "rotation": 12, "anchorX": 0.5, "anchorY": 0.5 },
+  "bounds": { "w": 0.4, "h": 0.4 },
   "crop": { "l": 0, "t": 0, "r": 1, "b": 1 },
   "masks": [{ "id": "m1", "type": "rect", "x": 0.2, "y": 0.2, "w": 0.25, "h": 0.3 }],
   "motion": [{ "t": 0, "x": 0.3, "y": 0.4 }, { "t": 1, "x": 0.5, "y": 0.45 }],

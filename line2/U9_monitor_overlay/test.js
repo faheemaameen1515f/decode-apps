@@ -264,6 +264,40 @@ function test_wrong_types() {
   p.c.destroy();
 }
 
+function test_bounds_and_mask_tool() {
+  var p = panel();
+  p.c.set({ bounds: { w: 0.6, h: 0.3 }, tool: "mask", masks: [] });
+  assert(p.c.get().bounds.w === 0.6, "layer bounds kept");
+  var ev;
+  p.c.on("change", function (e) { ev = e; });
+  p.c.canvas.dispatchEvent({ type: "pointerdown", target: p.c.canvas, clientX: 200, clientY: 120, bubbles: true });
+  windowObj.dispatch({ type: "pointermove", clientX: 280, clientY: 180 });
+  windowObj.dispatch({ type: "pointerup", clientX: 280, clientY: 180 });
+  assert(ev && ev.after.masks.length === 1, "mask drag adds a rect");
+  assert(ev.after.masks[0].w > 0.05 && ev.after.masks[0].h > 0.05, "mask drag sizes the rect");
+  p.c.destroy();
+}
+
+function test_crop_and_ruler_guide() {
+  var p = panel();
+  p.c.set({ tool: "crop", crop: { l: 0, t: 0, r: 1, b: 1 }, show: { rulers: true, grid: false, safe169: true, safeShorts: false, snap: false } });
+  var ev;
+  p.c.on("change", function (e) { ev = e; });
+  p.c.canvas.dispatchEvent({ type: "pointerdown", target: p.c.canvas, clientX: 200, clientY: 120, bubbles: true });
+  windowObj.dispatch({ type: "pointermove", clientX: 280, clientY: 180 });
+  windowObj.dispatch({ type: "pointerup", clientX: 280, clientY: 180 });
+  assert(ev && ev.after.crop.l < ev.after.crop.r && ev.after.crop.t < ev.after.crop.b, "crop drag sets a box");
+  assert(ev.after.crop.r < 0.99 || ev.after.crop.b < 0.99, "crop drag is not the full frame");
+  p.c.set(ev.after);
+  p.c.set({ tool: "select", guides: [], show: { rulers: true, grid: false, safe169: true, safeShorts: false, snap: false } });
+  ev = null;
+  p.c.canvas.dispatchEvent({ type: "pointerdown", target: p.c.canvas, clientX: 200, clientY: 32, bubbles: true });
+  windowObj.dispatch({ type: "pointermove", clientX: 200, clientY: 140 });
+  windowObj.dispatch({ type: "pointerup", clientX: 200, clientY: 140 });
+  assert(ev && ev.after.guides.length === 1 && ev.after.guides[0].axis === "h", "ruler drag adds a horizontal guide");
+  p.c.destroy();
+}
+
 function test_measure() {
   var p = panel();
   p.c.set({
@@ -280,7 +314,8 @@ function test_measure() {
 [
   test_empty_and_zoom, test_transform_clamp, test_crop_order, test_masks_and_pen,
   test_motion_guides_grid, test_shuttle, test_trim_and_show, test_map_roundtrip,
-  test_escape_drag, test_keys_commands, test_destroy_copy, test_wrong_types, test_measure
+  test_escape_drag, test_keys_commands, test_destroy_copy, test_wrong_types,
+  test_bounds_and_mask_tool, test_crop_and_ruler_guide, test_measure
 ].forEach(function (fn) {
   try { fn(); }
   catch (err) { failed++; console.log("FAIL: " + fn.name + " threw " + err.stack); }
