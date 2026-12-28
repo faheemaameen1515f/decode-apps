@@ -40,23 +40,25 @@ Same VM. Dense flow at 480x270:
 
 | threads | ms |
 | ---: | ---: |
-| 1 | 19.162 |
-| 2 | 12.741 |
-| 4 | 8.723 |
+| 1 | 18.840 |
+| 2 | 12.035 |
+| 4 | 9.039 |
 
-Block score at 480x270: 0.343 ms.
-cv2 Farneback at 480x270: 27.039 ms.
+Block score at 480x270: 0.398 ms.
+cv2 Farneback at 480x270: 26.026 ms.
 
-The 15 ms target is met at 2 and 4 threads. One thread is 19.162 ms.
+The 15 ms target is met at 2 and 4 threads. One thread is 18.840 ms.
 
 A 2-pixel shift on a 48x64 pattern gave median flow 2.0, 0.0.
 
 ## WHAT DOES NOT WORK
 
-- One thread at 480x270 is 19.162 ms, over the 15 ms target. Two and four threads are under 15 ms.
+- One thread at 480x270 is 18.840 ms, over the 15 ms target. Two and four threads are under 15 ms.
 - The Lucas-Kanade window is 3x3. Large textureless areas stay near zero, and a 3x3 window is weak on thin edges.
 - Warp uses bilinear sampling and does not keep premultiplied edges exact.
 - Occlusion is a simple forward-backward length, not a learned mask.
 - In-between blends two warped frames. A bad flow shows as a double image.
 - Block score is a mean absolute difference. A slow fade can look like a cut if the threshold is low, and a cut between similar frames can be missed.
 - Flow itself is not compared against a numpy Lucas-Kanade reference on 200 sizes. Block score is.
+- NaN and Inf in a frame or a flow field become 0. `t` must be finite. Block size must be an integer >= 1.
+- `test_hostile.py` runs 100 hostile inputs. Each case returns a finite result or a clean error.

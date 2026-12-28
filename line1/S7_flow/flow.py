@@ -57,7 +57,28 @@ def _rgba(a, name):
         raise FlowError("%s must be float32 (h,w,4)" % name)
     if a.shape[0] < 1 or a.shape[1] < 1:
         raise FlowError("%s size" % name)
-    return np.ascontiguousarray(a)
+    if a.shape[0] > 16384 or a.shape[1] > 16384:
+        raise FlowError("%s is larger than 16384 on one side" % name)
+    out = np.ascontiguousarray(a)
+    if not np.isfinite(out).all():
+        out = np.array(out, copy=True, order="C")
+        out[~np.isfinite(out)] = 0.0
+    return out
+
+
+def _flow(arr, shape, name):
+    if not isinstance(arr, np.ndarray):
+        raise FlowError("%s must be a float flow field" % name)
+    try:
+        out = np.ascontiguousarray(arr, dtype=np.float32)
+    except (TypeError, ValueError):
+        raise FlowError("%s must be a float flow field" % name)
+    if out.shape != shape:
+        raise FlowError("flow shape must match picture")
+    if not np.isfinite(out).all():
+        out = np.array(out, copy=True)
+        out[~np.isfinite(out)] = 0.0
+    return out
 
 
 def _threads(threads):
@@ -85,11 +106,9 @@ def dense(a, b, threads=1, lib=None):
 
 def warp(src, u, v, threads=1, lib=None):
     src = _rgba(src, "src")
-    u = np.ascontiguousarray(u, np.float32)
-    v = np.ascontiguousarray(v, np.float32)
     h, w = src.shape[:2]
-    if u.shape != (h, w) or v.shape != (h, w):
-        raise FlowError("flow shape must match picture")
+    u = _flow(u, (h, w), "u")
+    v = _flow(v, (h, w), "v")
     dst = np.empty_like(src)
     rc = (lib or load_lib()).flow_warp(
         src.ctypes.data_as(ctypes.c_void_p), w * 4, dst.ctypes.data_as(ctypes.c_void_p), w * 4,
@@ -101,11 +120,15 @@ def warp(src, u, v, threads=1, lib=None):
 
 
 def occlusion(uf, vf, ub, vb, threads=1, lib=None):
-    uf = np.ascontiguousarray(uf, np.float32)
-    vf = np.ascontiguousarray(vf, np.float32)
-    ub = np.ascontiguousarray(ub, np.float32)
-    vb = np.ascontiguousarray(vb, np.float32)
+    if not isinstance(uf, np.ndarray) or uf.ndim != 2:
+        raise FlowError("flow shape must match picture")
     h, w = uf.shape
+    if h < 1 or w < 1 or h > 16384 or w > 16384:
+        raise FlowError("flow size")
+    uf = _flow(uf, (h, w), "uf")
+    vf = _flow(vf, (h, w), "vf")
+    ub = _flow(ub, (h, w), "ub")
+    vb = _flow(vb, (h, w), "vb")
     mask = np.empty((h, w), np.float32)
     rc = (lib or load_lib()).flow_occlusion(
         uf.ctypes.data_as(ctypes.c_void_p), vf.ctypes.data_as(ctypes.c_void_p),
@@ -120,6 +143,14 @@ def occlusion(uf, vf, ub, vb, threads=1, lib=None):
 def inbetween(a, b, t, threads=1, lib=None):
     a = _rgba(a, "a")
     b = _rgba(b, "b")
+    if a.shape != b.shape:
+        raise FlowError("frames must match")
+    try:
+        t = float(t)
+    except (TypeError, ValueError, OverflowError):
+        raise FlowError("t must be a finite number")
+    if not np.isfinite(t):
+        raise FlowError("t must be a finite number")
     h, w = a.shape[:2]
     dst = np.empty_like(a)
     rc = (lib or load_lib()).flow_inbetween(
@@ -134,6 +165,14 @@ def inbetween(a, b, t, threads=1, lib=None):
 def block_score(a, b, block=16, threads=1, lib=None):
     a = _rgba(a, "a")
     b = _rgba(b, "b")
+    if a.shape != b.shape:
+        raise FlowError("frames must match")
+    try:
+        block = int(block)
+    except (TypeError, ValueError, OverflowError):
+        raise FlowError("block must be an integer >= 1")
+    if block < 1:
+        raise FlowError("block must be an integer >= 1")
     h, w = a.shape[:2]
     sw = (w + block - 1) // block
     sh = (h + block - 1) // block
