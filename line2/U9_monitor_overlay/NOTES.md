@@ -39,7 +39,7 @@ Drag preview, emit on release, Escape cancel. Wheel zooms. Pen tool click adds a
 
 Keys: V C M P H tools, J K L shuttle, `'` grid.
 
-Snap pulls a move to 0, 0.5, 1 and to guides when snap is on.
+Snap pulls a move to 0, 0.5, 1 and to guides when snap is on. While a move is snapped, the overlay draws a line on that axis.
 
 ## Example
 
@@ -49,9 +49,9 @@ Snap pulls a move to 0, 0.5, 1 and to guides when snap is on.
 
 Machine: this Windows VM, Edge headless, not the i5-8250U.
 
-60 draws of the demo overlay: min 0.00 ms, median 0.10 ms, max 0.70 ms.
+60 draws of the demo overlay: min 0.00 ms, median 0.10 ms, max 0.50 ms.
 
-`node test.js`: 62 checks, all passed.
+`node test.js`: 64 checks, all passed.
 `node hostile.js`: 100 hostile inputs, 0 failed.
 
 ## WHAT DOES NOT WORK

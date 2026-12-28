@@ -239,6 +239,12 @@ function test_escape_drag() {
   windowObj.dispatch({ type: "pointerup", clientX: 340, clientY: 190 });
   assert(events.length === 0, "escape cancels");
   assert(p.c.get().transform.x === 0.5, "transform unchanged");
+  p.c.set({ transform: { x: 0.4, y: 0.5, scaleX: 1, scaleY: 1, rotation: 0, anchorX: 0.5, anchorY: 0.5 } });
+  fire(p.c.canvas, "pointerdown", { x: 256, y: 180 });
+  windowObj.dispatch({ type: "pointermove", clientX: 322, clientY: 180 });
+  assert(p.c.preview && p.c.preview.transform.x === 0.5, "move snaps to centre, got " + (p.c.preview && p.c.preview.transform.x));
+  assert(p.c.drag && p.c.drag.snapX === 0.5, "snap line records the centre");
+  fire(p.c.rootEl, "keydown", { key: "Escape" });
   p.c.destroy();
 }
 

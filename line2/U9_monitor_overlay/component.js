@@ -389,6 +389,7 @@
     if (v.show.safe169) this._drawSafe169(ctx, m);
     if (v.show.safeShorts) this._drawSafeShorts(ctx, m);
     this._drawGuides(ctx, m, v);
+    this._drawSnap(ctx, m);
     this._drawMotion(ctx, v);
     this._drawMasks(ctx, v);
     if (v.tool === "crop" || v.crop.l > 0 || v.crop.t > 0 || v.crop.r < 1 || v.crop.b < 1) this._drawCrop(ctx, v);
@@ -445,6 +446,23 @@
     if (ctx.fillText) {
       ctx.fillStyle = "#4096f3";
       ctx.fillText("9:16", x + 4, m.oy + 12);
+    }
+  };
+
+  Overlay.prototype._drawSnap = function (ctx, m) {
+    if (!this.drag) return;
+    ctx.strokeStyle = "#5fc2fe";
+    if (this.drag.snapX != null) {
+      ctx.beginPath();
+      ctx.moveTo(m.ox + this.drag.snapX * m.dw, m.oy);
+      ctx.lineTo(m.ox + this.drag.snapX * m.dw, m.oy + m.dh);
+      ctx.stroke();
+    }
+    if (this.drag.snapY != null) {
+      ctx.beginPath();
+      ctx.moveTo(m.ox, m.oy + this.drag.snapY * m.dh);
+      ctx.lineTo(m.ox + m.dw, m.oy + this.drag.snapY * m.dh);
+      ctx.stroke();
     }
   };
 
@@ -789,9 +807,13 @@
       v.panX = this.drag.before.panX + dx;
       v.panY = this.drag.before.panY + dy;
     } else if (h.kind === "move") {
-      var sn = this._snap(v, this.drag.before.transform.x + (comp.x - this.drag.startComp.x), this.drag.before.transform.y + (comp.y - this.drag.startComp.y));
+      var rawX = this.drag.before.transform.x + (comp.x - this.drag.startComp.x);
+      var rawY = this.drag.before.transform.y + (comp.y - this.drag.startComp.y);
+      var sn = this._snap(v, rawX, rawY);
       v.transform.x = sn.x;
       v.transform.y = sn.y;
+      this.drag.snapX = sn.x !== rawX ? sn.x : null;
+      this.drag.snapY = sn.y !== rawY ? sn.y : null;
     } else if (h.kind === "scale") {
       var bw = (v.bounds && v.bounds.w ? v.bounds.w : 0.4) / 2;
       var bh = (v.bounds && v.bounds.h ? v.bounds.h : 0.4) / 2;
