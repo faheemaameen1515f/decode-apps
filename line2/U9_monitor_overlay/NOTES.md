@@ -29,7 +29,7 @@ Positions are composition fractions 0..1 unless noted. `toScreen` / `toComp` map
 - `motion[]`: `{t, x, y}` sorted by time
 - `guides[]`: `{id, axis: v|h, pos}`
 - `show`: rulers, grid, safe169, safeShorts, snap
-- `trim`: enabled, cut 0..1
+- `trim`: enabled, cut 0..1, optional `outPicture` and `inPicture` as `{width, height, data, bytes, channels}`
 - `shuttle.rate`: -8..8. J / K / L change it. The program moves the playhead.
 
 ## Interaction
@@ -48,14 +48,14 @@ Snap pulls a move to 0, 0.5, 1 and to guides when snap is on.
 
 Machine: this Windows VM, Edge headless, not the i5-8250U.
 
-60 draws of the demo overlay: min 0.00 ms, median 0.10 ms, max 0.80 ms.
+60 draws of the demo overlay: min 0.00 ms, median 0.10 ms, max 0.50 ms.
 
-`node test.js`: 53 checks, all passed.
+`node test.js`: 57 checks, all passed.
 `node hostile.js`: 100 hostile inputs, 0 failed.
 
 ## WHAT DOES NOT WORK
 
-- The overlay does not paint the program picture or the two trim pictures. Trim is a split line and In / Out labels.
+- The overlay does not paint the program picture under the handles. The host draws that picture. Trim paints `outPicture` on the left of the cut and `inPicture` on the right when those frames are given. With no frames, trim is a split line and In / Out labels.
 - Pen click adds corner points. Handles default to the point until the host sets in/out.
 - Safe-area sizes are the usual 90% / 80% action and title, and a 9:16 centre column for vertical apps. They are not a legal certification of any platform.
 - Tests use a stub canvas. They check state and mapping, not pixels.

@@ -74,7 +74,10 @@ MiniNode.prototype.getContext = function () {
     setTransform: function () {}, clearRect: function () {}, fillRect: function () {}, strokeRect: function () {},
     beginPath: function () {}, closePath: function () {}, moveTo: function () {}, lineTo: function () {},
     arc: function () {}, ellipse: function () {}, bezierCurveTo: function () {}, fill: function () {}, stroke: function () {},
-    fillText: function () {}, fillStyle: "", strokeStyle: ""
+    fillText: function () {}, save: function () {}, restore: function () {}, rect: function () {}, clip: function () {},
+    createImageData: function (w, h) { return { width: w, height: h, data: new Uint8ClampedArray(w * h * 4) }; },
+    putImageData: function () {}, drawImage: function () {},
+    fillStyle: "", strokeStyle: ""
   };
 };
 
@@ -298,6 +301,19 @@ function test_crop_and_ruler_guide() {
   p.c.destroy();
 }
 
+function test_trim_pictures() {
+  var p = panel();
+  var pic = { width: 2, height: 2, data: [255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 255], bytes: true };
+  p.c.set({ trim: { enabled: true, cut: 0.4, outPicture: pic, inPicture: pic } });
+  var g = p.c.get();
+  assert(g.trim.enabled === true, "trim on");
+  assert(g.trim.outPicture && g.trim.outPicture.width === 2, "out picture kept");
+  assert(g.trim.inPicture && g.trim.inPicture.height === 2, "in picture kept");
+  p.c.set({ trim: { enabled: true, cut: 0.5, outPicture: { width: 2, height: 2, data: [1] } } });
+  assert(p.c.get().trim.outPicture == null, "short picture dropped");
+  p.c.destroy();
+}
+
 function test_measure() {
   var p = panel();
   p.c.set({
@@ -315,7 +331,7 @@ function test_measure() {
   test_empty_and_zoom, test_transform_clamp, test_crop_order, test_masks_and_pen,
   test_motion_guides_grid, test_shuttle, test_trim_and_show, test_map_roundtrip,
   test_escape_drag, test_keys_commands, test_destroy_copy, test_wrong_types,
-  test_bounds_and_mask_tool, test_crop_and_ruler_guide, test_measure
+  test_bounds_and_mask_tool, test_crop_and_ruler_guide, test_trim_pictures, test_measure
 ].forEach(function (fn) {
   try { fn(); }
   catch (err) { failed++; console.log("FAIL: " + fn.name + " threw " + err.stack); }

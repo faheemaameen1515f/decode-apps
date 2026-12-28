@@ -56,6 +56,21 @@
     };
   }
 
+  function cleanPicture(p) {
+    if (!p || typeof p !== "object") return null;
+    var w = Math.max(0, num(p.width, 0) | 0);
+    var h = Math.max(0, num(p.height, 0) | 0);
+    var data = p.data;
+    if (!data || !w || !h || data.length < w * h * 3) return null;
+    return {
+      width: w,
+      height: h,
+      data: data,
+      bytes: p.bytes !== false,
+      channels: p.channels === 4 ? 4 : 3
+    };
+  }
+
   function defaultState() {
     return {
       compW: 1920, compH: 1080,
@@ -70,7 +85,7 @@
       guides: [],
       grid: 0.1,
       show: { rulers: true, grid: false, safe169: true, safeShorts: false, snap: true },
-      trim: { enabled: false, cut: 0.5 },
+      trim: { enabled: false, cut: 0.5, outPicture: null, inPicture: null },
       shuttle: { rate: 0 }
     };
   }
@@ -122,7 +137,12 @@
       snap: sh.snap !== false
     };
     var tr = s.trim && typeof s.trim === "object" ? s.trim : {};
-    d.trim = { enabled: !!tr.enabled, cut: clamp(num(tr.cut, 0.5), 0, 1) };
+    d.trim = {
+      enabled: !!tr.enabled,
+      cut: clamp(num(tr.cut, 0.5), 0, 1),
+      outPicture: cleanPicture(tr.outPicture),
+      inPicture: cleanPicture(tr.inPicture)
+    };
     var st = s.shuttle && typeof s.shuttle === "object" ? s.shuttle : {};
     d.shuttle = { rate: clamp(num(st.rate, 0), -8, 8) };
     return d;
@@ -525,8 +545,51 @@
     ctx.stroke();
   };
 
+  Overlay.prototype._paintPicture = function (ctx, pic, x, y, w, h) {
+    if (!pic || !ctx.createImageData || !ctx.putImageData) return false;
+    var off = this._trimOff;
+    if (!off) {
+      off = document.createElement("canvas");
+      this._trimOff = off;
+    }
+    if (off.width !== pic.width) off.width = pic.width;
+    if (off.height !== pic.height) off.height = pic.height;
+    var octx = off.getContext("2d");
+    if (!octx || !octx.createImageData) return false;
+    var img = octx.createImageData(pic.width, pic.height);
+    var d = img.data;
+    var src = pic.data;
+    var stride = pic.channels === 4 ? 4 : 3;
+    var scale = pic.bytes ? 1 : 255;
+    var i, p, n = pic.width * pic.height;
+    for (i = 0; i < n; i++) {
+      p = i * 4;
+      d[p] = src[i * stride] * scale;
+      d[p + 1] = src[i * stride + 1] * scale;
+      d[p + 2] = src[i * stride + 2] * scale;
+      d[p + 3] = 255;
+    }
+    octx.putImageData(img, 0, 0);
+    if (ctx.drawImage) ctx.drawImage(off, x, y, w, h);
+    return true;
+  };
+
   Overlay.prototype._drawTrim = function (ctx, m, v) {
     var x = m.ox + v.trim.cut * m.dw;
+    if ((v.trim.outPicture || v.trim.inPicture) && ctx.save && ctx.clip && ctx.rect) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(m.ox, m.oy, Math.max(0, x - m.ox), m.dh);
+      ctx.clip();
+      this._paintPicture(ctx, v.trim.outPicture, m.ox, m.oy, m.dw, m.dh);
+      ctx.restore();
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x, m.oy, Math.max(0, m.ox + m.dw - x), m.dh);
+      ctx.clip();
+      this._paintPicture(ctx, v.trim.inPicture, m.ox, m.oy, m.dw, m.dh);
+      ctx.restore();
+    }
     ctx.strokeStyle = "#4096f3";
     ctx.beginPath();
     ctx.moveTo(x, m.oy);
