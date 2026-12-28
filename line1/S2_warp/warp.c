@@ -206,7 +206,11 @@ static int invert3(const float *m, float *inv)
     float I = a * e - b * d;
     float det = a * A + b * B + c * C;
     float id;
-    if (fabsf(det) < 1.0e-12f) return -1;
+    int k;
+    for (k = 0; k < 9; k++) {
+        if (!isfinite(m[k])) return -1;
+    }
+    if (!isfinite(det) || fabsf(det) < 1.0e-12f) return -1;
     id = 1.0f / det;
     inv[0] = A * id; inv[1] = D * id; inv[2] = G * id;
     inv[3] = B * id; inv[4] = E * id; inv[5] = H * id;
@@ -236,21 +240,41 @@ static void load_px(const float *src, int stride, int w, int h, int x, int y, fl
     }
     {
         const float *p = src + (size_t)y * (size_t)stride + x * 4;
-        o[0] = p[0]; o[1] = p[1]; o[2] = p[2]; o[3] = p[3];
+        int c;
+        for (c = 0; c < 4; c++) {
+            o[c] = isfinite(p[c]) ? p[c] : 0.0f;
+        }
     }
+}
+
+static int sample_ok(float sx, float sy)
+{
+    if (!isfinite(sx) || !isfinite(sy)) return 0;
+    if (sx < -1.0e8f || sx > 1.0e8f || sy < -1.0e8f || sy > 1.0e8f) return 0;
+    return 1;
 }
 
 static void sample_nearest(const float *src, int stride, int w, int h, float sx, float sy, float *o)
 {
-    int x = (int)floorf(sx);
-    int y = (int)floorf(sy);
+    int x, y;
+    if (!sample_ok(sx, sy)) {
+        o[0] = o[1] = o[2] = o[3] = 0.0f;
+        return;
+    }
+    x = (int)floorf(sx);
+    y = (int)floorf(sy);
     load_px(src, stride, w, h, x, y, o);
 }
 
 static void sample_bilinear(const float *src, int stride, int w, int h, float sx, float sy, float *o)
 {
-    float fx = sx - 0.5f;
-    float fy = sy - 0.5f;
+    float fx, fy;
+    if (!sample_ok(sx, sy)) {
+        o[0] = o[1] = o[2] = o[3] = 0.0f;
+        return;
+    }
+    fx = sx - 0.5f;
+    fy = sy - 0.5f;
     int x0 = (int)floorf(fx);
     int y0 = (int)floorf(fy);
     float tx = fx - (float)x0;
@@ -278,8 +302,13 @@ static float catrom(float t)
 
 static void sample_bicubic(const float *src, int stride, int w, int h, float sx, float sy, float *o)
 {
-    float fx = sx - 0.5f;
-    float fy = sy - 0.5f;
+    float fx, fy;
+    if (!sample_ok(sx, sy)) {
+        o[0] = o[1] = o[2] = o[3] = 0.0f;
+        return;
+    }
+    fx = sx - 0.5f;
+    fy = sy - 0.5f;
     int x1 = (int)floorf(fx);
     int y1 = (int)floorf(fy);
     float tx = fx - (float)x1;
@@ -309,6 +338,10 @@ static void sample_area(const float *src, int stride, int w, int h,
     int ix0, iy0, ix1, iy1, x, y, c;
     float acc[4] = {0, 0, 0, 0};
     float area = 0.0f;
+    if (!sample_ok(sx, sy) || !isfinite(ax) || !isfinite(ay)) {
+        o[0] = o[1] = o[2] = o[3] = 0.0f;
+        return;
+    }
     if (ax < 0.5f) ax = 0.5f;
     if (ay < 0.5f) ay = 0.5f;
     if (ax <= 0.5001f && ay <= 0.5001f) {

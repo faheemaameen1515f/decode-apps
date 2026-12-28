@@ -46,14 +46,16 @@ Same VM as S1 (Xeon 8488C, 4 cores), not the i5-8250U. 1920x1080, small affine, 
 
 | filter | 1 thread | 2 threads | 4 threads |
 | --- | ---: | ---: | ---: |
-| nearest | 26.713 | 21.228 | 16.760 |
-| bilinear | 47.092 | 31.034 | 19.627 |
-| bicubic | 110.971 | 60.045 | 36.236 |
-| area | 95.216 | 51.986 | 30.653 |
+| nearest | 42.160 | 34.498 | 20.269 |
+| bilinear | 65.702 | 45.971 | 25.992 |
+| bicubic | 147.896 | 95.142 | 46.949 |
+| area | 105.287 | 59.689 | 36.116 |
 
-`cv2.warpAffine` on the same picture: bilinear 6.099 ms, nearest 5.530 ms.
+`cv2.warpAffine` on the same picture: bilinear 5.906 ms, nearest 5.365 ms.
 
-Tests: identity, translation, half pixel, 200 random sizes, remap, motion, threads, area shrink, sanitizer. All passed.
+Tests: identity, translation, half pixel, 200 random sizes, remap, motion, threads, area shrink. All passed. `test_hostile.py` runs 100 hostile inputs. Each case returns a finite result or a clean error.
+
+NaN and Inf in a source picture become 0 on a copy. A matrix that is not finite is refused. A remap coordinate that is not finite, or larger than 1e8, samples as transparent. Output sides larger than 16384 are refused.
 
 ## WHAT DOES NOT WORK
 
@@ -65,3 +67,5 @@ Tests: identity, translation, half pixel, 200 random sizes, remap, motion, threa
 - Singular matrices are refused.
 - Remap always writes the whole destination.
 - No AVX2 sample kernel yet; `warp_have_avx2` is reported but sampling is scalar.
+- Sides larger than 16384 are refused, so a hostile huge frame cannot allocate without bound.
+- NaN in the source becomes 0. The warp does not refuse a picture that arrived with NaN.
