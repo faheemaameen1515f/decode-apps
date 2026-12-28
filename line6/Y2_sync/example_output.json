@@ -1,0 +1,22 @@
+{
+  "belongs": true,
+  "confidence": 1.0,
+  "offsets_s": [
+    0.0,
+    0.1250000000240083
+  ],
+  "drift_ppm": [
+    0.0,
+    0.36082600865516845
+  ],
+  "why": "all takes lock to take 0 within the correlation and drift limits",
+  "proposals": [
+    {
+      "kind": "align",
+      "a": 0.0,
+      "b": 0.925,
+      "score": 1.0,
+      "why": "take 1: gcc-phat peak 1.000, second 0.000, prominence 114261.1, lag 125.00 ms"
+    }
+  ]
+}
