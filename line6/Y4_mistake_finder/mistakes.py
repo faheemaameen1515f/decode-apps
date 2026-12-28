@@ -24,7 +24,6 @@ AGAIN = {
     "again",
     "dobara",
     "dobarah",
-    "phir",
     "phirse",
     "sorry",
     "wait",

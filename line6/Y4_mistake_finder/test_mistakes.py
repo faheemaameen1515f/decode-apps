@@ -108,6 +108,25 @@ def test_again_words_and_off_topic():
         _fail("off topic missed: %s" % r["spans"])
 
 
+def test_phir_alone_is_not_again():
+    words = _words(
+        [
+            ("phir", 0.0, 0.2, 0),
+            ("woh", 0.2, 0.4, 0),
+            ("aaya", 0.4, 0.7, 0),
+        ]
+    )
+    lines = [{"i": 0, "text": "phir woh aaya", "a": 0.0, "b": 0.7, "section": "body"}]
+    r = mistakes.find(words, lines, None, 16000)
+    bad = [s for s in r["spans"] if s["class"] == "again_word"]
+    if bad:
+        _fail("plain 'phir' cut as again: %s" % bad)
+    words2 = _words([("phir", 0.0, 0.2, 0), ("se", 0.2, 0.35, 0), ("bolo", 0.4, 0.7, 0)])
+    r2 = mistakes.find(words2, [{"i": 0, "text": "bolo", "a": 0.4, "b": 0.7, "section": "body"}], None, 16000)
+    if "again_word" not in _classes(r2):
+        _fail("phir se not marked: %s" % r2["spans"])
+
+
 def test_intentional_repeat_survives():
     words = _words(
         [
@@ -260,6 +279,7 @@ def _run():
         test_false_start_and_repeat_begin,
         test_restart_middle,
         test_again_words_and_off_topic,
+        test_phir_alone_is_not_again,
         test_intentional_repeat_survives,
         test_cough_breath_smack,
         test_edges_and_determinism,

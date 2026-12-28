@@ -15,7 +15,7 @@ Classes: `false_start`, `repeat_begin`, `restart_middle`, `cough`, `again_word`,
 
 ## Measured numbers
 
-Run on this VM, 28 Dec 2026. `python test_mistakes.py`: all 7 tests passed.
+Run on this VM, 28 Dec 2026. `python test_mistakes.py`: all 8 tests passed.
 
 | check | value |
 | --- | ---: |
@@ -29,7 +29,7 @@ Run on this VM, 28 Dec 2026. `python test_mistakes.py`: all 7 tests passed.
 ## WHAT DOES NOT WORK
 
 - Word rules need the transcript. A false start that the recogniser dropped is invisible.
-- "phir" alone is treated as an again-word. In a real Hindi sentence "phir" can mean "then". That will over-cut.
+- "phir" alone is kept, because it can mean "then". Only "phir se" and "phirse" count as again. A speaker who says only "phir" to mean "again" is missed.
 - Off-topic uses a short word list. A new aside that is not on the list is missed.
 - A sentence said twice on purpose survives only when both copies match the line text exactly and sit back to back.
 - Cough, breath, and lip smack use energy in pauses. A loud room, or a word the transcript missed, can be labelled as a cough.
