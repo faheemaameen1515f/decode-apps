@@ -192,14 +192,23 @@ def _shorten(x, sr, target_n, params):
     return y
 
 
+def _safe_time(v, default=0.0):
+    try:
+        x = float(v)
+    except (TypeError, ValueError):
+        return default
+    if not math.isfinite(x):
+        return default
+    return x
+
+
 def _speech_spans(words, lines, n, sr):
     spans = []
     for src in (words or [], lines or []):
         for item in src:
-            try:
-                a = float(item.get("a", 0.0))
-                b = float(item.get("b", 0.0))
-            except (TypeError, ValueError):
+            a = _safe_time(item.get("a", 0.0), None)
+            b = _safe_time(item.get("b", 0.0), None)
+            if a is None or b is None:
                 continue
             if b > a:
                 spans.append((a, b))
@@ -219,9 +228,8 @@ def _section_times(lines):
     prev = None
     for item in lines or []:
         sec = item.get("section")
-        try:
-            a = float(item.get("a", 0.0))
-        except (TypeError, ValueError):
+        a = _safe_time(item.get("a", 0.0), None)
+        if a is None:
             continue
         if prev is not None and sec != prev:
             times.append(a)

@@ -51,15 +51,27 @@ def _norm(w):
     return "".join(ch for ch in str(w).lower() if ch.isalnum())
 
 
+def _safe_float(v, default=0.0):
+    try:
+        x = float(v)
+    except (TypeError, ValueError):
+        return default
+    if not math.isfinite(x):
+        return default
+    return x
+
+
 def _copy_words(words):
     out = []
     for item in words or []:
+        if not isinstance(item, dict):
+            continue
         out.append(
             {
                 "w": _norm(item.get("w", "")),
                 "raw": str(item.get("w", "")),
-                "a": float(item.get("a", 0.0)),
-                "b": float(item.get("b", 0.0)),
+                "a": _safe_float(item.get("a", 0.0)),
+                "b": _safe_float(item.get("b", 0.0)),
                 "line": item.get("line", 0),
             }
         )
@@ -74,8 +86,8 @@ def _copy_lines(lines):
             {
                 "i": ln.get("i", 0),
                 "text": str(ln.get("text", "")),
-                "a": float(ln.get("a", 0.0)),
-                "b": float(ln.get("b", 0.0)),
+                "a": _safe_float(ln.get("a", 0.0)),
+                "b": _safe_float(ln.get("b", 0.0)),
                 "section": str(ln.get("section", "")),
             }
         )

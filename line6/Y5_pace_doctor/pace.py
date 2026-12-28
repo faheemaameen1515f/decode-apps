@@ -49,11 +49,23 @@ def clamp_params(params):
     return out
 
 
+def _safe_float(v, default=0.0):
+    try:
+        x = float(v)
+    except (TypeError, ValueError):
+        return default
+    if not math.isfinite(x):
+        return default
+    return x
+
+
 def _copy_words(words):
     out = []
     for item in words or []:
-        a = float(item.get("a", 0.0))
-        b = float(item.get("b", 0.0))
+        if not isinstance(item, dict):
+            continue
+        a = _safe_float(item.get("a", 0.0))
+        b = _safe_float(item.get("b", 0.0))
         if b < a:
             a, b = b, a
         out.append(
@@ -62,7 +74,7 @@ def _copy_words(words):
                 "a": a,
                 "b": b,
                 "line": item.get("line", 0),
-                "conf": float(item.get("conf", 1.0)),
+                "conf": _safe_float(item.get("conf", 1.0), 1.0),
             }
         )
     out.sort(key=lambda w: (w["a"], w["b"], w["w"]))
