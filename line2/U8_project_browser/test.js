@@ -366,6 +366,10 @@ function test_column_resize() {
   var wide = p.c._colW("name");
   p.c.rootEl.dispatchEvent({ type: "pointermove", target: p.c.rootEl, clientX: before + 80, clientY: 8, bubbles: true });
   assert(p.c._colW("name") === wide, "release ends the resize");
+  fire(head, "pointerdown", { x: 20, y: 8, shiftKey: true });
+  assert(p.c._colW("name") === 0, "shift click hides the column");
+  fire(head, "pointerdown", { x: 20, y: 8, shiftKey: true });
+  assert(p.c._colW("name") > 0, "shift click shows the column again");
   p.c.destroy();
 }
 

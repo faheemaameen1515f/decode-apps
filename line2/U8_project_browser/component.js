@@ -200,6 +200,7 @@
     this._bound = {};
     this.rowPool = [];
     this.colW = {};
+    this.colHide = {};
     COLS.forEach(function (c) { this.colW[c.id] = c.w; }.bind(this));
     this._build();
     this._bind();
@@ -272,6 +273,7 @@
   };
 
   Browser.prototype._colW = function (id) {
+    if (this.colHide && this.colHide[id]) return 0;
     return this.colW && this.colW[id] ? this.colW[id] : 70;
   };
 
@@ -416,6 +418,7 @@
       var h = this.head.children[i];
       if (!h) return;
       h.style.width = this._colW(c.id) + "px";
+      h.style.display = this._colW(c.id) ? "" : "none";
       h.setAttribute("aria-sort", v.sort.column === c.id ? (v.sort.dir === "asc" ? "ascending" : "descending") : "none");
     }.bind(this));
     if (v.view === "list") this._drawList(v, vis);
@@ -491,6 +494,7 @@
       for (c = 0; c < COLS.length; c++) {
         cell = row.children[c];
         cell.style.width = this._colW(COLS[c].id) + "px";
+        cell.style.display = this._colW(COLS[c].id) ? "" : "none";
         cell.innerHTML = "";
         if (COLS[c].id === "name") {
           if (this.renameId === it.id) {
@@ -596,6 +600,13 @@
       var head = null, hi;
       for (hi = 0; hi < this.head.children.length; hi++) {
         if (this.head.children[hi].getAttribute("data-col") === hit.id) head = this.head.children[hi];
+      }
+      if (e.shiftKey) {
+        var shown = 0, cid;
+        for (cid in this.colW) if (!this.colHide[cid]) shown++;
+        if (this.colHide[hit.id] || shown > 1) this.colHide[hit.id] = !this.colHide[hit.id];
+        this.draw();
+        return;
       }
       var hr = head && head.getBoundingClientRect ? head.getBoundingClientRect() : null;
       if (hr && e.clientX >= hr.left + hr.width - 6) {
