@@ -40,13 +40,15 @@ Same VM (Xeon 8488C). 1920x1080, 200 filled rectangles:
 
 | threads | ms |
 | ---: | ---: |
-| 1 | 9.201 |
-| 2 | 8.199 |
-| 4 | 9.528 |
+| 1 | 11.927 |
+| 2 | 10.646 |
+| 4 | 10.732 |
 
-One 800x600 rectangle, 1 thread: 5.277 ms.
+One large rectangle, 1 thread: 5.921 ms.
 
-cv2 200 filled rectangles on uint8: 0.960 ms.
+cv2 200 filled rectangles on uint8: 0.972 ms.
+
+200 rectangles stay under 15 ms on this VM.
 
 Jobs shorter than 32 rows run on one thread, so 200 small shapes do not pay thread-pool cost.
 
@@ -60,3 +62,6 @@ Jobs shorter than 32 rows run on one thread, so 200 small shapes do not pay thre
 - Gradients are two-stop only.
 - The AVX2 composite path still paints one pixel at a time.
 - Dash offset on a closed path can leave a short remainder at the seam.
+- Path coordinates must be finite and inside -1e6..1e6. Feather must be 0..64. Stroke width must be 0..4096.
+- A NaN already in a destination pixel is replaced with 0 only when that pixel is painted. An untouched NaN stays NaN.
+- `test_hostile.py` runs 100 hostile inputs. Each case returns a finite result or a clean error.

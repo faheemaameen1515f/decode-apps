@@ -614,6 +614,9 @@ static void composite_pixel(CompCtx *c, int x, int y)
     src[0] *= src[3]; src[1] *= src[3]; src[2] *= src[3];
     a = src[3] * cov;
     d = c->dst + (size_t)y * (size_t)c->ds + x * 4;
+    for (i = 0; i < 4; i++) {
+        if (!isfinite(d[i])) d[i] = 0.0f;
+    }
     ia = 1.0f - a;
     for (i = 0; i < 3; i++) d[i] = src[i] * cov + d[i] * ia;
     d[3] = a + d[3] * ia;
