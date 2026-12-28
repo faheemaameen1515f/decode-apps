@@ -432,6 +432,18 @@ function test_drag_emits_on_release() {
   p.c.destroy();
 }
 
+function test_hsl_arrow() {
+  var p = panel();
+  p.c.set({ section: "hsl", hsl: { hue: { lo: 0.2, hi: 0.6, loSoft: 0.1, hiSoft: 0.1 } } });
+  p.c.focusHsl = "hue";
+  p.c.focusHslEdge = "hi";
+  var ev;
+  p.c.on("change", function (e) { ev = e; });
+  fire(p.c.rootEl, "keydown", { key: "ArrowRight" });
+  assert(ev && ev.after.hsl.hue.hi > 0.6, "arrow moves HSL hue high edge");
+  p.c.destroy();
+}
+
 function test_keyboard_sections() {
   var p = panel();
   var ev;
@@ -532,6 +544,7 @@ var tests = [
   test_wipe_and_commands_list,
   test_escape_cancels_drag,
   test_drag_emits_on_release,
+  test_hsl_arrow,
   test_keyboard_sections,
   test_destroy_and_unknown_command,
   test_input_not_changed_by_get,

@@ -375,6 +375,8 @@
     this.focusKey = "section";
     this.focusWheel = "midtones";
     this.focusBasic = "exposure";
+    this.focusHsl = "hue";
+    this.focusHslEdge = "hi";
     this.alive = true;
     this._bound = {};
     this._build();
@@ -1027,6 +1029,7 @@
     var v = this.view();
     if (hit.kind === "wheel" || hit.kind === "luma") this.focusWheel = hit.id;
     if (hit.kind === "basic") this.focusBasic = hit.id;
+    if (hit.kind === "hsl") this.focusHsl = hit.id;
     if (hit.kind === "section") { this.command("setSection", { section: hit.id }); return; }
     if (hit.kind === "curvePick") { this.command("setCurve", { curve: hit.id }); return; }
     if (hit.kind === "eye") { this.eye = !this.eye; this.draw(); return; }
@@ -1216,7 +1219,11 @@
       } else if (v.section === "looks") {
         this.command("setLookIntensity", { value: v.lookIntensity + dir * step });
       } else if (v.section === "hsl") {
-        this.command("setHslCorrection", { key: "exposure", value: v.hsl.correction.exposure + dir * step });
+        var range = v.hsl[this.focusHsl] || v.hsl.hue;
+        var edge = this.focusHslEdge === "lo" ? "lo" : "hi";
+        var next = {};
+        next[edge] = range[edge] + dir * step;
+        this.command("setHsl", { range: this.focusHsl || "hue", lo: edge === "lo" ? next.lo : range.lo, hi: edge === "hi" ? next.hi : range.hi });
       }
       if (e.preventDefault) e.preventDefault();
     }

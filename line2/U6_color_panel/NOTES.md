@@ -52,12 +52,12 @@ Machine: this Windows VM, Edge headless, not the i5-8250U target. Treat as relat
 `demo.html` 30 full `draw()` calls after first paint:
 
 - min 0.90 ms
-- median 1.60 ms
-- max 3.50 ms
+- median 1.10 ms
+- max 3.00 ms
 
 Limit in the contract is 8 ms per gesture frame. These draws include three wheels, the curve or the open page, HSL canvases when that page is built, and the wipe bar.
 
-`node test.js`: 91 checks, all passed. 200 looks set+draw stayed under the test's 250 ms guard on the stub DOM.
+`node test.js`: 92 checks, all passed. 200 looks set+draw stayed under the test's 250 ms guard on the stub DOM.
 `node hostile.js`: 100 hostile inputs, 0 failed.
 
 ## WHAT DOES NOT WORK
@@ -66,7 +66,7 @@ Limit in the contract is 8 ms per gesture frame. These draws include three wheel
 - Look thumbnails are shown as given. Empty `thumb` draws a flat colour from the look id, not a graded frame.
 - The curve and wheel canvases size from `getBoundingClientRect` once per draw. A host with zero size falls back to 140 / 360×220.
 - Hue-curve wrap uses the same monotone cubic as the rest of the curve.
-- Keyboard arrows edit the last clicked wheel or basic slider. They do not walk every HSL handle.
+- Keyboard arrows edit the last clicked wheel, basic slider, or HSL range. Left/right move the high edge; they do not cycle every soft handle.
 - HSL `showMask` is a flag for the program. The panel does not paint the mask on the picture.
 - Wipe is a control. The split picture in the demo is only a stand-in; the real viewer is outside this pack.
 - Canvas wheel hues and temperature track colours are painted values, not CSS variables. The rest of the chrome uses the given variables.
