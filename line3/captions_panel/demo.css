@@ -1,0 +1,39 @@
+:root {
+  --gap: #000;
+  --panel: #1d1d1d;
+  --field: #0e0e0e;
+  --line: #303030;
+  --hover: #303030;
+  --on: #4b4b4b;
+  --t1: #d0d0d0;
+  --t2: #b0b0b0;
+  --t3: #6a6a6a;
+  --blue: #4096f3;
+  --tool: #066ce7;
+  --patch: #005cc8;
+  --cta: #1473e6;
+  --ok: #5cbf74;
+  --warn: #e0a03a;
+  --bad: #ff6b6b;
+  --clip: #004b67;
+  --clip-edge: #195d76;
+  --clip-sel: #005576;
+  --wave: #5fc2fe;
+  --adj: #751187;
+  --render: #f0f000;
+  --range: #5c5c5c;
+  --bar-thumb: #4b4b4b;
+  --fs: 12px;
+  --h-ctl: 24px;
+  --h-tab: 24px;
+  --h-row: 32px;
+  --r: 4px;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--gap);
+  color: var(--t2);
+  font: var(--fs) "Source Sans 3", "Segoe UI", sans-serif;
+}

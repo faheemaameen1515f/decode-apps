@@ -1,0 +1,30 @@
+{
+  "duration": 30,
+  "fps": 25,
+  "playhead": 2,
+  "captions": [
+    { "id": "a", "start": 0, "end": 2, "text": "Hello there friends", "speaker": "Ann" },
+    { "id": "b", "start": 2, "end": 4.5, "text": "This line is far too long for a single caption row and will warn", "speaker": "Ann" },
+    { "id": "c", "start": 5, "end": 5.2, "text": "Too fast for the reader to follow this sentence", "speaker": "Bo" },
+    { "id": "d", "start": 8, "end": 11, "text": "नमस्ते दुनिया 🎬", "speaker": "" }
+  ],
+  "selected": ["a"],
+  "search": "",
+  "replace": "",
+  "maxChars": 42,
+  "maxCps": 17,
+  "style": {
+    "font": "Segoe UI",
+    "size": 42,
+    "color": "#ffffff",
+    "outline": 2,
+    "outlineColor": "#000000",
+    "shadow": 2,
+    "shadowColor": "#000000",
+    "box": false,
+    "boxColor": "#000000",
+    "position": 8,
+    "highlightSpoken": true,
+    "wordAnimation": "karaoke"
+  }
+}

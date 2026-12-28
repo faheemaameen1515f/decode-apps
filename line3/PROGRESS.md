@@ -1,5 +1,5 @@
 # Progress
 
-Finished packs: export_window
-Current pack: captions_panel
-Next pack: text_panels
+Finished packs: export_window, captions_panel
+Current pack: text_panels
+Next pack: shortcuts_editor

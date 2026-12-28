@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Captions</title>
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="component.css">
+  <style>
+    #host { height: 100vh; }
+  </style>
+</head>
+<body>
+  <div id="host"></div>
+  <script src="component.js"></script>
+  <script>
+    function makeCaptions(n) {
+      var lines = [
+        "We reached the harbour before sunrise.",
+        "The tide was already turning.",
+        "Keep the camera on the skipper.",
+        "That line is too long for a single caption and should raise a warning in the panel.",
+        "Cut.",
+        "नमस्ते, हम शुरू करते हैं।",
+        "Hold for the wide shot."
+      ];
+      var caps = [];
+      for (var i = 0; i < n; i++) {
+        var start = i * 1.6;
+        caps.push({
+          id: "cap-" + (i + 1),
+          start: start,
+          end: start + (i % 11 === 0 ? 0.35 : 2.4),
+          text: lines[i % lines.length],
+          speaker: i % 3 === 0 ? "Mara" : (i % 3 === 1 ? "Jon" : "")
+        });
+      }
+      return caps;
+    }
+
+    var state = {
+      duration: 180,
+      fps: 25,
+      playhead: 4,
+      captions: makeCaptions(120),
+      selected: ["cap-1"],
+      search: "",
+      replace: "",
+      maxChars: 42,
+      maxCps: 17,
+      style: {
+        font: "Segoe UI",
+        size: 42,
+        color: "#ffffff",
+        outline: 2,
+        outlineColor: "#000000",
+        shadow: 2,
+        shadowColor: "#000000",
+        box: false,
+        boxColor: "#000000",
+        position: 8,
+        highlightSpoken: true,
+        wordAnimation: "karaoke"
+      }
+    };
+
+    var c = DCUI.captions_panel(document.getElementById("host"));
+    c.set(state);
+    c.on("change", function (ev) {
+      if (ev.type === "undo") return;
+      state = ev.after;
+      c.set(state);
+    });
+
+    window.measureCaptions = function () {
+      var many = JSON.parse(JSON.stringify(state));
+      many.captions = makeCaptions(3000);
+      many.duration = 3000 * 1.6 + 2;
+      var t0 = performance.now();
+      c.set(many);
+      var setMs = performance.now() - t0;
+      var times = [];
+      var list = document.querySelector(".dc-caps-list");
+      for (var i = 0; i < 30; i++) {
+        var t1 = performance.now();
+        list.scrollTop = i * 64;
+        list.dispatchEvent(new Event("scroll"));
+        times.push(performance.now() - t1);
+      }
+      times.sort(function (a, b) { return a - b; });
+      c.set(state);
+      return {
+        setMs: setMs,
+        visible: document.querySelectorAll(".dc-caps-row").length,
+        scrollMedian: times[Math.floor(times.length / 2)],
+        scrollMax: times[times.length - 1]
+      };
+    };
+
+    window.addEventListener("load", function () {
+      var m = window.measureCaptions();
+      document.body.setAttribute("data-measure", JSON.stringify(m));
+      document.title = "Captions set " + m.setMs.toFixed(2) + " ms";
+    });
+  </script>
+</body>
+</html>
