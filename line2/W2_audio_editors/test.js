@@ -143,6 +143,9 @@ function test_bypass_preset_param() {
   p.c.command("loadPreset", { name: "Voice" });
   assert(ev.after.compressor.ratio === 2.5, "voice preset sets compressor");
   assert(ev.after.deesser.range === -6, "voice preset sets de-esser");
+  assert(ev.after.limiter.ceiling === -1.5, "voice preset sets limiter");
+  assert(ev.after.gate.threshold === -48, "voice preset sets gate");
+  assert(ev.after.reverb.mix === 0.08, "voice preset sets reverb");
   p.c.destroy();
 }
 

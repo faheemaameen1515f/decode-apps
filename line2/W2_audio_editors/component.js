@@ -122,7 +122,10 @@
       { freq: 3000, gain: 2, q: 1.2, type: "peak" },
       { freq: 10000, gain: 1, q: 0.7, type: "highshelf" }
     ] }, compressor: { threshold: -18, ratio: 2.5, knee: 6, attack: 12, release: 80, makeup: 1, gr: 0 },
-      deesser: { freq: 6500, threshold: -22, range: -6 } },
+      deesser: { freq: 6500, threshold: -22, range: -6 },
+      limiter: { ceiling: -1.5, release: 80, gr: 0 },
+      gate: { threshold: -48, range: -40, attack: 8, hold: 30, release: 90, gr: 0 },
+      reverb: { size: 0.22, decay: 0.7, mix: 0.08, predelay: 12 } },
     Punch: { effect: "compressor", compressor: { threshold: -16, ratio: 3, knee: 4, attack: 8, release: 60, makeup: 2, gr: 0 } }
   };
 
@@ -271,6 +274,9 @@
         if (p.eq) s.eq = p.eq;
         if (p.compressor) s.compressor = Object.assign({}, s.compressor, p.compressor);
         if (p.deesser) s.deesser = Object.assign({}, s.deesser, p.deesser);
+        if (p.limiter) s.limiter = Object.assign({}, s.limiter, p.limiter);
+        if (p.gate) s.gate = Object.assign({}, s.gate, p.gate);
+        if (p.reverb) s.reverb = Object.assign({}, s.reverb, p.reverb);
       }
     } else return this.get();
     this._commit(name, clone(args), s);
