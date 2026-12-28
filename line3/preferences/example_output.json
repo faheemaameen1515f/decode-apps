@@ -1,0 +1,98 @@
+{
+  "corrected": {
+    "schema": {
+      "pages": [
+        {
+          "id": "general",
+          "label": "General",
+          "fields": [
+            {
+              "id": "openLast",
+              "label": "Open last project",
+              "type": "checkbox",
+              "default": true,
+              "restart": false
+            },
+            {
+              "id": "autosave",
+              "label": "Autosave every (min)",
+              "type": "number",
+              "default": 5,
+              "min": 1,
+              "max": 60,
+              "restart": false
+            },
+            {
+              "id": "uiScale",
+              "label": "Interface scale",
+              "type": "number",
+              "default": 100,
+              "min": 100,
+              "max": 200,
+              "restart": true
+            }
+          ]
+        },
+        {
+          "id": "media",
+          "label": "Media",
+          "fields": [
+            {
+              "id": "cacheFolder",
+              "label": "Cache folder",
+              "type": "folder",
+              "default": "D:/Cache",
+              "restart": false
+            },
+            {
+              "id": "labelColour",
+              "label": "Default label",
+              "type": "colour",
+              "default": "#4096f3",
+              "restart": false
+            }
+          ]
+        },
+        {
+          "id": "keys",
+          "label": "Keyboard",
+          "fields": [
+            {
+              "id": "playKey",
+              "label": "Play / Stop",
+              "type": "key",
+              "default": "Space",
+              "restart": false
+            }
+          ]
+        }
+      ]
+    },
+    "values": {
+      "openLast": true,
+      "autosave": 1,
+      "uiScale": 125,
+      "cacheFolder": "D:/Cache/Harbour",
+      "labelColour": "#4096f3",
+      "playKey": "Space"
+    },
+    "pageId": "general",
+    "query": "",
+    "listeningId": null,
+    "notes": []
+  },
+  "hits": [
+    {
+      "pageId": "general",
+      "field": {
+        "id": "uiScale",
+        "label": "Interface scale",
+        "type": "number",
+        "default": 100,
+        "min": 100,
+        "max": 200,
+        "restart": true
+      }
+    }
+  ]
+}

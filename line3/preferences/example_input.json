@@ -1,0 +1,12 @@
+{
+  "pageId": "general",
+  "query": "",
+  "values": {
+    "openLast": true,
+    "autosave": 0,
+    "uiScale": 125,
+    "cacheFolder": "D:/Cache/Harbour",
+    "labelColour": "red",
+    "playKey": "Space"
+  }
+}
