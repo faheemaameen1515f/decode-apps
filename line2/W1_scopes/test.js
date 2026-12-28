@@ -166,6 +166,7 @@ function test_hover_reads_scope() {
   var h = c.get().hover;
   assert(h && h.scope === "waveform", "hover names the scope");
   assert(h.ire >= 0 && h.ire <= 100, "hover IRE from the plot");
+  assert(h.traceIre > 40 && h.traceIre < 60, "waveform hover reads the lit trace near 50 IRE");
   c.destroy();
 }
 

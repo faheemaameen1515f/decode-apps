@@ -284,7 +284,7 @@
     }
     var clip = this.bins.clipHigh || this.bins.clipLow;
     this.read.textContent = (clip ? TEXT.clip + "  " : "") +
-      (v.hover ? ("x " + v.hover.x + " y " + v.hover.y + "  IRE " + v.hover.ire.toFixed(1)) : "");
+      (v.hover ? ("x " + v.hover.x + " y " + v.hover.y + "  IRE " + v.hover.ire.toFixed(1) + (v.hover.traceIre != null ? "  trace " + v.hover.traceIre.toFixed(1) : "")) : "");
     this.read.style.color = clip ? "#ff6b6b" : "#4096f3";
   };
 
@@ -466,6 +466,15 @@
     var s = sampleAt(this.state.image, sx, sy) || { x: sx, y: sy, ire: ire };
     s.scope = kind;
     s.ire = ire;
+    if (kind === "waveform" && this.bins && this.bins.waveY) {
+      var wx = img.w <= 1 ? 0 : clamp(Math.round(sx / (img.w - 1) * (WAVE_W - 1)), 0, WAVE_W - 1);
+      var best = 0, by = 0, yy, cnt;
+      for (yy = 0; yy < WAVE_H; yy++) {
+        cnt = this.bins.waveY[yy * WAVE_W + wx];
+        if (cnt > best) { best = cnt; by = yy; }
+      }
+      if (best) s.traceIre = (1 - by / Math.max(1, WAVE_H - 1)) * 100;
+    }
     this.state.hover = s;
     this.draw();
   };
