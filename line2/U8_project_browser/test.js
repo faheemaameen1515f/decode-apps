@@ -229,6 +229,15 @@ function test_select_and_drag() {
   p.c.command("dragOut", { ids: ["i1", "i2"] });
   assert(ev.type === "dragOut", "drag out event");
   assert(p.c.get().items.length === 5, "drag does not remove");
+  var row = p.c.rows.children[1];
+  var payload = "";
+  row.dispatchEvent({
+    type: "dragstart", target: row, bubbles: true,
+    dataTransfer: { setData: function (k, v) { payload = v; } },
+    preventDefault: function () {}
+  });
+  assert(ev.type === "dragOut" && ev.args.ids.indexOf("i1") >= 0, "html drag emits dragOut");
+  assert(payload.indexOf("i1") >= 0, "html drag carries the ids");
   p.c.destroy();
 }
 

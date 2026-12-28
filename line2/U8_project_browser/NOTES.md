@@ -30,7 +30,7 @@ c.destroy();
 
 ## Interaction
 
-Click selects. Ctrl toggles. Shift ranges. Drag more than 6 px emits `dragOut` and does not remove items. Double-click or F2 renames. Empty rename is ignored. Escape cancels rename.
+Click selects. Ctrl toggles. Shift ranges. Drag more than 6 px, or an HTML drag, emits `dragOut` and does not remove items. An HTML drag puts the ids on `text/plain`. Double-click or F2 renames. Empty rename is ignored. Escape cancels rename.
 
 Hover in icon view maps x across the thumbnail to a frame in `item.frames`. `get().scrub` reports that item and frame.
 
@@ -44,9 +44,9 @@ Keys: `1` list, `2` icon, arrows move selection, Ctrl+A selects the visible set,
 
 Machine: this Windows VM, Edge headless, not the i5-8250U. Demo holds 5000 items.
 
-60 list draws of the Day 1 bin: min 0.90 ms, median 1.10 ms, max 4.30 ms. Under the 8 ms gesture limit.
+60 list draws of the Day 1 bin: min 1.00 ms, median 1.10 ms, max 4.10 ms. Under the 8 ms gesture limit.
 
-`node test.js`: 78 checks, all passed. 5000-item set+draw stayed under the test 400 ms guard on the stub DOM, and drew fewer than 80 rows.
+`node test.js`: 80 checks, all passed. 5000-item set+draw stayed under the test 400 ms guard on the stub DOM, and drew fewer than 80 rows.
 `node hostile.js`: 100 hostile inputs, 0 failed.
 
 ## WHAT DOES NOT WORK
@@ -54,7 +54,7 @@ Machine: this Windows VM, Edge headless, not the i5-8250U. Demo holds 5000 items
 - A bin shows items whose `bin` matches. The Children button also shows items in nested bins.
 - The top bar filters type, label, missing, and children.
 - Hover scrub changes the shown frame and keeps that frame across `draw()`. `get()` reports `scrub`. The stored item list stays unchanged.
-- Drag-out is a pointer-move threshold, not the HTML5 drag-and-drop API. The program must start its own drag from the event.
+- Drag-out emits on a 6 px pointer move and on HTML `dragstart`. The program still has to accept the drop. Items stay in the project.
 - Drag the right edge of a column header to resize it. Escape restores the width. Shift-click a header hides that column. The last visible column stays shown.
 - Rename focuses the name field when F2 or double-click starts it.
 - Tests use a stub DOM. They do not check thumbnail pixels.

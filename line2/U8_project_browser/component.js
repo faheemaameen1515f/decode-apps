@@ -294,6 +294,7 @@
     this._bound.change = function () { self._onFilter(); };
     this._bound.move = function (e) { self._onMove(e); };
     this._bound.dbl = function (e) { self._onDbl(e); };
+    this._bound.drag = function (e) { self._onDragStart(e); };
     this.rootEl.addEventListener("pointerdown", this._bound.down);
     this.rootEl.addEventListener("mousedown", this._bound.down);
     this.rootEl.addEventListener("keydown", this._bound.key);
@@ -303,6 +304,7 @@
     this.typeSel.addEventListener("change", this._bound.change);
     this.labelSel.addEventListener("change", this._bound.change);
     this.rootEl.addEventListener("pointermove", this._bound.move);
+    this.rootEl.addEventListener("dragstart", this._bound.drag);
     this._bound.up = function () { self._dragIds = null; self._dragStart = null; self._resize = null; self._fromPointer = false; };
     if (root.addEventListener) root.addEventListener("pointerup", this._bound.up);
   };
@@ -317,6 +319,7 @@
     this.typeSel.removeEventListener("change", this._bound.change);
     this.labelSel.removeEventListener("change", this._bound.change);
     this.rootEl.removeEventListener("pointermove", this._bound.move);
+    this.rootEl.removeEventListener("dragstart", this._bound.drag);
     if (root.removeEventListener) root.removeEventListener("pointerup", this._bound.up);
   };
 
@@ -503,6 +506,7 @@
       }
       row.className = "dc-pb-row" + (v.selected.indexOf(it.id) >= 0 ? " sel" : "") + (it.missing ? " missing" : "");
       row.setAttribute("data-item", it.id);
+      row.setAttribute("draggable", "true");
       for (c = 0; c < COLS.length; c++) {
         cell = row.children[c];
         cell.style.width = this._colW(COLS[c].id) + "px";
@@ -558,6 +562,7 @@
       it = vis[i];
       card = el("div", "dc-pb-icon" + (v.selected.indexOf(it.id) >= 0 ? " sel" : "") + (it.missing ? " missing" : ""));
       card.setAttribute("data-item", it.id);
+      card.setAttribute("draggable", "true");
       thumb = el("div", "dc-pb-thumb");
       var src = it.thumb;
       if (this._scrub && this._scrub.id === it.id && it.frames[this._scrub.frame]) src = it.frames[this._scrub.frame];
@@ -653,6 +658,17 @@
       this._dragIds = sel;
       this._dragStart = { x: e.clientX, y: e.clientY };
     }
+  };
+
+  Browser.prototype._onDragStart = function (e) {
+    var hit = this._hit(e);
+    if (!hit || hit.kind !== "item") return;
+    var ids = this.state.selected.indexOf(hit.id) >= 0 ? this.state.selected.slice() : [hit.id];
+    this._dragIds = null;
+    this._dragStart = null;
+    if (e.dataTransfer && e.dataTransfer.setData) e.dataTransfer.setData("text/plain", ids.join(","));
+    if (e.preventDefault && !e.dataTransfer) e.preventDefault();
+    this.command("dragOut", { ids: ids });
   };
 
   Browser.prototype._onMove = function (e) {
