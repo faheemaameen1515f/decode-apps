@@ -172,6 +172,11 @@ function test_hover_reads_scope() {
   h = c.get().hover;
   assert(h && h.scope === "parade", "hover names parade");
   assert(h.traceIre > 40 && h.traceIre < 60, "parade hover reads the lit channel trace");
+  c.set({ layout: ["histogram"], image: solid(4, 4, 0.5, 0.5, 0.5, false) });
+  c.canvas.dispatchEvent({ type: "pointermove", target: c.canvas, clientX: 322, clientY: 40 });
+  h = c.get().hover;
+  assert(h && h.scope === "histogram", "hover names histogram");
+  assert(h.histCount === 16, "histogram hover counts the lit bin, got " + h.histCount);
   c.destroy();
 }
 

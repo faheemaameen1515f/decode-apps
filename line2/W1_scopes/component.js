@@ -284,7 +284,7 @@
     }
     var clip = this.bins.clipHigh || this.bins.clipLow;
     this.read.textContent = (clip ? TEXT.clip + "  " : "") +
-      (v.hover ? ("x " + v.hover.x + " y " + v.hover.y + "  IRE " + v.hover.ire.toFixed(1) + (v.hover.traceIre != null ? "  trace " + v.hover.traceIre.toFixed(1) : "")) : "");
+      (v.hover ? ("x " + v.hover.x + " y " + v.hover.y + "  IRE " + v.hover.ire.toFixed(1) + (v.hover.traceIre != null ? "  trace " + v.hover.traceIre.toFixed(1) : "") + (v.hover.histCount != null ? "  n " + v.hover.histCount : "")) : "");
     this.read.style.color = clip ? "#ff6b6b" : "#4096f3";
   };
 
@@ -484,6 +484,12 @@
         }
         if (best) s.traceIre = (1 - by / Math.max(1, WAVE_H - 1)) * 100;
       }
+    }
+    if (kind === "histogram" && this.bins && this.bins.histY) {
+      var hi = clamp(Math.floor(px / Math.max(1, paneW) * 255), 0, 255);
+      s.histBin = hi;
+      s.histCount = this.bins.histY[hi];
+      s.ire = hi / 255 * 100;
     }
     this.state.hover = s;
     this.draw();
