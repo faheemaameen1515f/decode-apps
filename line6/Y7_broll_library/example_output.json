@@ -1,0 +1,34 @@
+{
+  "index": {
+    "seen": 2,
+    "indexed": 2,
+    "skipped": 0,
+    "failed": 0,
+    "db": "C:\\agent\\repos\\decode-apps\\line6\\Y7_broll_library\\example_media\\lib.sqlite"
+  },
+  "text_hits": [
+    {
+      "path": "C:\\agent\\repos\\decode-apps\\line6\\Y7_broll_library\\example_media\\girl_window.ppm",
+      "score": 1.0,
+      "why": "name words match girl, ladki, larki",
+      "shot": "wide",
+      "face": false
+    }
+  ],
+  "similar_hits": [
+    {
+      "path": "C:\\agent\\repos\\decode-apps\\line6\\Y7_broll_library\\example_media\\girl_window.ppm",
+      "score": 1.0,
+      "why": "colour distance 0.000, hash distance 0",
+      "shot": "wide",
+      "face": false
+    },
+    {
+      "path": "C:\\agent\\repos\\decode-apps\\line6\\Y7_broll_library\\example_media\\sadak_night.ppm",
+      "score": 0.3333333333333333,
+      "why": "colour distance 2.000, hash distance 0",
+      "shot": "wide",
+      "face": false
+    }
+  ]
+}
